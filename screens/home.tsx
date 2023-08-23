@@ -1,11 +1,13 @@
 import React from "react";
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text, Button } from "react-native-paper";
 import { globalStyles } from "../styles/global";
 
-const Home = () => {
+const Home = ({navigation}) => {
     return (
         <View style={styles.container}>
-            <Text style={globalStyles.titleText}>Teste</Text>
+            <Text style={globalStyles.titleText} variant="displayLarge">Bem vindo!</Text>
+            <Button mode="contained" onPress={() => navigation.navigate('Groups')}>Ir para Grupos</Button>
         </View>
     )
 }
