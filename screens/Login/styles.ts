@@ -6,30 +6,43 @@ export const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.background,
+        
     },
     image: {
-        width: 64,
-        height: 64,
-        marginLeft: 30,
-        marginTop: 80,
-        padding: 40,
-    }, 
+        width: "50%",
+        resizeMode: 'contain',
+        alignSelf: 'center',
+    },
     title: {
         ...globalStyles.titleText,
         color: theme.colors.primary,
         fontSize: 24,
-        marginRight: 0,
         marginLeft: 120,
     },
     input: {
-        height: 16,
-        backgroundColor: '#1f1e25',
-        borderRadius: 5,
-        color: '#fff',
-        padding: 16,
-        fontSize: 16,
-        marginRight: 20,
-        marginLeft: 20,
-        marginBottom: 20,
+        backgroundColor: theme.colors.background,
+        alignSelf: 'center',
+        width: '80%',
+        height: 40,
+        borderWidth: 0.5,
+        borderRadius: 8,
+        marginBottom: 10,
+        paddingHorizontal: 10,
     },
+    button: {
+        alignSelf: 'center',
+        backgroundColor: theme.colors.primary,
+        width: '80%',
+        borderRadius: 20,
+        paddingVertical: 8,
+        marginTop: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    buttonText: {
+        color: '#FFF',
+        fontSize: 18,
+        fontWeight: 'bold'
+    }
+
 });
