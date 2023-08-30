@@ -29,7 +29,9 @@ const Login = ({ navigation }) => {
                         style={styles.input}
                         placeholder="E-mail"
                         placeholderTextColor={'#B5B5B5'}
-                        underlineColor="transparent"
+                        outlineColor="transparent"
+                        mode='outlined'
+                        outlineStyle={{borderWidth: 1}}
                         theme={{ roundness: 10 }}
                         keyboardType='email-address'
                     />
@@ -38,7 +40,9 @@ const Login = ({ navigation }) => {
                         secureTextEntry={true}
                         placeholder="Senha"
                         placeholderTextColor={'#B5B5B5'}
-                        underlineColor="transparent"
+                        outlineColor="transparent"
+                        mode='outlined'
+                        outlineStyle={{borderWidth: 1}}
                         theme={{ roundness: 10 }}
                     />
                     <TouchableOpacity onPress={onPress}>

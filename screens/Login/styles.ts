@@ -30,7 +30,6 @@ export const styles = StyleSheet.create({
         borderRadius: 10,
         marginBottom: 10,
         fontWeight: 'bold',
-
         shadowColor: "#000",
         shadowOffset: {
         width: 0,
