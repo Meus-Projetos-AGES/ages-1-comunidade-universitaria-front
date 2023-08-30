@@ -6,19 +6,12 @@ export const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.background,
-        marginTop: 30,
+        paddingTop: 30,
     },
     image: {
         width: "55%",
         resizeMode: 'contain',
         alignSelf: 'center',
-        marginTop: 10,
-    },
-    title: {
-        ...globalStyles.titleText,
-        color: theme.colors.primary,
-        fontSize: 24,
-        marginLeft: 120,
     },
     input: {
         fontSize: 14,
@@ -39,16 +32,6 @@ export const styles = StyleSheet.create({
         shadowRadius: 2,
         elevation: 2
     },
-    loginButton: {
-        alignSelf: 'center',
-        backgroundColor: theme.colors.primary,
-        width: '80%',
-        borderRadius: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: 50,
-        marginBottom: 20,
-    },
     buttonText: {
         color: '#FFF',
         fontSize: 15,
@@ -57,8 +40,8 @@ export const styles = StyleSheet.create({
     passwordRemember: {
         flexDirection: 'row', 
         alignItems: 'center',
-        marginLeft: 35,
-        marginBottom: 20,
+        paddingLeft: 35,
+        paddingBottom: 20,
         color: "#000000CC",
     },
     or: {
@@ -89,7 +72,7 @@ export const styles = StyleSheet.create({
     microsoftButtonText: {
         color: "#000000CC",
         fontSize: 12,
-        marginLeft: 10,
+        paddingLeft: 10,
         fontFamily: 'sora-regular',
     },
     microsoftLogo : {
