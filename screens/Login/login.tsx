@@ -1,5 +1,12 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, Keyboard, TouchableWithoutFeedback } from 'react-native';
+import {
+    View,
+    Text,
+    Image,
+    TouchableOpacity,
+    Keyboard,
+    TouchableWithoutFeedback
+} from 'react-native';
 import { styles } from './styles';
 import { Checkbox, TextInput } from 'react-native-paper';
 import { theme } from '../../theme';
@@ -13,14 +20,15 @@ const Login = () => {
     const onPress = () => {
         setChecked(!checked);
     };
-    
+
     const dismissKeyboard = () => {
-        Keyboard.dismiss()};
+        Keyboard.dismiss();
+    };
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
             <View style={styles.container}>
-                <View>
+                <View style={styles.imageWrapper}>
                     <Image
                         source={require('../../assets/box.png')}
                         style={styles.image}
@@ -33,10 +41,10 @@ const Login = () => {
                         placeholder="E-mail"
                         placeholderTextColor={'#B5B5B5'}
                         outlineColor="transparent"
-                        mode='outlined'
-                        outlineStyle={{borderWidth: 1}}
+                        mode="outlined"
+                        outlineStyle={{ borderWidth: 1 }}
                         theme={{ roundness: 10 }}
-                        keyboardType='email-address'
+                        keyboardType="email-address"
                     />
                     <TextInput
                         style={styles.input}
@@ -44,21 +52,23 @@ const Login = () => {
                         placeholder="Senha"
                         placeholderTextColor={'#B5B5B5'}
                         outlineColor="transparent"
-                        mode='outlined'
+                        mode="outlined"
                         outlineStyle={{ borderWidth: 1 }}
                         theme={{ roundness: 10 }}
                     />
                     <TouchableOpacity onPress={onPress}>
                         <View style={styles.passwordRemember}>
-                            <Checkbox status={checked ? 'checked' : 'unchecked'} />
+                            <Checkbox
+                                status={checked ? 'checked' : 'unchecked'}
+                            />
                             <Text>Lembrar minha senha</Text>
                         </View>
                     </TouchableOpacity>
-                    <View style={{gap: 30}}>
-                        <View style={{paddingHorizontal: 40, }}>
+                    <View style={{ gap: 30 }}>
+                        <View style={{ paddingHorizontal: 40 }}>
                             <ButtonComponent
-                            content='Entrar'
-                            onPress={() => navigation.navigate('Home')}
+                                content="Entrar"
+                                onPress={() => navigation.navigate('Home')}
                             />
                         </View>
 
@@ -76,9 +86,12 @@ const Login = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style = {styles.cadastrar}>
+                    <View style={styles.cadastrar}>
                         <Text>Não possui uma conta? </Text>
-                        <Text onPress={() => navigation.navigate('Home')} style={{color: theme.colors.primary}}>
+                        <Text
+                            onPress={() => navigation.navigate('Home')}
+                            style={{ color: theme.colors.primary }}
+                        >
                             Cadastre-se
                         </Text>
                     </View>

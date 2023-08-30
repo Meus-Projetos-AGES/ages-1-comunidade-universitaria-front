@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 import { theme } from "../../theme";
 import { globalStyles } from "../../styles/global";
 
@@ -6,10 +6,14 @@ export const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.background,
-        paddingTop: 30,
+        
+    },
+    imageWrapper: {
+        maxHeight: 200,
     },
     image: {
         width: "55%",
+        maxHeight: '100%',
         resizeMode: 'contain',
         alignSelf: 'center',
     },
@@ -23,14 +27,14 @@ export const styles = StyleSheet.create({
         borderRadius: 10,
         marginBottom: 10,
         fontWeight: 'bold',
-        shadowColor: "#000",
+        shadowColor: "#00000099",
         shadowOffset: {
         width: 0,
-        height: 0
+        height:0,
         },
-        shadowOpacity: 0.15,
+        shadowOpacity: 0.25,
         shadowRadius: 2,
-        elevation: 2
+        elevation: 15,
     },
     buttonText: {
         color: '#FFF',
@@ -85,7 +89,7 @@ export const styles = StyleSheet.create({
         alignSelf: 'center',
         fontFamily: 'sora-bold',
         fontSize: 13,
-        marginTop: 110,
+        marginTop: 100,
         flexDirection: 'row',
     },
 });
