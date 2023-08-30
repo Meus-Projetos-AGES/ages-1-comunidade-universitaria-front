@@ -2,6 +2,9 @@
 
 ## Setup do ambiente de desenvolvimento
 
+### Ferramentas necessárias
+- [Node.js][3]
+
 ### Extensões do VsCode recomendadas
 
 -   ESLint
@@ -41,3 +44,4 @@ npm run android
 
 [1]: https://expo.dev/client
 [2]: https://docs.expo.dev/workflow/android-studio-emulator/
+[3]: https://nodejs.org/
