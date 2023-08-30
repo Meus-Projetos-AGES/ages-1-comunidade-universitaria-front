@@ -62,7 +62,6 @@ export const styles = StyleSheet.create({
         color: "#000000CC",
     },
     or: {
-        marginBottom: 20,
         color: "#00000099",
         alignSelf: 'center',
         fontFamily: 'sora-regular',
@@ -76,7 +75,6 @@ export const styles = StyleSheet.create({
         justifyContent: 'flex-start',
         alignItems: 'center',
         height: 42,
-        marginBottom: 20,
         flexDirection: 'row',
         shadowColor: "#000",
 
@@ -104,7 +102,7 @@ export const styles = StyleSheet.create({
         alignSelf: 'center',
         fontFamily: 'sora-bold',
         fontSize: 13,
-        marginTop: 130,
+        marginTop: 110,
         flexDirection: 'row',
     },
 });

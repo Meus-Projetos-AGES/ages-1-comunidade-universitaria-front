@@ -3,9 +3,12 @@ import { View, Text, Image, TouchableOpacity, Keyboard, TouchableWithoutFeedback
 import { styles } from './styles';
 import { Checkbox, TextInput } from 'react-native-paper';
 import { theme } from '../../theme';
+import { useNavigation } from '@react-navigation/native';
+import { ButtonComponent } from '../../components/ButtonComponent';
 
-const Login = ({ navigation }) => {
+const Login = () => {
     const [checked, setChecked] = React.useState(false);
+    const navigation = useNavigation();
 
     const onPress = () => {
         setChecked(!checked);
@@ -51,24 +54,28 @@ const Login = ({ navigation }) => {
                             <Text>Lembrar minha senha</Text>
                         </View>
                     </TouchableOpacity>
-
-                    <TouchableOpacity style={styles.loginButton}>
-                        <Text style={styles.buttonText}>Entrar</Text>
-                    </TouchableOpacity>
-
-                    <Text style={styles.or}>ou</Text>
-
-                    <TouchableOpacity>
-                        <View style={styles.microsoftInput}>
-                            <Image
-                                source={require('../../assets/microsoftLogo.png')}
-                                style={styles.microsoftLogo}
+                    <View style={{gap: 30}}>
+                        <View style={{paddingHorizontal: 30, }}>
+                            <ButtonComponent
+                            content='Entrar'
+                            onPress={() => navigation.navigate('Home')}
                             />
-                            <Text style={styles.microsoftButtonText}>
-                                Entrar com Microsoft
-                            </Text>
                         </View>
-                    </TouchableOpacity>
+
+                        <Text style={styles.or}>ou</Text>
+
+                        <TouchableOpacity>
+                            <View style={styles.microsoftInput}>
+                                <Image
+                                    source={require('../../assets/microsoftLogo.png')}
+                                    style={styles.microsoftLogo}
+                                />
+                                <Text style={styles.microsoftButtonText}>
+                                    Entrar com Microsoft
+                                </Text>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
                     <View style = {styles.cadastrar}>
                         <Text>Não possui uma conta? </Text>
                         <Text onPress={() => navigation.navigate('Home')} style={{color: theme.colors.primary}}>
