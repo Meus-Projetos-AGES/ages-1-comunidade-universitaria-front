@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     passwordRemember: {
         flexDirection: 'row', 
         alignItems: 'center',
-        paddingLeft: 35,
+        paddingLeft: 36,
         paddingBottom: 20,
         color: "#000000CC",
     },
