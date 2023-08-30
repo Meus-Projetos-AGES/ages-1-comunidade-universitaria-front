@@ -8,8 +8,8 @@
         "ios": "expo start --ios",
         "web": "expo start --web",
         "ts:check": "tsc",
-        "lint": "eslint --ext .js,.jsx,.ts,.tsx ./",
-        "format": "prettier --check ./"
+        "lint": "eslint --ext .js,.jsx,.ts,.tsx ./ --fix",
+        "format": "prettier --write ./"
     },
     "dependencies": {
         "@react-navigation/bottom-tabs": "^6.5.8",
