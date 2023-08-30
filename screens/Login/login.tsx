@@ -45,7 +45,7 @@ const Login = () => {
                         placeholderTextColor={'#B5B5B5'}
                         outlineColor="transparent"
                         mode='outlined'
-                        outlineStyle={{borderWidth: 1}}
+                        outlineStyle={{ borderWidth: 1 }}
                         theme={{ roundness: 10 }}
                     />
                     <TouchableOpacity onPress={onPress}>
@@ -55,7 +55,7 @@ const Login = () => {
                         </View>
                     </TouchableOpacity>
                     <View style={{gap: 30}}>
-                        <View style={{paddingHorizontal: 30, }}>
+                        <View style={{paddingHorizontal: 40, }}>
                             <ButtonComponent
                             content='Entrar'
                             onPress={() => navigation.navigate('Home')}
