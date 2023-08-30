@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.background,
+        marginTop: 30,
     },
     image: {
         width: "55%",
