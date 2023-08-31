@@ -1,10 +1,8 @@
 import { Dimensions, StyleSheet } from "react-native";
 import { theme } from "../../theme";
-import { globalStyles } from "../../styles/global";
-import { useState } from "react";
 
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+const windowWidth = Dimensions.get('screen').width;
+const windowHeight = Dimensions.get('screen').height;
 
 export const styles = StyleSheet.create({
     container: {
@@ -12,7 +10,7 @@ export const styles = StyleSheet.create({
         backgroundColor: theme.colors.background,
     },
     imageWrapper: {
-        maxHeight: "35%",
+        maxHeight: windowHeight * 0.25,
     },
     image: {
         width: "55%",
@@ -84,10 +82,11 @@ export const styles = StyleSheet.create({
     microsoftLogo : {
         marginLeft: 20,
     },
-    cadastrarWrapper: {
+    registerWrapper: {
+        backgroundColor: theme.colors.background,
         flexDirection: 'row',
         alignSelf: 'center',
-        marginTop: windowWidth * 0.2,
+        marginTop: windowWidth * 0.3,
         color: '#606060',
         fontFamily: 'sora-bold',
         fontSize: 13,

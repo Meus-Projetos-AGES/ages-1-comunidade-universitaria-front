@@ -90,7 +90,7 @@ const Login = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style = {styles.cadastrarWrapper} >
+                    <View style = {styles.registerWrapper} >
                         <Text>Não possui uma conta? </Text>
                         <Text
                             onPress={() => navigation.navigate('Home')}
