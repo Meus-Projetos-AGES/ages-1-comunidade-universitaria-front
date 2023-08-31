@@ -33,7 +33,7 @@ const Login = () => {
             <View style={styles.container}>
                 <View style={styles.imageWrapper}>
                     <Image
-                        source={require('../../assets/box.png')}
+                        source={require('../../assets/logoComNome.png')}
                         style={styles.image}
                     />
                 </View>
