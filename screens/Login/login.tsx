@@ -5,7 +5,8 @@ import {
     Image,
     TouchableOpacity,
     Keyboard,
-    TouchableWithoutFeedback
+    TouchableWithoutFeedback,
+    Dimensions
 } from 'react-native';
 import { styles } from './styles';
 import { Checkbox, TextInput } from 'react-native-paper';
@@ -14,6 +15,8 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonComponent } from '../../components/ButtonComponent';
 
 const Login = () => {
+
+    const windowWidth = Dimensions.get('window').width;
     const [checked, setChecked] = React.useState(false);
     const navigation = useNavigation();
 
@@ -69,6 +72,7 @@ const Login = () => {
                             <ButtonComponent
                                 content="Entrar"
                                 onPress={() => navigation.navigate('Home')}
+                                mode = 'contained'
                             />
                         </View>
 
@@ -86,7 +90,7 @@ const Login = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style={styles.cadastrar}>
+                    <View style = {styles.cadastrarWrapper} >
                         <Text>Não possui uma conta? </Text>
                         <Text
                             onPress={() => navigation.navigate('Home')}
