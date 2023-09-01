@@ -3,11 +3,18 @@ import { View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
+// Expo
 import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 
-import Routes from './routes'
+// Navegação
+import { NavigationContainer } from '@react-navigation/native'
+
+// Componentes
+import SignUp from './screens/SignUp/'
+import Groups from './screens/groups'
+import Home from './screens/home'
 import { theme } from './theme'
 
 export default function App() {
@@ -40,7 +47,25 @@ export default function App() {
                     style={{ flex: 1, justifyContent: 'center' }}
                     onLayout={onLayoutRootView}
                 >
-                    <Routes />
+                    <NavigationContainer>
+                        <Stack.Navigator>
+                            <Stack.Screen
+                                name="Home"
+                                component={Home}
+                                options={{ title: 'Início' }}
+                            />
+                            <Stack.Screen
+                                name="Groups"
+                                component={Groups}
+                                options={{ title: 'Grupos' }}
+                            />
+                            <Stack.Screen
+                                name="SignUp"
+                                component={SignUp}
+                                options={{ headerShown: false }}
+                            />
+                        </Stack.Navigator>
+                    </NavigationContainer>
                 </View>
             </PaperProvider>
         </SafeAreaView>
