@@ -15,7 +15,6 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonComponent } from '../../components/ButtonComponent';
 
 const Login = () => {
-
     const windowWidth = Dimensions.get('window').width;
     const [checked, setChecked] = React.useState(false);
     const navigation = useNavigation();
@@ -33,7 +32,7 @@ const Login = () => {
             <View style={styles.container}>
                 <View style={styles.imageWrapper}>
                     <Image
-                        source={require('../../assets/logoComNome.png')}
+                        source={require('../../assets/logoComNomeCerto.png')}  // VER QUAL LOGO COLOCAR!!!
                         style={styles.image}
                     />
                 </View>
@@ -72,13 +71,13 @@ const Login = () => {
                             <ButtonComponent
                                 content="Entrar"
                                 onPress={() => navigation.navigate('Home')}
-                                mode = 'contained'
+                                mode="contained"
                             />
                         </View>
 
                         <Text style={styles.or}>ou</Text>
 
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={() => navigation.navigate('Event')}>
                             <View style={styles.microsoftInput}>
                                 <Image
                                     source={require('../../assets/microsoftLogo.png')}
@@ -90,7 +89,7 @@ const Login = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style = {styles.registerWrapper} >
+                    <View style={styles.registerWrapper}>
                         <Text>Não possui uma conta? </Text>
                         <Text
                             onPress={() => navigation.navigate('Home')}

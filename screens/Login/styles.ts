@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
         maxHeight: windowHeight * 0.25,
     },
     image: {
-        width: "55%",
+        width: "60%",
         maxHeight: '100%',
         resizeMode: 'contain',
         alignSelf: 'center',
