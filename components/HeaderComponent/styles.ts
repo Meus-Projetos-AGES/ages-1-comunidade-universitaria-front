@@ -7,7 +7,6 @@ export const headerComponentStyles = StyleSheet.create({
     headerContainer: {
         paddingHorizontal: 20,
         paddingTop: 20,
-        height: 'auto',
     },
     headerTitle: {
         color: primary,
