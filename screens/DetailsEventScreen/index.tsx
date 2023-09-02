@@ -90,7 +90,7 @@ const EventScreen = () => {
                     <TouchableOpacity>
                         <View style={styles.buttonsStyle}>
                             <Avatar.Icon
-                                size={42}
+                                size={64}
                                 icon="thumb-up"
                                 style={styles.icons}
                                 color={theme.colors.primary}

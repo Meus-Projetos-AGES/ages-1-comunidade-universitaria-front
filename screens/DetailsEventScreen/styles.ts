@@ -98,8 +98,9 @@ export const styles = StyleSheet.create({
     },
     buttonsStyle: {
         flexDirection: 'row',
-        height: windowHeight * 0.07,
+        height: windowHeight * 0.4,
         width: windowWidth * 0.7,
-        marginTop: 100,
+        marginTop: 20,
+        maxHeight: 60,
     }
 });
