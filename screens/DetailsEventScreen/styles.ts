@@ -5,15 +5,32 @@ const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
+    header: {
+        backgroundColor: theme.colors.background,
+        paddingBottom: 80,
+    },
     image: {
         width: windowWidth,
         height: windowHeight * 0.15,
         minHeight: 200,
     },
+    goBackIcon: {
+        position: 'absolute',
+        top: 30,
+        left: 20,
+        backgroundColor: theme.colors.lightBlue,
+        flexDirection: 'row',
+    },
+    shareIcon: {
+        position: 'absolute',
+        backgroundColor: theme.colors.lightBlue,
+        top: 30,
+        right: 30,
+    },
     screen: {
+        backgroundColor: theme.colors.background,
         paddingLeft: 30,
         paddingRight: 30,
-        backgroundColor: "theme.colors.background",
     },
     container: {
         flexDirection: 'row',
@@ -33,13 +50,13 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#0054F7',
-        width: 48,
-        height: 48,
+        width: windowWidth * 0.3,
+        height: windowHeight * 0.05,
         borderRadius: 50,
     },
     eventPrice: {
         color: '#fff',
-        fontSize: 18,
+        fontSize: 14,
         fontFamily: 'sora-bold',
     },
     eventCommunity: {
@@ -54,7 +71,7 @@ export const styles = StyleSheet.create({
     },
     eventDateWrapper: {
         flexDirection: 'row',
-        justifyContent: "space-between",
+        justifyContent: 'space-between',
         alignItems: 'center',
         paddingTop: 30,
     },
@@ -72,12 +89,12 @@ export const styles = StyleSheet.create({
         paddingTop: 12,    
     },
     eventLocale: {
-        paddingLeft: 8,
         fontSize: 14,
         fontFamily: 'sora-bold',
     },
     icons: {
         backgroundColor: theme.colors.lightBlue,
+        color: theme.colors.primary,
     },
     hashtags: {
         flexDirection: 'row',
@@ -96,11 +113,16 @@ export const styles = StyleSheet.create({
         paddingTop: 10,
         fontSize: 14,
     },
+    bottomIcon: {
+        backgroundColor: theme.colors.lightBlue,
+        color: theme.colors.primary,
+    },
     buttonsStyle: {
         flexDirection: 'row',
-        height: windowHeight * 0.4,
+        alignItems: 'center',
+        height: windowHeight * 0.45,
         width: windowWidth * 0.7,
-        marginTop: 20,
-        maxHeight: 60,
+        paddingRight: 30,
+        
     }
 });
