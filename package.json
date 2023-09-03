@@ -9,7 +9,20 @@
         "web": "expo start --web",
         "ts:check": "tsc",
         "lint": "eslint --ext .js,.jsx,.ts,.tsx ./ --fix",
-        "format": "prettier --write ./"
+        "format": "prettier --write ./",
+        "lint-staged": {
+            "./**/*.{ts, tsx}": [
+                "eslint --ext .js,.jsx,.ts,.tsx ./ --fix"
+            ],
+            "./**": [
+                "prettier --write ./"
+            ]
+        },
+        "husky": {
+            "hooks": {
+                "pre-commit": "lint-staged"
+            }
+        }
     },
     "dependencies": {
         "@react-navigation/bottom-tabs": "^6.5.8",
