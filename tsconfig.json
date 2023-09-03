@@ -1,7 +1,5 @@
 {
-  "compilerOptions": {},
-  "extends": "expo/tsconfig.base",
-  "exclude": [
-    "__tests__/**/*-test.ts"
-  ],
+    "compilerOptions": {},
+    "extends": "expo/tsconfig.base",
+    "exclude": ["__tests__/**/*-test.ts"]
 }

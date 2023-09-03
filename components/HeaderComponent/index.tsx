@@ -1,7 +1,7 @@
-import { Appbar, Text } from "react-native-paper";
-import { headerComponentStyles } from "./styles";
-import { View } from "react-native";
-import { theme } from "../../theme";
+import { Appbar, Text } from 'react-native-paper'
+import { headerComponentStyles } from './styles'
+import { View } from 'react-native'
+import { theme } from '../../theme'
 
 const { Header, BackAction } = Appbar
 
@@ -16,17 +16,19 @@ export function HeaderComponent({
     canGoBack = false,
     goBackFunction,
 }: HeaderComponentProps) {
-    const {colors: { primary }} = theme
+    const {
+        colors: { primary },
+    } = theme
     const {
         headerContainer,
         headerTitle,
         headerBackButtonContainer,
-        headerBackButton
+        headerBackButton,
     } = headerComponentStyles
 
     return (
         <Header style={headerContainer}>
-            {canGoBack ?
+            {canGoBack ? (
                 <View style={headerBackButtonContainer}>
                     <BackAction
                         onPress={goBackFunction}
@@ -34,19 +36,16 @@ export function HeaderComponent({
                         iconColor={primary}
                     />
                 </View>
-                :
-                null
-            }
-            <Text style={[ headerTitle,
-                { textAlign: canGoBack ? 'center' : 'left' }
-            ]}>
+            ) : null}
+            <Text
+                style={[
+                    headerTitle,
+                    { textAlign: canGoBack ? 'center' : 'left' },
+                ]}
+            >
                 {title}
             </Text>
-            {canGoBack ?
-                <View style={{ flex: 1 }} />
-                :
-                null
-            }
+            {canGoBack ? <View style={{ flex: 1 }} /> : null}
         </Header>
     )
 }
