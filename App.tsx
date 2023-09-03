@@ -32,9 +32,9 @@ export default function App() {
         <SafeAreaView style={{ flex: 1 }}>
             <PaperProvider theme={theme}>
                 <StatusBar
-                    style='dark'
+                    style="dark"
                     translucent={false}
-                    backgroundColor='transparent'
+                    backgroundColor="transparent"
                 />
                 <View
                     style={{ flex: 1, justifyContent: 'center' }}

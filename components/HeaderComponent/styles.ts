@@ -1,7 +1,9 @@
-import { StyleSheet } from "react-native";
-import { theme } from "../../theme";
+import { StyleSheet } from 'react-native'
+import { theme } from '../../theme'
 
-const { colors: { primary, lightBlue } } = theme
+const {
+    colors: { primary, lightBlue },
+} = theme
 
 export const headerComponentStyles = StyleSheet.create({
     headerContainer: {
@@ -21,5 +23,5 @@ export const headerComponentStyles = StyleSheet.create({
         backgroundColor: lightBlue,
         width: 32,
         height: 32,
-    }
+    },
 })
