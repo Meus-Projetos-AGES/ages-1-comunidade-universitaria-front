@@ -16,16 +16,15 @@ export const styles = StyleSheet.create({
     },
     goBackIcon: {
         position: 'absolute',
-        top: 30,
-        left: 20,
+        top: '30%',
+        left: '7%',
         backgroundColor: theme.colors.lightBlue,
-        flexDirection: 'row',
     },
     shareIcon: {
         position: 'absolute',
         backgroundColor: theme.colors.lightBlue,
-        top: 30,
-        right: 30,
+        top: '30%',
+        right: '7%',
     },
     screen: {
         backgroundColor: theme.colors.background,
@@ -50,13 +49,13 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#0054F7',
-        width: windowWidth * 0.3,
+        width: windowWidth * 0.15,
         height: windowHeight * 0.05,
-        borderRadius: 50,
+        borderRadius: 20,
     },
     eventPrice: {
         color: '#fff',
-        fontSize: 14,
+        fontSize: 16,
         fontFamily: 'sora-bold',
     },
     eventCommunity: {
@@ -64,24 +63,30 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         paddingTop: 20,
     },
+    eventOwnerWrapper: {
+        flexDirection: 'row',
+        paddingTop: 5,
+        alignItems: 'center',
+    },
     eventOwner: {
-        fontSize: 12,
-        color: "#00000066",
+        fontSize: 13,
+        color: "#000000B2",
         fontFamily: 'sora-bold',
     },
-    eventDateWrapper: {
+    eventWrapper: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
         paddingTop: 30,
     },
     eventDate: {
         fontSize: 14,
         fontFamily: 'sora-bold',
+        flex: 1,
     },
     eventHour: {
         fontSize: 14,
         fontFamily: 'sora-bold',
+        flex: 1,
     },
     eventLocaleWrapper: {
         alignItems: 'center',
@@ -113,16 +118,15 @@ export const styles = StyleSheet.create({
         paddingTop: 10,
         fontSize: 14,
     },
-    bottomIcon: {
-        backgroundColor: theme.colors.lightBlue,
-        color: theme.colors.primary,
-    },
     buttonsStyle: {
         flexDirection: 'row',
         alignItems: 'center',
-        height: windowHeight * 0.45,
-        width: windowWidth * 0.7,
-        paddingRight: 30,
-        
-    }
+        height: windowHeight * 0.35,
+        width: windowWidth * 0.55,
+    },
+    bottomIcon: {
+        backgroundColor: theme.colors.lightBlue,
+        color: theme.colors.primary,
+        // flex: 1,  
+    },
 });

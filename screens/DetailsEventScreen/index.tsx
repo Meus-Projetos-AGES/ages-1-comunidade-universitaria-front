@@ -12,9 +12,10 @@ import {
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { ButtonComponent } from '../../components/ButtonComponent';
-import { Avatar, IconButton } from 'react-native-paper';
+import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
 import { useState } from 'react';
+import { Platform } from 'react-native';
 
 const EventScreen = () => {
     const navigation = useNavigation();
@@ -27,7 +28,7 @@ const EventScreen = () => {
             eventPlace: '1º andar do predio 15',
             freeOrNot: whichScreen(),
             eventCommunity: 'PUCRS',
-            eventOwner: 'Organizado por Baianinho de Maua',
+            eventOwner: 'Baianinho de Maua',
             eventDate: '16 DEZ',
             eventHour: '23:00',
             eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 15',
@@ -42,16 +43,31 @@ const EventScreen = () => {
             eventPlace: 'Ginasio Poliesportivo',
             freeOrNot: whichScreen(),
             eventCommunity: 'PUCRS',
-            eventOwner: 'Organizado por Daiane dos Santos',
+            eventOwner: 'Daiane dos Santos',
             eventDate: '10 FEV',
             eventHour: '10:00',
             eventLocale: 'PUCRS - Av. Ipiranga, 6681.',
             hashtags: '#ginastica #esporte #pucrs',
-            eventDescription: 'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
+            eventDescription:
+                'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
             buttonContent: butonContentScreen()
         },
         {
             id: 3,
+            eventName: 'Hackatona',
+            eventPlace: 'Predio 32',
+            freeOrNot: whichScreen(),
+            eventCommunity: 'Professores da PUCRS',
+            eventDate: '21 JUN',
+            eventHour: '14:00',
+            eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
+            hashtags: '#hackatona #tecnologia #pucrs #computacao',
+            eventDescription:
+                'Hackatona de computacao da PUCRS, venha participar!',
+            buttonContent: butonContentScreen()
+        },
+        {
+            id: 4,
             eventName: 'Hackatona',
             eventPlace: 'Predio 32',
             freeOrNot: whichScreen(),
@@ -60,13 +76,14 @@ const EventScreen = () => {
             eventHour: '14:00',
             eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
             hashtags: '#hackatona #tecnologia #pucrs #computacao',
-            eventDescription: 'Hackatona de computacao da PUCRS, venha participar!',
+            eventDescription:
+                'Hackatona de computacao da PUCRS, venha participar!',
             buttonContent: butonContentScreen()
         }
     ];
 
     function whichScreen() {
-        return numScreen == 0 ? 'FREE' : '$';
+        return numScreen == 0 || numScreen == 3 ? 'FREE' : '$';
     }
 
     function advanceScreen() {
@@ -87,12 +104,15 @@ const EventScreen = () => {
             return 'Inscrever-se';
         } else if (numScreen == 1) {
             return 'Inscrito';
+        } else if (numScreen == 2) {
+            return 'Editar Informações';
         }
-        return 'Editar Informacoes';
+        return 'Salvar';
     }
 
     function openLink() {
-        const url = 'https://google.com';
+        const url =
+            'https://cdn.w600.comps.canstockphoto.com.br/dedo-meio-desenho_csp98957647.jpg';
         Linking.openURL(url).catch((err) =>
             console.error('An error occurred', err)
         );
@@ -145,10 +165,15 @@ const EventScreen = () => {
                         <Text style={styles.eventCommunity}>
                             {screen[numScreen].eventCommunity}
                         </Text>
-                        <Text style={styles.eventOwner}>
-                            {screen[numScreen].eventOwner}
-                        </Text>
-                        <View style={styles.eventDateWrapper}>
+                        <View style={styles.eventOwnerWrapper}>
+                            <Text style={{ color: '#00000066', fontSize: 13 }}>
+                                Organizado por{' '}
+                            </Text>
+                            <Text style={styles.eventOwner}>
+                                {screen[numScreen].eventOwner}
+                            </Text>
+                        </View>
+                        <View style={styles.eventWrapper}>
                             <IconButton
                                 size={20}
                                 icon="calendar"
@@ -192,29 +217,32 @@ const EventScreen = () => {
                             </Text>
                         </View>
                     </View>
-                        <TouchableOpacity>
-                            <View style={styles.buttonsStyle}>
+                    <TouchableOpacity>
+                        <View style={styles.buttonsStyle}>
+                            {numScreen === 3 ? (
+                                <ButtonComponent
+                                    content={'Cancelar'}
+                                    onPress={() => backScreen()}
+                                    mode="outlined"
+                                />
+                            ) : (
                                 <IconButton
                                     icon={
                                         numScreen == 2 ? 'pencil' : 'thumb-up'
                                     }
-                                    size={40}
+                                    size={32}
                                     iconColor={theme.colors.primary}
                                     style={styles.bottomIcon}
                                 />
-                                <ButtonComponent
-                                    content={screen[numScreen].buttonContent}
-                                    onPress={() => advanceScreen()}
-                                    mode={
-                                        numScreen == 2
-                                            ? 'outlined'
-                                            : 'contained'
-                                    }
-                                />
-                            </View>
-                        </TouchableOpacity>
-                    </View>
-
+                            )}
+                            <ButtonComponent
+                                content={screen[numScreen].buttonContent}
+                                onPress={() => advanceScreen()}
+                                mode={numScreen == 2 ? 'outlined' : 'contained'}
+                            />
+                        </View>
+                    </TouchableOpacity>
+                </View>
             </ScrollView>
         </TouchableWithoutFeedback>
     );
