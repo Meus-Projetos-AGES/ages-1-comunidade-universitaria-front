@@ -44,7 +44,7 @@ export default function App() {
                     backgroundColor="transparent"
                 />
                 <View
-                    style={{ flex: 1, justifyContent: 'center' }}
+                    style={{flex: 1, justifyContent: 'center' }}
                     onLayout={onLayoutRootView}
                 >
                     <NavigationContainer>

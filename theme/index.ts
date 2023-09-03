@@ -1,6 +1,5 @@
 import { MD3LightTheme as DefaultTheme } from 'react-native-paper'
 
-// Tema default
 export const theme = {
     ...DefaultTheme,
     colors: {
@@ -9,5 +8,6 @@ export const theme = {
         secondary: '#FFFFFF',
         lightBlue: '#D5E3FE',
         gray400: '#A0AEC0',
+        gray500: '#585858',
     },
 }
