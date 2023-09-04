@@ -127,6 +127,5 @@ export const styles = StyleSheet.create({
     bottomIcon: {
         backgroundColor: theme.colors.lightBlue,
         color: theme.colors.primary,
-        // flex: 1,  
     },
 });

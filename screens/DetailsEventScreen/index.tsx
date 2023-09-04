@@ -143,28 +143,30 @@ const EventScreen = () => {
                         </View>
                     </View>
                     <TouchableOpacity>
-                        <View style={styles.buttonsStyle}>
-                            {numScreen === 3 ? (
+                        <View style={{alignItems: 'center', paddingRight: 75}}>
+                            <View style={styles.buttonsStyle}>
+                                {numScreen === 3 ? (
+                                    <ButtonComponent
+                                        content={'Cancelar'}
+                                        onPress={() => backScreen()}
+                                        mode="outlined"
+                                    />
+                                ) : (
+                                    <IconButton
+                                        icon={
+                                            numScreen == 2 ? 'pencil' : 'thumb-up'
+                                        }
+                                        size={32}
+                                        iconColor={theme.colors.primary}
+                                        style={styles.bottomIcon}
+                                    />
+                                )}
                                 <ButtonComponent
-                                    content={'Cancelar'}
-                                    onPress={() => backScreen()}
-                                    mode="outlined"
+                                    content={screen[numScreen].buttonContent}
+                                    onPress={() => advanceScreen()}
+                                    mode={numScreen == 2 ? 'outlined' : 'contained'}
                                 />
-                            ) : (
-                                <IconButton
-                                    icon={
-                                        numScreen == 2 ? 'pencil' : 'thumb-up'
-                                    }
-                                    size={32}
-                                    iconColor={theme.colors.primary}
-                                    style={styles.bottomIcon}
-                                />
-                            )}
-                            <ButtonComponent
-                                content={screen[numScreen].buttonContent}
-                                onPress={() => advanceScreen()}
-                                mode={numScreen == 2 ? 'outlined' : 'contained'}
-                            />
+                            </View>
                         </View>
                     </TouchableOpacity>
                 </View>
