@@ -16,75 +16,11 @@ import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
 import { useState } from 'react';
 import { Platform } from 'react-native';
+import { screen } from './utils'
 
 const EventScreen = () => {
     const navigation = useNavigation();
     const [numScreen, setnumScreen] = useState(0);
-
-    const screen = [
-        {
-            id: 1,
-            eventName: 'Sinuca no 15',
-            eventPlace: '1º andar do predio 15',
-            freeOrNot: whichScreen(),
-            eventCommunity: 'PUCRS',
-            eventOwner: 'Baianinho de Maua',
-            eventDate: '16 DEZ',
-            eventHour: '23:00',
-            eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 15',
-            hashtags: '#sinuca #esporte #campeonato #pucrs',
-            eventDescription:
-                'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
-            buttonContent: butonContentScreen()
-        },
-        {
-            id: 2,
-            eventName: 'Aula de Ginastica',
-            eventPlace: 'Ginasio Poliesportivo',
-            freeOrNot: whichScreen(),
-            eventCommunity: 'PUCRS',
-            eventOwner: 'Daiane dos Santos',
-            eventDate: '10 FEV',
-            eventHour: '10:00',
-            eventLocale: 'PUCRS - Av. Ipiranga, 6681.',
-            hashtags: '#ginastica #esporte #pucrs',
-            eventDescription:
-                'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
-            buttonContent: butonContentScreen()
-        },
-        {
-            id: 3,
-            eventName: 'Hackatona',
-            eventPlace: 'Predio 32',
-            freeOrNot: whichScreen(),
-            eventCommunity: 'Professores da PUCRS',
-            eventDate: '21 JUN',
-            eventHour: '14:00',
-            eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
-            hashtags: '#hackatona #tecnologia #pucrs #computacao',
-            eventDescription:
-                'Hackatona de computacao da PUCRS, venha participar!',
-            buttonContent: butonContentScreen()
-        },
-        {
-            id: 4,
-            eventName: 'Hackatona',
-            eventPlace: 'Predio 32',
-            freeOrNot: whichScreen(),
-            eventCommunity: 'Organizado por Professores da PUCRS',
-            eventDate: '21 JUN',
-            eventHour: '14:00',
-            eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
-            hashtags: '#hackatona #tecnologia #pucrs #computacao',
-            eventDescription:
-                'Hackatona de computacao da PUCRS, venha participar!',
-            buttonContent: butonContentScreen()
-        }
-    ];
-
-    function whichScreen() {
-        return numScreen == 0 || numScreen == 3 ? 'FREE' : '$';
-    }
 
     function advanceScreen() {
         if (numScreen < screen.length - 1) {
@@ -97,17 +33,6 @@ const EventScreen = () => {
             navigation.navigate('Home');
         }
         setnumScreen(numScreen - 1);
-    }
-
-    function butonContentScreen() {
-        if (numScreen == 0) {
-            return 'Inscrever-se';
-        } else if (numScreen == 1) {
-            return 'Inscrito';
-        } else if (numScreen == 2) {
-            return 'Editar Informações';
-        }
-        return 'Salvar';
     }
 
     function openLink() {
@@ -158,7 +83,7 @@ const EventScreen = () => {
                             </View>
                             <View style={styles.eventPriceWrapper}>
                                 <Text style={styles.eventPrice}>
-                                    {screen[numScreen].freeOrNot}
+                                        {screen[numScreen].freeOrNot}
                                 </Text>
                             </View>
                         </View>

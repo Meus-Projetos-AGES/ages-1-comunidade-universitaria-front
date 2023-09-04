@@ -1,0 +1,60 @@
+export const screen = [
+    {
+        id: 1,
+        eventName: 'Sinuca no 15',
+        eventPlace: '1º andar do predio 15',
+        freeOrNot: 'FREE',
+        eventCommunity: 'PUCRS',
+        eventOwner: 'Baianinho de Maua',
+        eventDate: '16 DEZ',
+        eventHour: '23:00',
+        eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 15',
+        hashtags: '#sinuca #esporte #campeonato #pucrs',
+        eventDescription:
+            'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
+        buttonContent: 'Inscrever-se'
+    },
+    {
+        id: 2,
+        eventName: 'Aula de Ginastica',
+        eventPlace: 'Ginasio Poliesportivo',
+        freeOrNot: '$',
+        eventCommunity: 'PUCRS',
+        eventOwner: 'Daiane dos Santos',
+        eventDate: '10 FEV',
+        eventHour: '10:00',
+        eventLocale: 'PUCRS - Av. Ipiranga, 6681.',
+        hashtags: '#ginastica #esporte #pucrs',
+        eventDescription:
+            'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
+        buttonContent: 'Inscrito'
+    },
+    {
+        id: 3,
+        eventName: 'Hackatona',
+        eventPlace: 'Predio 32',
+        freeOrNot: '$',
+        eventCommunity: 'Professores da PUCRS',
+        eventDate: '21 JUN',
+        eventHour: '14:00',
+        eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
+        hashtags: '#hackatona #tecnologia #pucrs #computacao',
+        eventDescription:
+            'Hackatona de computacao da PUCRS, venha participar!',
+        buttonContent: 'Editar Informações'
+    },
+    {
+        id: 4,
+        eventName: 'Hackatona',
+        eventPlace: 'Predio 32',
+        freeOrNot: 'FREE',
+        eventCommunity: 'Organizado por Professores da PUCRS',
+        eventDate: '21 JUN',
+        eventHour: '14:00',
+        eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
+        hashtags: '#hackatona #tecnologia #pucrs #computacao',
+        eventDescription:
+            'Hackatona de computacao da PUCRS, venha participar!',
+        buttonContent: 'Editar Informações'
+    }
+];
