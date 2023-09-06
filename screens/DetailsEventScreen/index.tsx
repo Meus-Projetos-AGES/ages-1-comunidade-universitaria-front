@@ -16,7 +16,7 @@ import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
 import { useState } from 'react';
 import { Platform } from 'react-native';
-import { screen } from './utils'
+import { screen } from './mocks'
 
 const EventScreen = () => {
     const navigation = useNavigation();
@@ -47,12 +47,39 @@ const EventScreen = () => {
         Keyboard.dismiss();
     };
 
+    const {
+        header,
+        image,
+        goBackIcon,
+        shareIcon,
+        container,
+        eventName,
+        eventPlace,
+        eventPriceWrapper,
+        eventPrice,
+        eventCommunity,
+        eventOwnerWrapper,
+        eventOwner,
+        eventWrapper,
+        icons,
+        eventDate,
+        eventHour,
+        eventLocaleWrapper,
+        eventLocale,
+        hashtags,
+        eventDescriptionWrapper,
+        eventDescriptionTitle,
+        eventDescription,
+        buttonsStyle,
+        bottomIcon,
+    } = styles;
+
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
             <ScrollView>
-                <View style={styles.header}>
+                <View style={header}>
                     <Image
-                        style={styles.image}
+                        style={image}
                         source={require('../../assets/imageEventDetails.png')}
                     />
                     <IconButton
@@ -60,91 +87,91 @@ const EventScreen = () => {
                         size={20}
                         iconColor={theme.colors.primary}
                         onPress={backScreen}
-                        style={styles.goBackIcon}
+                        style={goBackIcon}
                     />
                     <IconButton
                         icon="share-variant"
                         size={20}
                         iconColor={theme.colors.primary}
                         onPress={openLink}
-                        style={styles.shareIcon}
+                        style={shareIcon}
                     />
                 </View>
                 <View style={styles.screen}>
                     <View>
-                        <View style={styles.container}>
+                        <View style={container}>
                             <View>
-                                <Text style={styles.eventName}>
+                                <Text style={eventName}>
                                     {screen[numScreen].eventName}
                                 </Text>
-                                <Text style={styles.eventPlace}>
+                                <Text style={eventPlace}>
                                     {screen[numScreen].eventPlace}
                                 </Text>
                             </View>
-                            <View style={styles.eventPriceWrapper}>
-                                <Text style={styles.eventPrice}>
+                            <View style={eventPriceWrapper}>
+                                <Text style={eventPrice}>
                                         {screen[numScreen].freeOrNot}
                                 </Text>
                             </View>
                         </View>
-                        <Text style={styles.eventCommunity}>
+                        <Text style={eventCommunity}>
                             {screen[numScreen].eventCommunity}
                         </Text>
-                        <View style={styles.eventOwnerWrapper}>
+                        <View style={eventOwnerWrapper}>
                             <Text style={{ color: '#00000066', fontSize: 13 }}>
                                 Organizado por{' '}
                             </Text>
-                            <Text style={styles.eventOwner}>
+                            <Text style={eventOwner}>
                                 {screen[numScreen].eventOwner}
                             </Text>
                         </View>
-                        <View style={styles.eventWrapper}>
+                        <View style={eventWrapper}>
                             <IconButton
                                 size={20}
                                 icon="calendar"
-                                style={styles.icons}
+                                style={icons}
                                 iconColor={theme.colors.primary}
                             />
-                            <Text style={styles.eventDate}>
+                            <Text style={eventDate}>
                                 {screen[numScreen].eventDate}
                             </Text>
                             <IconButton
                                 size={20}
                                 icon="clock"
-                                style={styles.icons}
+                                style={icons}
                                 iconColor={theme.colors.primary}
                             />
-                            <Text style={styles.eventHour}>
+                            <Text style={eventHour}>
                                 {screen[numScreen].eventHour}
                             </Text>
                         </View>
-                        <View style={styles.eventLocaleWrapper}>
+                        <View style={eventLocaleWrapper}>
                             <IconButton
                                 size={20}
                                 icon="map-marker"
-                                style={styles.icons}
+                                style={icons}
                                 iconColor={theme.colors.primary}
                             />
-                            <Text style={styles.eventLocale}>
+                            <Text style={eventLocale}>
                                 {screen[numScreen].eventLocale}
                             </Text>
                         </View>
-                        <Text style={styles.hashtags}>
+                        <Text style={hashtags}>
                             {screen[numScreen].hashtags}
                         </Text>
 
-                        <View style={styles.eventDescriptionWrapper}>
-                            <Text style={styles.eventDescriptionTitle}>
+                        <View style={eventDescriptionWrapper}>
+                            <Text style={eventDescriptionTitle}>
                                 Descrição
                             </Text>
-                            <Text style={styles.eventDescription}>
+                            <Text style={eventDescription}>
                                 {screen[numScreen].eventDescription}
                             </Text>
                         </View>
                     </View>
                     <TouchableOpacity>
                         <View style={{alignItems: 'center', paddingRight: 75}}>
-                            <View style={styles.buttonsStyle}>
+                            <View style={buttonsStyle}>
                                 {numScreen === 3 ? (
                                     <ButtonComponent
                                         content={'Cancelar'}
@@ -158,7 +185,7 @@ const EventScreen = () => {
                                         }
                                         size={32}
                                         iconColor={theme.colors.primary}
-                                        style={styles.bottomIcon}
+                                        style={bottomIcon}
                                     />
                                 )}
                                 <ButtonComponent

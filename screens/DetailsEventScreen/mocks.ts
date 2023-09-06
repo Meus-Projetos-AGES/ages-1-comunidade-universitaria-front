@@ -12,7 +12,8 @@ export const screen = [
         hashtags: '#sinuca #esporte #campeonato #pucrs',
         eventDescription:
             'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
-        buttonContent: 'Inscrever-se'
+        buttonContent: 'Inscrever-se',
+        isEventOwner: 1
     },
     {
         id: 2,
@@ -27,7 +28,8 @@ export const screen = [
         hashtags: '#ginastica #esporte #pucrs',
         eventDescription:
             'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
-        buttonContent: 'Inscrito'
+        buttonContent: 'Inscrito',
+        isEventOwner: 1
     },
     {
         id: 3,
@@ -42,7 +44,8 @@ export const screen = [
         hashtags: '#hackatona #tecnologia #pucrs #computacao',
         eventDescription:
             'Hackatona de computacao da PUCRS, venha participar!',
-        buttonContent: 'Editar Informações'
+        buttonContent: 'Editar Informações',
+        isEventOwner: 1
     },
     {
         id: 4,
@@ -57,6 +60,7 @@ export const screen = [
         hashtags: '#hackatona #tecnologia #pucrs #computacao',
         eventDescription:
             'Hackatona de computacao da PUCRS, venha participar!',
-        buttonContent: 'Editar Informações'
+        buttonContent: 'Salvar Informações',
+        isEventOwner: 1
     }
 ];
