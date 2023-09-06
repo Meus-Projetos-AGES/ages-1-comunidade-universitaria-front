@@ -1,31 +1,33 @@
-import React from 'react';
+//import { useNavigation } from '@react-navigation/native'
+import React from 'react'
 import {
-    View,
-    Text,
+    Dimensions,
     Image,
-    TouchableOpacity,
     Keyboard,
+    Text,
+    TouchableOpacity,
     TouchableWithoutFeedback,
-    Dimensions
-} from 'react-native';
-import { styles } from './styles';
-import { Checkbox, TextInput } from 'react-native-paper';
-import { theme } from '../../theme';
-import { useNavigation } from '@react-navigation/native';
-import { ButtonComponent } from '../../components/ButtonComponent';
+    View,
+} from 'react-native'
+import { Checkbox, TextInput } from 'react-native-paper'
+import { ButtonComponent } from '../../components/ButtonComponent'
+import { theme } from '../../theme'
+import { styles } from './styles'
 
 const Login = () => {
-    const windowWidth = Dimensions.get('window').width;
-    const [checked, setChecked] = React.useState(false);
-    const navigation = useNavigation();
+    const windowWidth = Dimensions.get('window').width
+    const [checked, setChecked] = React.useState(false)
+
+    // TODO chamar aqui a navegação
+    //const navigation = useNavigation()
 
     const onPress = () => {
-        setChecked(!checked);
-    };
+        setChecked(!checked)
+    }
 
     const dismissKeyboard = () => {
-        Keyboard.dismiss();
-    };
+        Keyboard.dismiss()
+    }
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
@@ -70,14 +72,14 @@ const Login = () => {
                         <View style={{ paddingHorizontal: 40 }}>
                             <ButtonComponent
                                 content="Entrar"
-                                onPress={() => navigation.navigate('Home')}
+                                onPress={() => console.log('login')} // TODO adicionar aqui navegação após auth
                                 mode="contained"
                             />
                         </View>
 
                         <Text style={styles.or}>ou</Text>
 
-                        <TouchableOpacity onPress={() => navigation.navigate('Event')}>
+                        <TouchableOpacity>
                             <View style={styles.microsoftInput}>
                                 <Image
                                     source={require('../../assets/microsoftLogo.png')}
@@ -92,7 +94,7 @@ const Login = () => {
                     <View style={styles.registerWrapper}>
                         <Text>Não possui uma conta? </Text>
                         <Text
-                            onPress={() => navigation.navigate('Home')}
+                            onPress={() => console.log('sign up')} // TODO adicionar aqui navegação para sign up
                             style={{ color: theme.colors.primary }}
                         >
                             Cadastre-se
@@ -101,7 +103,7 @@ const Login = () => {
                 </View>
             </View>
         </TouchableWithoutFeedback>
-    );
-};
+    )
+}
 
-export default Login;
+export default Login

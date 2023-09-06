@@ -1,8 +1,8 @@
-import { Dimensions, StyleSheet } from "react-native";
-import { theme } from "../../theme";
+import { Dimensions, StyleSheet } from 'react-native'
+import { theme } from '../../theme'
 
-const windowWidth = Dimensions.get('screen').width;
-const windowHeight = Dimensions.get('screen').height;
+const windowWidth = Dimensions.get('screen').width
+const windowHeight = Dimensions.get('screen').height
 
 export const styles = StyleSheet.create({
     container: {
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
         maxHeight: windowHeight * 0.25,
     },
     image: {
-        width: "60%",
+        width: '60%',
         maxHeight: '100%',
         resizeMode: 'contain',
         alignSelf: 'center',
@@ -29,25 +29,25 @@ export const styles = StyleSheet.create({
         paddingLeft: windowWidth * 0.05,
         marginBottom: 5,
         fontWeight: 'bold',
-        shadowColor: "#00000099",
+        shadowColor: '#00000099',
         shadowOffset: {
             width: 0,
-            height:0,
+            height: 0,
         },
         shadowOpacity: 0.25,
         shadowRadius: 2,
         elevation: 15,
     },
     passwordRemember: {
-        flexDirection: 'row', 
+        flexDirection: 'row',
         alignItems: 'center',
         paddingTop: windowWidth * 0.03,
         paddingLeft: windowWidth * 0.09,
         paddingBottom: windowWidth * 0.07,
-        color: "#000000CC",
+        color: '#000000CC',
     },
     or: {
-        color: "#00000099",
+        color: '#00000099',
         alignSelf: 'center',
         fontFamily: 'sora-bold',
         fontSize: 14,
@@ -63,23 +63,23 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         height: 42,
         flexDirection: 'row',
-        shadowColor: "#000",
-        
+        shadowColor: '#000',
+
         shadowOffset: {
-        width: 0,
-        height: 0
+            width: 0,
+            height: 0,
         },
         shadowOpacity: 0.15,
         shadowRadius: 2,
-        elevation: 2
+        elevation: 2,
     },
     microsoftButtonText: {
-        color: "#000000CC",
+        color: '#000000CC',
         fontSize: 12,
         paddingLeft: windowWidth * 0.04,
         fontFamily: 'sora-regular',
     },
-    microsoftLogo : {
+    microsoftLogo: {
         marginLeft: 20,
     },
     registerWrapper: {
@@ -90,5 +90,5 @@ export const styles = StyleSheet.create({
         color: '#606060',
         fontFamily: 'sora-bold',
         fontSize: 13,
-    }
-});
+    },
+})
