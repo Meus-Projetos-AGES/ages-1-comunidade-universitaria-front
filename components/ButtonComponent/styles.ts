@@ -15,9 +15,9 @@ export const buttonComponentStyles = StyleSheet.create({
         borderColor: gray400,
     },
     textButton: {
-        fontSize: 18,
+        fontSize: 16,
         fontFamily: 'sora-bold',
-        paddingVertical: 10,
+        paddingVertical: 7,
         color: 'white',
     },
     textButtonOutline: {

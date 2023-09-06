@@ -4,11 +4,11 @@ import { PaperProvider } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useFonts } from 'expo-font'
-import { StatusBar } from 'expo-status-bar'
 import * as SplashScreen from 'expo-splash-screen'
+import { StatusBar } from 'expo-status-bar'
 
-import { theme } from './theme'
 import Routes from './routes'
+import { theme } from './theme'
 
 export default function App() {
     const [fontsLoaded, fontError] = useFonts({
