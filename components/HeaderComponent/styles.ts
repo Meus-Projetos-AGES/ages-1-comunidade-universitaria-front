@@ -18,15 +18,15 @@ export const headerComponentStyles = StyleSheet.create({
     headerTitle: {
         color: primary,
         fontFamily: 'sora-semibold',
-        fontSize: 24,
-        flex: 1,
+        fontSize: 24
     },
     headerBackButtonContainer: {
-        flex: 1,
-    },
-    headerBackButton: {
-        backgroundColor: lightBlue,
         width: 32,
         height: 32,
+        backgroundColor: lightBlue,
+        borderRadius: 25,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
+})
 })
