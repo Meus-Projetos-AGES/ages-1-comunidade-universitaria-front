@@ -1,9 +1,11 @@
+import { isEventFree } from "./index";
+
 export const screen = [
     {
         id: 1,
         eventName: 'Sinuca no 15',
         eventPlace: '1º andar do predio 15',
-        freeOrNot: 'FREE',
+        freeOrNot: 1,
         eventCommunity: 'PUCRS',
         eventOwner: 'Baianinho de Maua',
         eventDate: '16 DEZ',
@@ -19,7 +21,7 @@ export const screen = [
         id: 2,
         eventName: 'Aula de Ginastica',
         eventPlace: 'Ginasio Poliesportivo',
-        freeOrNot: '$',
+        freeOrNot: 0,
         eventCommunity: 'PUCRS',
         eventOwner: 'Daiane dos Santos',
         eventDate: '10 FEV',
@@ -35,7 +37,7 @@ export const screen = [
         id: 3,
         eventName: 'Hackatona',
         eventPlace: 'Predio 32',
-        freeOrNot: '$',
+        freeOrNot: 1,
         eventOwner: 'Professores da PUCRS',
         eventCommunity: 'PUCRS',
         eventDate: '21 JUN',
@@ -45,13 +47,14 @@ export const screen = [
         eventDescription:
             'Hackatona de computacao da PUCRS, venha participar!',
         buttonContent: 'Editar Informações',
-        isEventOwner: 1
+        isEventOwner: 1,
+        isSubscribed: true
     },
     {
         id: 4,
         eventName: 'Hackatona',
         eventPlace: 'Predio 32',
-        freeOrNot: 'FREE',
+        freeOrNot: 1,
         eventOwner: 'Professores da PUCRS',
         eventCommunity: 'PUCRS',
         eventDate: '21 JUN',

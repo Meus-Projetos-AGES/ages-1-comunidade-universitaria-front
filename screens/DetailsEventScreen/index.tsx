@@ -15,12 +15,21 @@ import { ButtonComponent } from '../../components/ButtonComponent';
 import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
 import { useState } from 'react';
-import { Platform } from 'react-native';
-import { screen } from './mocks'
+import { screen } from './mocks';
+
+export function isEventFree(screen, numScreen) {
+    if (screen[numScreen].freeOrNot === 0) {
+        return 'FREE';
+    } else {
+        return '$';
+    }
+}
 
 const EventScreen = () => {
     const navigation = useNavigation();
     const [numScreen, setnumScreen] = useState(0);
+    const [buttonText, setButtonText] = useState('Inscrever-se');
+    const [isSubscribed, setIsSubscribed] = useState(false);
 
     function advanceScreen() {
         if (numScreen < screen.length - 1) {
@@ -29,10 +38,21 @@ const EventScreen = () => {
     }
 
     function backScreen() {
-        if (numScreen == 0) {
+        if (numScreen === 0) {
             navigation.navigate('Home');
+        } else {
+            setnumScreen(numScreen - 1);
         }
-        setnumScreen(numScreen - 1);
+    }
+
+    function handleButtonClick() {
+        if (isSubscribed) {
+            setIsSubscribed(false);
+            setButtonText('Inscrever-se');
+        } else {
+            setIsSubscribed(true);
+            setButtonText('Inscrito');
+        }
     }
 
     function openLink() {
@@ -110,7 +130,7 @@ const EventScreen = () => {
                             </View>
                             <View style={eventPriceWrapper}>
                                 <Text style={eventPrice}>
-                                        {screen[numScreen].freeOrNot}
+                                    {isEventFree(screen, numScreen)} 
                                 </Text>
                             </View>
                         </View>
@@ -181,7 +201,7 @@ const EventScreen = () => {
                                 ) : (
                                     <IconButton
                                         icon={
-                                            numScreen == 2 ? 'pencil' : 'thumb-up'
+                                            numScreen === 2 ? 'pencil' : 'thumb-up'
                                         }
                                         size={32}
                                         iconColor={theme.colors.primary}
@@ -189,9 +209,9 @@ const EventScreen = () => {
                                     />
                                 )}
                                 <ButtonComponent
-                                    content={screen[numScreen].buttonContent}
-                                    onPress={() => advanceScreen()}
-                                    mode={numScreen == 2 ? 'outlined' : 'contained'}
+                                    content={buttonText}
+                                    onPress={() => handleButtonClick()}
+                                    mode={'contained'}
                                 />
                             </View>
                         </View>
