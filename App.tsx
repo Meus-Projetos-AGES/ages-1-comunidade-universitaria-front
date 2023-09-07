@@ -1,20 +1,13 @@
 import { useCallback } from 'react'
-import { View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 // Expo
 import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 
-// Navegação
-import { NavigationContainer } from '@react-navigation/native'
-
-// Componentes
-import SignUp from './screens/SignUp/'
-import Groups from './screens/groups'
-import Home from './screens/home'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import Routes from './routes'
 import { theme } from './theme'
 
 export default function App() {
@@ -36,38 +29,18 @@ export default function App() {
     }
 
     return (
-        <SafeAreaView style={{ flex: 1 }}>
-            <PaperProvider theme={theme}>
+        <PaperProvider theme={theme}>
                 <StatusBar
                     style="dark"
                     translucent={false}
                     backgroundColor="transparent"
                 />
-                <View
+                <SafeAreaView
                     style={{flex: 1, justifyContent: 'center' }}
                     onLayout={onLayoutRootView}
                 >
-                    <NavigationContainer>
-                        <Stack.Navigator>
-                            <Stack.Screen
-                                name="Home"
-                                component={Home}
-                                options={{ title: 'Início' }}
-                            />
-                            <Stack.Screen
-                                name="Groups"
-                                component={Groups}
-                                options={{ title: 'Grupos' }}
-                            />
-                            <Stack.Screen
-                                name="SignUp"
-                                component={SignUp}
-                                options={{ headerShown: false }}
-                            />
-                        </Stack.Navigator>
-                    </NavigationContainer>
-                </View>
-            </PaperProvider>
-        </SafeAreaView>
+                    <Routes />
+                </SafeAreaView>
+        </PaperProvider>
     )
 }

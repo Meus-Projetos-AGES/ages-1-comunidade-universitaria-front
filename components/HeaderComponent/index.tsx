@@ -1,7 +1,6 @@
 import { View } from 'react-native'
 import { Appbar, Text } from 'react-native-paper'
 import { theme } from '../../theme'
-import { headerComponentStyles } from './styles'
 
 const { Header, BackAction } = Appbar
 
@@ -17,15 +16,28 @@ export function HeaderComponent({
     goBackFunction,
 }: HeaderComponentProps) {
     const {
-        colors: { primary },
+        colors: { primary, lightBlue },
     } = theme
-    const { headerContainer, headerTitle, headerBackButtonContainer } =
-        headerComponentStyles
 
     return (
-        <Header style={headerContainer}>
+        <Header
+            style={{
+                paddingHorizontal: 20,
+                paddingTop: 20,
+                backgroundColor: 'white',
+            }}
+        >
             {canGoBack ? (
-                <View style={headerBackButtonContainer}>
+                <View
+                    style={{
+                        width: 32,
+                        height: 32,
+                        backgroundColor: lightBlue,
+                        borderRadius: 25,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
                     <BackAction
                         iconColor={primary}
                         size={18}
@@ -33,12 +45,19 @@ export function HeaderComponent({
                     />
                 </View>
             ) : null}
-            <View style={headerTitleContainer}>
+            <View
+                style={{
+                    flex: 1,
+                    paddingRight: 32,
+                }}
+            >
                 <Text
-                    style={[
-                        headerTitle,
-                        { textAlign: canGoBack ? 'center' : 'left' },
-                    ]}
+                    style={{
+                        textAlign: canGoBack ? 'center' : 'left',
+                        color: primary,
+                        fontFamily: 'sora-semibold',
+                        fontSize: 24,
+                    }}
                 >
                     {title}
                 </Text>
