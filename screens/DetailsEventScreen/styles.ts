@@ -4,32 +4,38 @@ import { theme } from "../../theme";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
+const commonIconStyle = {
+    backgroundColor: theme.colors.lightBlue,
+    color: theme.colors.primary,
+};
+
+const boldText = {
+    fontFamily: 'sora-bold',
+};
+
 export const styles = StyleSheet.create({
     header: {
         backgroundColor: theme.colors.background,
-        paddingBottom: 80,
     },
     image: {
         width: windowWidth,
-        height: windowHeight * 0.15,
-        minHeight: 200,
+        height: Math.max(windowHeight * 0.15, 200),
     },
-    goBackIcon: {
-        position: 'absolute',
-        top: '30%',
+    topLeftIcons: {
         left: '7%',
-        backgroundColor: theme.colors.lightBlue,
-    },
-    shareIcon: {
         position: 'absolute',
-        backgroundColor: theme.colors.lightBlue,
         top: '30%',
+        ...commonIconStyle,
+    },
+    topRightIcons: {
         right: '7%',
+        position: 'absolute',
+        top: '30%',
+        ...commonIconStyle,
     },
     screen: {
         backgroundColor: theme.colors.background,
-        paddingLeft: 30,
-        paddingRight: 30,
+        paddingHorizontal: 30,
     },
     container: {
         flexDirection: 'row',
@@ -38,12 +44,12 @@ export const styles = StyleSheet.create({
     },
     eventName: {
         fontSize: 22,
-        fontFamily: 'sora-bold',
+        ...boldText,
     },
     eventPlace: {
         fontSize: 13,
         color: "#00000066",
-        fontFamily: 'sora-bold',
+        ...boldText,
     },
     eventPriceWrapper: {
         alignItems: 'center',
@@ -56,10 +62,10 @@ export const styles = StyleSheet.create({
     eventPrice: {
         color: '#fff',
         fontSize: 16,
-        fontFamily: 'sora-bold',
+        ...boldText,
     },
     eventCommunity: {
-        fontFamily: 'sora-bold',
+        ...boldText,
         fontSize: 14,
         paddingTop: 20,
     },
@@ -71,7 +77,8 @@ export const styles = StyleSheet.create({
     eventOwner: {
         fontSize: 13,
         color: "#000000B2",
-        fontFamily: 'sora-bold',
+        
+        ...boldText,
     },
     eventWrapper: {
         flexDirection: 'row',
@@ -80,12 +87,14 @@ export const styles = StyleSheet.create({
     },
     eventDate: {
         fontSize: 14,
-        fontFamily: 'sora-bold',
+        
+        ...boldText,
         flex: 1,
     },
     eventHour: {
         fontSize: 14,
-        fontFamily: 'sora-bold',
+        
+        ...boldText,
         flex: 1,
     },
     eventLocaleWrapper: {
@@ -95,7 +104,7 @@ export const styles = StyleSheet.create({
     },
     eventLocale: {
         fontSize: 14,
-        fontFamily: 'sora-bold',
+        ...boldText,
     },
     icons: {
         backgroundColor: theme.colors.lightBlue,
@@ -104,14 +113,14 @@ export const styles = StyleSheet.create({
     hashtags: {
         flexDirection: 'row',
         paddingTop: 16,
-        fontWeight: 'normal',
         fontSize: 12,
     },
     eventDescriptionWrapper: {
         paddingTop: 20,
     },
     eventDescriptionTitle: {
-        fontFamily: 'sora-bold',
+        
+        ...boldText,
         fontSize: 14,
     },
     eventDescription: {
@@ -125,7 +134,6 @@ export const styles = StyleSheet.create({
         width: windowWidth * 0.55,
     },
     bottomIcon: {
-        backgroundColor: theme.colors.lightBlue,
-        color: theme.colors.primary,
+        ...commonIconStyle,
     },
 });

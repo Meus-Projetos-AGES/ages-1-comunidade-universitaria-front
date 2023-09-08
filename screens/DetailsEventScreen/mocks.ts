@@ -1,6 +1,4 @@
-import { isEventFree } from "./index";
-
-export const screen = [
+export const event = [
     {
         id: 1,
         eventName: 'Sinuca no 15',
@@ -15,7 +13,7 @@ export const screen = [
         eventDescription:
             'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
         buttonContent: 'Inscrever-se',
-        isEventOwner: 1
+        EventOwnerID: '555'
     },
     {
         id: 2,
@@ -26,12 +24,12 @@ export const screen = [
         eventOwner: 'Daiane dos Santos',
         eventDate: '10 FEV',
         eventHour: '10:00',
-        eventLocale: 'PUCRS - Av. Ipiranga, 6681.',
+        eventLocale: 'PUCRS - Av. Ipiranga, 6681, Ginasio',
         hashtags: '#ginastica #esporte #pucrs',
         eventDescription:
             'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
         buttonContent: 'Inscrito',
-        isEventOwner: 1
+        EventOwnerID: '918'
     },
     {
         id: 3,
@@ -47,23 +45,6 @@ export const screen = [
         eventDescription:
             'Hackatona de computacao da PUCRS, venha participar!',
         buttonContent: 'Editar Informações',
-        isEventOwner: 1,
-        isSubscribed: true
+        EventOwnerID: '972'
     },
-    {
-        id: 4,
-        eventName: 'Hackatona',
-        eventPlace: 'Predio 32',
-        freeOrNot: 1,
-        eventOwner: 'Professores da PUCRS',
-        eventCommunity: 'PUCRS',
-        eventDate: '21 JUN',
-        eventHour: '14:00',
-        eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
-        hashtags: '#hackatona #tecnologia #pucrs #computacao',
-        eventDescription:
-            'Hackatona de computacao da PUCRS, venha participar!',
-        buttonContent: 'Salvar Informações',
-        isEventOwner: 1
-    }
 ];

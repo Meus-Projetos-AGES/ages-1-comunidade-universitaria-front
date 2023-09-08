@@ -1,67 +1,68 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     View,
-    Text,
     Image,
     TouchableOpacity,
     Keyboard,
     TouchableWithoutFeedback,
-    ScrollView,
-    Linking
+    ScrollView
 } from 'react-native';
-import { styles } from './styles';
-import { useNavigation } from '@react-navigation/native';
-import { ButtonComponent } from '../../components/ButtonComponent';
 import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
-import { useState } from 'react';
-import { screen } from './mocks';
-
-export function isEventFree(screen, numScreen) {
-    if (screen[numScreen].freeOrNot === 0) {
-        return 'FREE';
-    } else {
-        return '$';
-    }
-}
+import { event } from './mocks';
+import * as Clipboard from 'expo-clipboard';
+import { useNavigation } from '@react-navigation/native';
+import { ButtonComponent } from '../../components/ButtonComponent';
+import { styles } from './styles';
+import EventDetails from './EventDetails';
 
 const EventScreen = () => {
     const navigation = useNavigation();
-    const [numScreen, setnumScreen] = useState(0);
-    const [buttonText, setButtonText] = useState('Inscrever-se');
-    const [isSubscribed, setIsSubscribed] = useState(false);
+    const [numEvent] = useState(0);
+    const [isUserSubscribed, setIsSubscribed] = useState(false);
+    const [isImageBrightened, setIsImageBrightened] = useState(false);
+    const [showEditButton, setShowEditButton] = useState(false);
+    const [isEditEnabled, setIsEditEnabled] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
 
-    function advanceScreen() {
-        if (numScreen < screen.length - 1) {
-            setnumScreen(numScreen + 1);
+
+
+    const currentUserId = '918';
+    const eventOwnerId = event[numEvent].EventOwnerID;
+    const isEventOwner = currentUserId === eventOwnerId;
+
+    useEffect(() => {
+        if (isEventOwner) {
+            setShowEditButton(true);
         }
+    }, []);
+
+    const toggleSubscriptionState = () => {
+        setIsSubscribed(!isUserSubscribed);
+    };
+
+    const handleEditEvent = () => {
+        setIsImageBrightened(true);
+        setShowEditButton(true);
+        setIsEditEnabled(true);
+        setIsEditing(!isEditing);
+    };
+
+    const handleCancel = () => {
+        setIsImageBrightened(false);
+        setShowEditButton(false);
+        setIsEditEnabled(false);
+        setIsEditing(!isEditing);
     }
 
-    function backScreen() {
-        if (numScreen === 0) {
-            navigation.navigate('Home');
-        } else {
-            setnumScreen(numScreen - 1);
-        }
-    }
+    const editEventScreen = () => {
+        navigation.navigate('Home');
+    };
 
-    function handleButtonClick() {
-        if (isSubscribed) {
-            setIsSubscribed(false);
-            setButtonText('Inscrever-se');
-        } else {
-            setIsSubscribed(true);
-            setButtonText('Inscrito');
-        }
-    }
-
-    function openLink() {
-        const url =
-            'https://cdn.w600.comps.canstockphoto.com.br/dedo-meio-desenho_csp98957647.jpg';
-        Linking.openURL(url).catch((err) =>
-            console.error('An error occurred', err)
-        );
-    }
+    const copyToClipboard = () => {
+        const url = 'https://www.google.com/';
+        Clipboard.setStringAsync(url);
+    };
 
     const dismissKeyboard = () => {
         Keyboard.dismiss();
@@ -70,28 +71,10 @@ const EventScreen = () => {
     const {
         header,
         image,
-        goBackIcon,
-        shareIcon,
-        container,
-        eventName,
-        eventPlace,
-        eventPriceWrapper,
-        eventPrice,
-        eventCommunity,
-        eventOwnerWrapper,
-        eventOwner,
-        eventWrapper,
-        icons,
-        eventDate,
-        eventHour,
-        eventLocaleWrapper,
-        eventLocale,
-        hashtags,
-        eventDescriptionWrapper,
-        eventDescriptionTitle,
-        eventDescription,
+        topLeftIcons,
+        topRightIcons,
         buttonsStyle,
-        bottomIcon,
+        bottomIcon
     } = styles;
 
     return (
@@ -99,120 +82,81 @@ const EventScreen = () => {
             <ScrollView>
                 <View style={header}>
                     <Image
-                        style={image}
+                        style={
+                            isImageBrightened
+                                ? { ...image, opacity: 0.5 }
+                                : image
+                        }
                         source={require('../../assets/imageEventDetails.png')}
                     />
                     <IconButton
-                        icon="keyboard-backspace"
+                        icon={'keyboard-backspace'}
                         size={20}
                         iconColor={theme.colors.primary}
-                        onPress={backScreen}
-                        style={goBackIcon}
+                        onPress={() => navigation.goBack()}
+                        style={topLeftIcons}
                     />
-                    <IconButton
-                        icon="share-variant"
-                        size={20}
-                        iconColor={theme.colors.primary}
-                        onPress={openLink}
-                        style={shareIcon}
-                    />
+                    {!showEditButton ? (
+                        <IconButton
+                            icon="share-variant"
+                            iconColor={theme.colors.primary}
+                            size={20}
+                            onPress={copyToClipboard}
+                            style={topRightIcons}
+                        />
+                    ) : (
+                        <IconButton
+                            icon="pencil"
+                            size={20}
+                            iconColor={theme.colors.primary}
+                            onPress={editEventScreen}
+                            style={topRightIcons}
+                            disabled={!isEditEnabled}
+                        />
+                    )}
                 </View>
                 <View style={styles.screen}>
-                    <View>
-                        <View style={container}>
-                            <View>
-                                <Text style={eventName}>
-                                    {screen[numScreen].eventName}
-                                </Text>
-                                <Text style={eventPlace}>
-                                    {screen[numScreen].eventPlace}
-                                </Text>
-                            </View>
-                            <View style={eventPriceWrapper}>
-                                <Text style={eventPrice}>
-                                    {isEventFree(screen, numScreen)} 
-                                </Text>
-                            </View>
-                        </View>
-                        <Text style={eventCommunity}>
-                            {screen[numScreen].eventCommunity}
-                        </Text>
-                        <View style={eventOwnerWrapper}>
-                            <Text style={{ color: '#00000066', fontSize: 13 }}>
-                                Organizado por{' '}
-                            </Text>
-                            <Text style={eventOwner}>
-                                {screen[numScreen].eventOwner}
-                            </Text>
-                        </View>
-                        <View style={eventWrapper}>
-                            <IconButton
-                                size={20}
-                                icon="calendar"
-                                style={icons}
-                                iconColor={theme.colors.primary}
-                            />
-                            <Text style={eventDate}>
-                                {screen[numScreen].eventDate}
-                            </Text>
-                            <IconButton
-                                size={20}
-                                icon="clock"
-                                style={icons}
-                                iconColor={theme.colors.primary}
-                            />
-                            <Text style={eventHour}>
-                                {screen[numScreen].eventHour}
-                            </Text>
-                        </View>
-                        <View style={eventLocaleWrapper}>
-                            <IconButton
-                                size={20}
-                                icon="map-marker"
-                                style={icons}
-                                iconColor={theme.colors.primary}
-                            />
-                            <Text style={eventLocale}>
-                                {screen[numScreen].eventLocale}
-                            </Text>
-                        </View>
-                        <Text style={hashtags}>
-                            {screen[numScreen].hashtags}
-                        </Text>
-
-                        <View style={eventDescriptionWrapper}>
-                            <Text style={eventDescriptionTitle}>
-                                Descrição
-                            </Text>
-                            <Text style={eventDescription}>
-                                {screen[numScreen].eventDescription}
-                            </Text>
-                        </View>
+                    <View style={styles.container}>
+                        <EventDetails event={event[numEvent]} />
                     </View>
                     <TouchableOpacity>
-                        <View style={{alignItems: 'center', paddingRight: 75}}>
+                        <View
+                            style={{ alignItems: 'center', paddingRight: 75 }}
+                        >
                             <View style={buttonsStyle}>
-                                {numScreen === 3 ? (
-                                    <ButtonComponent
-                                        content={'Cancelar'}
-                                        onPress={() => backScreen()}
-                                        mode="outlined"
+                                {isEventOwner ? (
+                                    <IconButton
+                                        icon='cancel'
+                                        size={32}
+                                        style={bottomIcon}
+                                        onPress={handleCancel}
+                                        mode="contained"
                                     />
                                 ) : (
                                     <IconButton
-                                        icon={
-                                            numScreen === 2 ? 'pencil' : 'thumb-up'
-                                        }
+                                        icon={'thumb-up'}
                                         size={32}
                                         iconColor={theme.colors.primary}
                                         style={bottomIcon}
                                     />
                                 )}
-                                <ButtonComponent
-                                    content={buttonText}
-                                    onPress={() => handleButtonClick()}
-                                    mode={'contained'}
-                                />
+                                {isEventOwner ? (
+                                    <ButtonComponent
+                                        content="Editar Informações"
+                                        onPress={handleEditEvent}
+                                        mode="contained"
+                                    />
+                                ) : (
+                                    <ButtonComponent
+                                        content={
+                                            isUserSubscribed
+                                                ? 'Inscrito'
+                                                : 'Inscrever-se'
+                                        }
+                                        onPress={toggleSubscriptionState}
+                                        mode={'contained'}
+                                    />
+                                )}
                             </View>
                         </View>
                     </TouchableOpacity>
