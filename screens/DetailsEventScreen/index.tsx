@@ -4,6 +4,7 @@ import {
     Image,
     Keyboard,
     TouchableWithoutFeedback,
+    Dimensions
 } from 'react-native';
 import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
@@ -17,13 +18,18 @@ import imageEventsDetails from '../../assets/imageEventDetails.png';
 
 const EventScreen = () => {
     const navigation = useNavigation();
-    const [numEvent] = useState(1);
+    const [numEvent] = useState(0);
     const [isUserSubscribed, setIsSubscribed] = useState(false);
-    const [showEditButton, setShowEditButton] = useState(false);
+    const [, setShowEditButton] = useState(false);
 
     const currentUserId = '918';
     const eventOwnerID = event[numEvent].EventOwnerID;
     const isEventOwner = currentUserId === eventOwnerID;
+
+    const commonIconStyle = {
+        backgroundColor: theme.colors.secondary,
+        color: theme.colors.primary
+    };
 
     useEffect(() => {
         if (isEventOwner) {
@@ -36,7 +42,7 @@ const EventScreen = () => {
     };
 
     const editEventScreen = () => {
-        navigation.navigate('Home');
+        //navigation.navigate('Home');
     };
 
     const copyToClipboard = () => {
@@ -48,22 +54,15 @@ const EventScreen = () => {
         Keyboard.dismiss();
     };
 
-    const {
-        header,
-        image,
-        topLeftIcons,
-        topRightIcons,
-        bottomButtons,
-        bottomIcon,
-        circleStyle
-    } = styles;
-
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <View style={header}>
+            <View style={{ backgroundColor: theme.colors.background }}>
                 <View>
                     <Image
-                        style={image}
+                        style={{
+                            width: '100%',
+                            height: Math.max(Dimensions.get('window').height * 0.15, 200)
+                        }}
                         source={imageEventsDetails}
                     />
                     <IconButton
@@ -71,28 +70,48 @@ const EventScreen = () => {
                         size={20}
                         iconColor={theme.colors.primary}
                         onPress={() => navigation.goBack()}
-                        style={topLeftIcons}
+                        style={{
+                            left: '7%',
+                            position: 'absolute',
+                            top: '30%',
+                            ...commonIconStyle
+                        }}
                     />
                     <IconButton
                         icon="share-variant"
                         iconColor={theme.colors.primary}
                         size={20}
                         onPress={copyToClipboard}
-                        style={topRightIcons}
+                        style={{
+                            right: '7%',
+                            position: 'absolute',
+                            top: '30%',
+                            ...commonIconStyle
+                        }}
                     />
                 </View>
-                <View style={styles.screen}>
+                <View
+                    style={{
+                        backgroundColor: theme.colors.background,
+                        paddingHorizontal: 30
+                    }}
+                    >
                     <View style={{ paddingTop: 20 }}>
                         <EventDetails event={event[numEvent]} />
                     </View>
-                    <View style={{ alignItems: 'center', paddingRight: 70 }}>
-                        <View style={bottomButtons}>
-                            <View style={circleStyle}>
+                    <View style={{ paddingRight: 70 }}>
+                        <View style={styles.informationButtonsWrapper}>
+                            <View style={styles.circleStyle}>
                                 <IconButton
                                     icon={'thumb-up'}
                                     size={20}
                                     iconColor={theme.colors.primary}
-                                    style={bottomIcon}
+                                    style={{
+                                        backgroundColor: theme.colors.lightBlue
+                                    }}
+                                    onPress={() => {
+                                        console.log('oi');
+                                    }}
                                 />
                             </View>
                             {isEventOwner ? (
