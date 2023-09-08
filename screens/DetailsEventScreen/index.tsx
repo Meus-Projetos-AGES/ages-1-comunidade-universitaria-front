@@ -18,7 +18,7 @@ import EventDetails from './EventDetails';
 
 const EventScreen = () => {
     const navigation = useNavigation();
-    const [numEvent] = useState(0);
+    const [numEvent] = useState(1);
     const [isUserSubscribed, setIsSubscribed] = useState(false);
     const [isImageBrightened, setIsImageBrightened] = useState(false);
     const [showEditButton, setShowEditButton] = useState(false);
@@ -50,7 +50,7 @@ const EventScreen = () => {
 
     const handleCancel = () => {
         setIsImageBrightened(false);
-        setShowEditButton(false);
+        setShowEditButton(true);
         setIsEditEnabled(false);
         setIsEditing(!isEditing);
     }
