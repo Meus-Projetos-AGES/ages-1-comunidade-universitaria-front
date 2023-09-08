@@ -2,10 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
     View,
     Image,
-    TouchableOpacity,
     Keyboard,
     TouchableWithoutFeedback,
-    ScrollView
 } from 'react-native';
 import { IconButton } from 'react-native-paper';
 import { theme } from '../../theme';
@@ -15,21 +13,17 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonComponent } from '../../components/ButtonComponent';
 import { styles } from './styles';
 import EventDetails from './EventDetails';
+import imageEventsDetails from '../../assets/imageEventDetails.png';
 
 const EventScreen = () => {
     const navigation = useNavigation();
     const [numEvent] = useState(1);
     const [isUserSubscribed, setIsSubscribed] = useState(false);
-    const [isImageBrightened, setIsImageBrightened] = useState(false);
     const [showEditButton, setShowEditButton] = useState(false);
-    const [isEditEnabled, setIsEditEnabled] = useState(false);
-    const [isEditing, setIsEditing] = useState(false);
-
-
 
     const currentUserId = '918';
-    const eventOwnerId = event[numEvent].EventOwnerID;
-    const isEventOwner = currentUserId === eventOwnerId;
+    const eventOwnerID = event[numEvent].EventOwnerID;
+    const isEventOwner = currentUserId === eventOwnerID;
 
     useEffect(() => {
         if (isEventOwner) {
@@ -40,20 +34,6 @@ const EventScreen = () => {
     const toggleSubscriptionState = () => {
         setIsSubscribed(!isUserSubscribed);
     };
-
-    const handleEditEvent = () => {
-        setIsImageBrightened(true);
-        setShowEditButton(true);
-        setIsEditEnabled(true);
-        setIsEditing(!isEditing);
-    };
-
-    const handleCancel = () => {
-        setIsImageBrightened(false);
-        setShowEditButton(true);
-        setIsEditEnabled(false);
-        setIsEditing(!isEditing);
-    }
 
     const editEventScreen = () => {
         navigation.navigate('Home');
@@ -73,21 +53,18 @@ const EventScreen = () => {
         image,
         topLeftIcons,
         topRightIcons,
-        buttonsStyle,
-        bottomIcon
+        bottomButtons,
+        bottomIcon,
+        circleStyle
     } = styles;
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <ScrollView>
-                <View style={header}>
+            <View style={header}>
+                <View>
                     <Image
-                        style={
-                            isImageBrightened
-                                ? { ...image, opacity: 0.5 }
-                                : image
-                        }
-                        source={require('../../assets/imageEventDetails.png')}
+                        style={image}
+                        source={imageEventsDetails}
                     />
                     <IconButton
                         icon={'keyboard-backspace'}
@@ -96,72 +73,49 @@ const EventScreen = () => {
                         onPress={() => navigation.goBack()}
                         style={topLeftIcons}
                     />
-                    {!showEditButton ? (
-                        <IconButton
-                            icon="share-variant"
-                            iconColor={theme.colors.primary}
-                            size={20}
-                            onPress={copyToClipboard}
-                            style={topRightIcons}
-                        />
-                    ) : (
-                        <IconButton
-                            icon="pencil"
-                            size={20}
-                            iconColor={theme.colors.primary}
-                            onPress={editEventScreen}
-                            style={topRightIcons}
-                            disabled={!isEditEnabled}
-                        />
-                    )}
+                    <IconButton
+                        icon="share-variant"
+                        iconColor={theme.colors.primary}
+                        size={20}
+                        onPress={copyToClipboard}
+                        style={topRightIcons}
+                    />
                 </View>
                 <View style={styles.screen}>
-                    <View style={styles.container}>
+                    <View style={{ paddingTop: 20 }}>
                         <EventDetails event={event[numEvent]} />
                     </View>
-                    <TouchableOpacity>
-                        <View
-                            style={{ alignItems: 'center', paddingRight: 75 }}
-                        >
-                            <View style={buttonsStyle}>
-                                {isEventOwner ? (
-                                    <IconButton
-                                        icon='cancel'
-                                        size={32}
-                                        style={bottomIcon}
-                                        onPress={handleCancel}
-                                        mode="contained"
-                                    />
-                                ) : (
-                                    <IconButton
-                                        icon={'thumb-up'}
-                                        size={32}
-                                        iconColor={theme.colors.primary}
-                                        style={bottomIcon}
-                                    />
-                                )}
-                                {isEventOwner ? (
-                                    <ButtonComponent
-                                        content="Editar Informações"
-                                        onPress={handleEditEvent}
-                                        mode="contained"
-                                    />
-                                ) : (
-                                    <ButtonComponent
-                                        content={
-                                            isUserSubscribed
-                                                ? 'Inscrito'
-                                                : 'Inscrever-se'
-                                        }
-                                        onPress={toggleSubscriptionState}
-                                        mode={'contained'}
-                                    />
-                                )}
+                    <View style={{ alignItems: 'center', paddingRight: 70 }}>
+                        <View style={bottomButtons}>
+                            <View style={circleStyle}>
+                                <IconButton
+                                    icon={'thumb-up'}
+                                    size={20}
+                                    iconColor={theme.colors.primary}
+                                    style={bottomIcon}
+                                />
                             </View>
+                            {isEventOwner ? (
+                                <ButtonComponent
+                                    content="Editar Informações"
+                                    onPress={editEventScreen}
+                                    mode={'contained'}
+                                />
+                            ) : (
+                                <ButtonComponent
+                                    content={
+                                        isUserSubscribed
+                                            ? 'Inscrito'
+                                            : 'Inscrever-se'
+                                    }
+                                    onPress={toggleSubscriptionState}
+                                    mode={'contained'}
+                                />
+                            )}
                         </View>
-                    </TouchableOpacity>
+                    </View>
                 </View>
-            </ScrollView>
+            </View>
         </TouchableWithoutFeedback>
     );
 };

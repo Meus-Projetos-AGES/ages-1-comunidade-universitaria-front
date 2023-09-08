@@ -27,7 +27,7 @@ export const event = [
         eventLocale: 'PUCRS - Av. Ipiranga, 6681, Ginasio',
         hashtags: '#ginastica #esporte #pucrs',
         eventDescription:
-            'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos',
+            'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos Aula de ginastica para alunos da PUCRS com a Daiane dos SantosAula de ginastica para alunos da PUCRS com a Daiane dos SantosAula de ginastica para alunos da PUCRS com a Daiane dos Santos ',
         buttonContent: 'Inscrito',
         EventOwnerID: '918'
     },

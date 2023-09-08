@@ -5,12 +5,19 @@ const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
 const commonIconStyle = {
-    backgroundColor: theme.colors.lightBlue,
+    backgroundColor: theme.colors.secondary,
     color: theme.colors.primary,
 };
 
 const boldText = {
     fontFamily: 'sora-bold',
+};
+
+const commonEventPriceStyle = {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#0054F7',
+    borderRadius: 25,
 };
 
 export const styles = StyleSheet.create({
@@ -35,7 +42,8 @@ export const styles = StyleSheet.create({
     },
     screen: {
         backgroundColor: theme.colors.background,
-        paddingHorizontal: 30,
+        paddingRight: 30,
+        paddingLeft: 30,
     },
     container: {
         flexDirection: 'row',
@@ -51,13 +59,15 @@ export const styles = StyleSheet.create({
         color: "#00000066",
         ...boldText,
     },
-    eventPriceWrapper: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#0054F7',
-        width: windowWidth * 0.15,
+    eventPriceWrapperFree: {
+        width: windowWidth * 0.165,
         height: windowHeight * 0.05,
-        borderRadius: 20,
+        ...commonEventPriceStyle,
+    },
+    eventPriceWrapper: {
+        width: windowWidth * 0.11,
+        height: windowHeight * 0.05,
+        ...commonEventPriceStyle,
     },
     eventPrice: {
         color: '#fff',
@@ -77,7 +87,6 @@ export const styles = StyleSheet.create({
     eventOwner: {
         fontSize: 13,
         color: "#000000B2",
-        
         ...boldText,
     },
     eventWrapper: {
@@ -87,20 +96,18 @@ export const styles = StyleSheet.create({
     },
     eventDate: {
         fontSize: 14,
-        
         ...boldText,
         flex: 1,
     },
     eventHour: {
         fontSize: 14,
-        
         ...boldText,
         flex: 1,
     },
     eventLocaleWrapper: {
         alignItems: 'center',
-        flexDirection: 'row',    
-        paddingTop: 12,    
+        flexDirection: 'row',
+        paddingTop: 12,
     },
     eventLocale: {
         fontSize: 14,
@@ -116,10 +123,11 @@ export const styles = StyleSheet.create({
         fontSize: 12,
     },
     eventDescriptionWrapper: {
+        maxHeight: 200,
         paddingTop: 20,
+        minHeight: 200,
     },
     eventDescriptionTitle: {
-        
         ...boldText,
         fontSize: 14,
     },
@@ -127,13 +135,24 @@ export const styles = StyleSheet.create({
         paddingTop: 10,
         fontSize: 14,
     },
-    buttonsStyle: {
-        flexDirection: 'row',
+    bottomButtons: {
         alignItems: 'center',
-        height: windowHeight * 0.35,
-        width: windowWidth * 0.55,
+        flexDirection: 'row',
+        width: windowWidth * 0.7,
+        gap: 15,
+        alignSelf: 'flex-end',
+        height: windowHeight * 0.25,
     },
     bottomIcon: {
-        ...commonIconStyle,
+        backgroundColor: theme.colors.lightBlue,
+        color: theme.colors.primary,
+    },
+    circleStyle: {
+        width: windowWidth * 0.15,
+        height: windowHeight * 0.068,
+        borderRadius: 50,
+        backgroundColor: theme.colors.lightBlue,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
 });
