@@ -1,58 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'
 import {
     View,
     Image,
     Keyboard,
     TouchableWithoutFeedback,
-    Dimensions
-} from 'react-native';
-import { IconButton } from 'react-native-paper';
-import { theme } from '../../theme';
-import { event } from './mocks';
-import * as Clipboard from 'expo-clipboard';
-import { useNavigation } from '@react-navigation/native';
-import { ButtonComponent } from '../../components/ButtonComponent';
-import { styles } from './styles';
-import EventDetails from './EventDetails';
-import imageEventsDetails from '../../assets/imageEventDetails.png';
+    Dimensions,
+} from 'react-native'
+import { IconButton } from 'react-native-paper'
+import { theme } from '../../theme'
+import { event } from './mocks'
+import * as Clipboard from 'expo-clipboard'
+import { useNavigation } from '@react-navigation/native'
+import { ButtonComponent } from '../../components/ButtonComponent'
+import { styles } from './styles'
+import EventDetails from './EventDetails'
+import imageEventsDetails from '../../assets/imageEventDetails.png'
 
 const EventScreen = () => {
-    const navigation = useNavigation();
-    const [numEvent] = useState(0);
-    const [isUserSubscribed, setIsSubscribed] = useState(false);
-    const [, setShowEditButton] = useState(false);
+    const navigation = useNavigation()
+    const [numEvent] = useState(0)
+    const [isUserSubscribed, setIsSubscribed] = useState(false)
+    const [, setShowEditButton] = useState(false)
 
-    const currentUserId = '918';
-    const eventOwnerID = event[numEvent].EventOwnerID;
-    const isEventOwner = currentUserId === eventOwnerID;
+    const currentUserId = '918'
+    const eventOwnerID = event[numEvent].EventOwnerID
+    const isEventOwner = currentUserId === eventOwnerID
 
     const commonIconStyle = {
         backgroundColor: theme.colors.secondary,
-        color: theme.colors.primary
-    };
+        color: theme.colors.primary,
+    }
 
     useEffect(() => {
         if (isEventOwner) {
-            setShowEditButton(true);
+            setShowEditButton(true)
         }
-    }, []);
+    }, [])
 
     const toggleSubscriptionState = () => {
-        setIsSubscribed(!isUserSubscribed);
-    };
+        setIsSubscribed(!isUserSubscribed)
+    }
 
     const editEventScreen = () => {
         //navigation.navigate('Home');
-    };
+    }
 
     const copyToClipboard = () => {
-        const url = 'https://www.google.com/';
-        Clipboard.setStringAsync(url);
-    };
+        const url = 'https://www.google.com/'
+        Clipboard.setStringAsync(url)
+    }
 
     const dismissKeyboard = () => {
-        Keyboard.dismiss();
-    };
+        Keyboard.dismiss()
+    }
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
@@ -61,7 +61,10 @@ const EventScreen = () => {
                     <Image
                         style={{
                             width: '100%',
-                            height: Math.max(Dimensions.get('window').height * 0.15, 200)
+                            height: Math.max(
+                                Dimensions.get('window').height * 0.15,
+                                200,
+                            ),
                         }}
                         source={imageEventsDetails}
                     />
@@ -74,7 +77,7 @@ const EventScreen = () => {
                             left: '7%',
                             position: 'absolute',
                             top: '30%',
-                            ...commonIconStyle
+                            ...commonIconStyle,
                         }}
                     />
                     <IconButton
@@ -86,16 +89,16 @@ const EventScreen = () => {
                             right: '7%',
                             position: 'absolute',
                             top: '30%',
-                            ...commonIconStyle
+                            ...commonIconStyle,
                         }}
                     />
                 </View>
                 <View
                     style={{
                         backgroundColor: theme.colors.background,
-                        paddingHorizontal: 30
+                        paddingHorizontal: 30,
                     }}
-                    >
+                >
                     <View style={{ paddingTop: 20 }}>
                         <EventDetails event={event[numEvent]} />
                     </View>
@@ -107,10 +110,10 @@ const EventScreen = () => {
                                     size={20}
                                     iconColor={theme.colors.primary}
                                     style={{
-                                        backgroundColor: theme.colors.lightBlue
+                                        backgroundColor: theme.colors.lightBlue,
                                     }}
                                     onPress={() => {
-                                        console.log('oi');
+                                        console.log('oi')
                                     }}
                                 />
                             </View>
@@ -136,7 +139,7 @@ const EventScreen = () => {
                 </View>
             </View>
         </TouchableWithoutFeedback>
-    );
-};
+    )
+}
 
-export default EventScreen;
+export default EventScreen

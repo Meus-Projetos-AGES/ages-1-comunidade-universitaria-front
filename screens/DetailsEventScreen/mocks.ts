@@ -13,7 +13,7 @@ export const event = [
         eventDescription:
             'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
         buttonContent: 'Inscrever-se',
-        EventOwnerID: '555'
+        EventOwnerID: '555',
     },
     {
         id: 2,
@@ -29,7 +29,7 @@ export const event = [
         eventDescription:
             'Aula de ginastica para alunos da PUCRS com a Daiane dos Santos Aula de ginastica para alunos da PUCRS com a Daiane dos SantosAula de ginastica para alunos da PUCRS com a Daiane dos SantosAula de ginastica para alunos da PUCRS com a Daiane dos Santos ',
         buttonContent: 'Inscrito',
-        EventOwnerID: '918'
+        EventOwnerID: '918',
     },
     {
         id: 3,
@@ -42,9 +42,8 @@ export const event = [
         eventHour: '14:00',
         eventLocale: 'PUCRS - Av. Ipiranga, 6681. Prédio 32',
         hashtags: '#hackatona #tecnologia #pucrs #computacao',
-        eventDescription:
-            'Hackatona de computacao da PUCRS, venha participar!',
+        eventDescription: 'Hackatona de computacao da PUCRS, venha participar!',
         buttonContent: 'Editar Informações',
-        EventOwnerID: '972'
+        EventOwnerID: '972',
     },
-];
+]

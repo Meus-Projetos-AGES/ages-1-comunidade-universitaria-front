@@ -1,8 +1,8 @@
-import { Dimensions, StyleSheet } from "react-native";
-import { theme } from "../../theme";
+import { Dimensions, StyleSheet } from 'react-native'
+import { theme } from '../../theme'
 
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+const windowWidth = Dimensions.get('window').width
+const windowHeight = Dimensions.get('window').height
 
 export const styles = StyleSheet.create({
     eventPriceWrapperFree: {
@@ -37,4 +37,4 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-});
+})
