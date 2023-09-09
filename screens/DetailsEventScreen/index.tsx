@@ -14,7 +14,6 @@ import { useNavigation } from '@react-navigation/native'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { styles } from './styles'
 import EventDetails from './EventDetails'
-import imageEventsDetails from '../../assets/imageEventDetails.png'
 
 const EventScreen = () => {
     const navigation = useNavigation()
@@ -45,9 +44,9 @@ const EventScreen = () => {
         //navigation.navigate('Home');
     }
 
-    const copyToClipboard = () => {
+    const copyToClipboard = async () => {
         const url = 'https://www.google.com/'
-        Clipboard.setStringAsync(url)
+        await Clipboard.setStringAsync(url)
     }
 
     const dismissKeyboard = () => {
@@ -66,7 +65,7 @@ const EventScreen = () => {
                                 200,
                             ),
                         }}
-                        source={imageEventsDetails}
+                        source={require('../../assets/imageEventDetails.png')}
                     />
                     <IconButton
                         icon={'keyboard-backspace'}
@@ -84,7 +83,9 @@ const EventScreen = () => {
                         icon="share-variant"
                         iconColor={theme.colors.primary}
                         size={20}
-                        onPress={copyToClipboard}
+                        onPress={() => {
+                            void copyToClipboard()
+                        }}
                         style={{
                             right: '7%',
                             position: 'absolute',
