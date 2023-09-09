@@ -1,7 +1,6 @@
 //import { useNavigation } from '@react-navigation/native'
 import React from 'react'
 import {
-    Dimensions,
     Image,
     Keyboard,
     Text,
@@ -15,7 +14,6 @@ import { theme } from '../../theme'
 import { styles } from './styles'
 
 const Login = () => {
-    const windowWidth = Dimensions.get('window').width
     const [checked, setChecked] = React.useState(false)
 
     // TODO chamar aqui a navegação

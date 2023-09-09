@@ -15,6 +15,7 @@
     "parserOptions": {
         "project": "./tsconfig.json"
     },
+    "ignorePatterns": ["*.config.js"],
     "plugins": ["@typescript-eslint", "react", "react-hooks", "prettier"],
     "rules": {
         "no-empty-function": "off",
