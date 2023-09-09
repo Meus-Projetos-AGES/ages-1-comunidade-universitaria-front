@@ -8,18 +8,23 @@ export default function InterestScreen(){
     const {
         interestContainer,
         interestFormContainer,
-        interestFormTitle,
+        interestTitle,
+        interestSubtitle,
         interestField,
     } = styles
 
     return (
         <View style={interestContainer}>
             <View style={interestFormContainer}>
-                <Text style={interestFormTitle}>Obtenha recomendações mais interessantes</Text>
+                <Text style={interestTitle}>Selecione seus interesses</Text>
+                <Text style={interestSubtitle}>Obtenha recomendações mais interessantes</Text>
             </View>
-            {/*<View>
-               Dentro dessa view tem que vir todos os botões (comédia, música, etc)
-            </View>*/}
+            <View style={{ paddingBottom: 40, paddingHorizontal: 30 }}>
+                <ButtonComponent
+                    content='Começar'
+                    onPress={() => { }}
+                />
+            </View>
         </View>    
         
         )
