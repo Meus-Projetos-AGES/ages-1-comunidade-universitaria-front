@@ -9,6 +9,7 @@ import { HomeIcon } from '../../assets/HomeIcon'
 import { EventsIcon } from '../../assets/EventsIcon'
 import { AccountIcon } from '../../assets/AccountIcon'
 import { GroupsIcon } from '../../assets/GroupsIcon'
+import CadastroEvento from '../../screens/CadastroEvento'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -66,7 +67,7 @@ export default function AppRoutes() {
             />
             <Screen
                 name="events"
-                component={HomeScreen}
+                component={CadastroEvento}
                 options={{
                     header: () => <HeaderComponent title="Eventos" />,
                     tabBarIcon: ({ color }) => (
