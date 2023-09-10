@@ -38,10 +38,47 @@ export default function InterestScreen() {
                 <View
                     style={{
                         flexWrap: 'wrap',
+                        flexDirection: 'row',
+                        gap: 10
                     }}
                 >
                     <TagComponent
                         content="Comédia"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Estudos"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Jogos"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Exatas"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Esportes"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Artes"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Eventos"
+                        isSelected={isSelected}
+                        onPress={() => setIsSelected(!isSelected)}
+                    />
+                    <TagComponent
+                        content="Humanas"
                         isSelected={isSelected}
                         onPress={() => setIsSelected(!isSelected)}
                     />
