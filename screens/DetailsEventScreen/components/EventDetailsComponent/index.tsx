@@ -1,8 +1,8 @@
-import React from 'react'
-import { View, Text } from 'react-native'
-import { styles } from './styles'
+import React, { useState } from 'react'
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
+import { styles } from '../../styles'
 import { IconButton } from 'react-native-paper'
-import { theme } from '../../theme'
+import { theme } from '../../../../theme'
 
 const eventsDateAndHourStyle = {
     flex: 1,
@@ -10,7 +10,14 @@ const eventsDateAndHourStyle = {
     fontFamily: 'sora-bold',
 }
 
-const EventDetails = ({ event }) => {
+const EventDetailsComponent = ({ event }) => {
+    const [isExpanded, setIsExpanded] = useState(false)
+
+    const toggleDescription = () => {
+        setIsExpanded(!isExpanded)
+    }
+
+
     return (
         <View>
             <View
@@ -27,7 +34,7 @@ const EventDetails = ({ event }) => {
                             fontFamily: 'sora-bold',
                         }}
                     >
-                        {event.eventName}
+                        {event?.eventName}
                     </Text>
                     <Text
                         style={{
@@ -138,33 +145,33 @@ const EventDetails = ({ event }) => {
             >
                 {event.hashtags}
             </Text>
-            <View
-                style={{
-                    maxHeight: 200,
-                    paddingTop: 20,
-                    minHeight: 200,
-                }}
-            >
-                <Text
-                    style={{
-                        fontFamily: 'sora-bold',
-                        fontSize: 14,
-                    }}
-                >
-                    Descrição
-                </Text>
-                <Text
-                    style={{
-                        paddingTop: 10,
-                        fontSize: 14,
-                        fontFamily: 'sora-regular',
-                    }}
-                >
-                    {event.eventDescription}
-                </Text>
+            <View>
+                <ScrollView style={{ maxHeight: isExpanded ? 'auto' : 200 }}>
+                    <Text style={{ fontFamily: 'sora-bold', fontSize: 14 }}>
+                        Descrição
+                    </Text>
+                    <Text
+                        style={{
+                            paddingTop: 10,
+                            fontSize: 14,
+                            fontFamily: 'sora-regular',
+                        }}
+                    >
+                        {isExpanded
+                            ? event.eventDescription
+                            : event.eventDescription.slice(0, 100)}
+                    </Text>
+                </ScrollView>
+                {event.eventDescription.length > 100 && (
+                    <TouchableOpacity onPress={toggleDescription}>
+                        <Text style={{ color: theme.colors.lightBlue }}>
+                            {isExpanded ? 'Ver menos' : 'Ver mais'}
+                        </Text>
+                    </TouchableOpacity>
+                )}
             </View>
         </View>
     )
 }
 
-export default EventDetails
+export default EventDetailsComponent
