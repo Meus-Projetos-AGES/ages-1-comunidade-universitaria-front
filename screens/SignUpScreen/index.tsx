@@ -1,16 +1,26 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useNavigation } from '@react-navigation/native'
+import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native'
+import {
+    Keyboard,
+    ScrollView,
+    Text,
+    TouchableWithoutFeedback,
+    View,
+} from 'react-native'
+import { TextInput, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
+import { useAuth } from '../../hooks/useAuth'
 import { ISignUp } from '../../shared/ISignUp'
+import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
-import { styles } from './styles'
 
-export default function SignUpScreen() {
-    const navigation = useNavigation<AuthNavigatorRoutesProps>()
+export function SignUpScreen() {
+    const {
+        colors: { gray500 },
+    } = useTheme<typeof theme>()
+    const { loading, signUp } = useAuth()
     const {
         control,
         getValues,
@@ -29,119 +39,182 @@ export default function SignUpScreen() {
         reValidateMode: 'onChange',
         resolver: zodResolver(signUpSchema),
     })
-    const {
-        signUpContainer,
-        signUpFormContainer,
-        signUpFormTitle,
-        signUpForm,
-        signUpField,
-    } = styles
+    const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
 
-    function dismissKeyboard() {
-        Keyboard.dismiss()
+    async function handleSignUp() {
+        await signUp(getValues())
     }
 
     return (
-        <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <View style={signUpContainer}>
-                <View style={signUpFormContainer}>
-                    <Text style={signUpFormTitle}>Dados Pessoais</Text>
-                    <View style={signUpForm}>
-                        <View style={signUpField}>
-                            <Controller
-                                control={control}
-                                name="name"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Nome"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.name?.message}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={signUpField}>
-                            <Controller
-                                control={control}
-                                name="lastName"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Sobrenome"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.lastName?.message}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={signUpField}>
-                            <Controller
-                                control={control}
-                                name="college"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Instituição de ensino"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.college?.message}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={signUpField}>
-                            <Controller
-                                control={control}
-                                name="email"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="E-mail"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.email?.message}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={signUpField}>
-                            <Controller
-                                control={control}
-                                name="password"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Criar Senha"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.password?.message}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={signUpField}>
-                            <Controller
-                                control={control}
-                                name="confirmPassword"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Confirmar Senha"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={
-                                            errors.confirmPassword?.message
-                                        }
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={{ paddingTop: 30 }}>
-                            <ButtonComponent
-                                content="Avançar"
-                                onPress={handleSubmit(getValues)}
-                            />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+            <ScrollView
+                contentContainerStyle={{ flexGrow: 1 }}
+                showsVerticalScrollIndicator={false}
+            >
+                <View style={{ flex: 1 }}>
+                    <View
+                        style={{
+                            flex: 1,
+                            paddingHorizontal: 30,
+                            paddingTop: 50,
+                        }}
+                    >
+                        <Text
+                            style={{
+                                fontFamily: 'sora-bold',
+                                fontSize: 14,
+                                color: gray500,
+                                paddingBottom: 20,
+                            }}
+                        >
+                            Dados Pessoais
+                        </Text>
+                        <View style={{ flex: 1, gap: 6 }}>
+                            <View style={{ width: '100%' }}>
+                                <Controller
+                                    control={control}
+                                    name="name"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Nome"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={errors.name?.message}
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ width: '100%' }}>
+                                <Controller
+                                    control={control}
+                                    name="lastName"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Sobrenome"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={
+                                                errors.lastName?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ width: '100%' }}>
+                                <Controller
+                                    control={control}
+                                    name="college"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Instituição de ensino"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={
+                                                errors.college?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ width: '100%' }}>
+                                <Controller
+                                    control={control}
+                                    name="email"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="E-mail"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={errors.email?.message}
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ width: '100%' }}>
+                                <Controller
+                                    control={control}
+                                    name="password"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Criar Senha"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            secureTextEntry={!passwordVisible}
+                                            right={
+                                                <TextInput.Icon
+                                                    icon={
+                                                        passwordVisible
+                                                            ? 'eye'
+                                                            : 'eye-off'
+                                                    }
+                                                    onPress={() =>
+                                                        setPasswordVisible(
+                                                            !passwordVisible,
+                                                        )
+                                                    }
+                                                />
+                                            }
+                                            errorMessage={
+                                                errors.password?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ width: '100%' }}>
+                                <Controller
+                                    control={control}
+                                    name="confirmPassword"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Confirmar Senha"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            secureTextEntry={!passwordVisible}
+                                            right={
+                                                <TextInput.Icon
+                                                    icon={
+                                                        passwordVisible
+                                                            ? 'eye'
+                                                            : 'eye-off'
+                                                    }
+                                                    onPress={() =>
+                                                        setPasswordVisible(
+                                                            !passwordVisible,
+                                                        )
+                                                    }
+                                                />
+                                            }
+                                            errorMessage={
+                                                errors.confirmPassword?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ paddingTop: 30 }}>
+                                <ButtonComponent
+                                    isLoading={loading}
+                                    content="Avançar"
+                                    onPress={handleSubmit(handleSignUp)}
+                                />
+                            </View>
                         </View>
                     </View>
                 </View>
-            </View>
+            </ScrollView>
         </TouchableWithoutFeedback>
     )
 }

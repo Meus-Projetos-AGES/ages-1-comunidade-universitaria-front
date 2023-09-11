@@ -2,7 +2,8 @@ import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { HeaderComponent } from '../../components/HeaderComponent'
-import SignUpScreen from '../../screens/SignUpScreen'
+import { SignInScreen } from '../../screens/SignInScreen'
+import { SignUpScreen } from '../../screens/SignUpScreen'
 
 type AuthRoutes = {
     signIn: undefined
@@ -19,17 +20,13 @@ export default function AuthRoutes() {
 
     return (
         <Navigator
-            screenOptions={{
-                headerShown: true,
-            }}
+            screenOptions={{ headerShown: true }}
             initialRouteName="signIn"
         >
             <Screen
                 name="signIn"
                 component={SignInScreen}
-                options={{
-                    headerShown: false,
-                }}
+                options={{ headerShown: false }}
             />
             <Screen
                 name="signUp"
@@ -44,9 +41,6 @@ export default function AuthRoutes() {
                     ),
                 }}
             />
-            {/* <Screen
-                name="interests"
-            /> */}
         </Navigator>
     )
 }

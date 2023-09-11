@@ -1,12 +1,13 @@
 import { useCallback } from 'react'
+import { StatusBar } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
 // Expo
 import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
-import { StatusBar } from 'expo-status-bar'
 
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { AuthProvider } from './contexts/AuthContext'
 import Routes from './routes'
 import { theme } from './theme'
 
@@ -29,18 +30,16 @@ export default function App() {
     }
 
     return (
-        <PaperProvider theme={theme}>
+        <AuthProvider>
+            <PaperProvider theme={theme}>
                 <StatusBar
-                    style="dark"
-                    translucent={false}
+                    barStyle="dark-content"
                     backgroundColor="transparent"
                 />
-                <SafeAreaView
-                    style={{flex: 1, justifyContent: 'center' }}
-                    onLayout={onLayoutRootView}
-                >
+                <SafeAreaView style={{ flex: 1 }} onLayout={onLayoutRootView}>
                     <Routes />
                 </SafeAreaView>
-        </PaperProvider>
+            </PaperProvider>
+        </AuthProvider>
     )
 }

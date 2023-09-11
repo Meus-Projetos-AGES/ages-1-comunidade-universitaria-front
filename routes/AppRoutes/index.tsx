@@ -1,14 +1,15 @@
-import { useTheme } from 'react-native-paper'
 import {
     BottomTabNavigationProp,
     createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs'
+import { useTheme } from 'react-native-paper'
+import { AccountIcon } from '../../assets/AccountIcon'
+import { EventsIcon } from '../../assets/EventsIcon'
+import { GroupsIcon } from '../../assets/GroupsIcon'
+import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
 import { HomeScreen } from '../../screens/HomeScreen'
-import { HomeIcon } from '../../assets/HomeIcon'
-import { EventsIcon } from '../../assets/EventsIcon'
-import { AccountIcon } from '../../assets/AccountIcon'
-import { GroupsIcon } from '../../assets/GroupsIcon'
+import { theme } from '../../theme'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -22,7 +23,7 @@ export type AppNavigatorRoutesProps = BottomTabNavigationProp<GeneralAppRoutes>
 const { Navigator, Screen } = createBottomTabNavigator<GeneralAppRoutes>()
 
 export default function AppRoutes() {
-    const { colors } = useTheme()
+    const { colors } = useTheme<typeof theme>()
 
     return (
         <Navigator
@@ -31,6 +32,7 @@ export default function AppRoutes() {
                 tabBarShowLabel: false,
                 tabBarHideOnKeyboard: true,
                 tabBarActiveTintColor: colors.primary,
+                tabBarInactiveTintColor: '#aaa',
                 tabBarStyle: {
                     backgroundColor: 'white',
                     height: 70,
@@ -48,7 +50,9 @@ export default function AppRoutes() {
                 name="home"
                 component={HomeScreen}
                 options={{
-                    header: () => <HeaderComponent title="Olá, Eduardo" />,
+                    header: () => (
+                        <HeaderComponent title="Olá, Universitário" />
+                    ),
                     tabBarIcon: ({ color }) => (
                         <HomeIcon width={32} height={32} color={color} />
                     ),

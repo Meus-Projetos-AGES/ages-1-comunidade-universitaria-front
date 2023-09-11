@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { Appbar, Text } from 'react-native-paper'
 import { theme } from '../../theme'
 
@@ -8,12 +8,14 @@ interface HeaderComponentProps {
     title: string
     canGoBack?: boolean
     goBackFunction?: () => void
+    customHeaderStyles?: StyleProp<ViewStyle>
 }
 
 export function HeaderComponent({
     title,
     canGoBack = false,
     goBackFunction,
+    customHeaderStyles,
 }: HeaderComponentProps) {
     const {
         colors: { primary, lightBlue },
@@ -21,11 +23,14 @@ export function HeaderComponent({
 
     return (
         <Header
-            style={{
-                paddingHorizontal: 20,
-                paddingTop: 20,
-                backgroundColor: 'white',
-            }}
+            style={[
+                {
+                    paddingHorizontal: 20,
+                    paddingTop: 20,
+                    backgroundColor: 'white',
+                },
+                customHeaderStyles,
+            ]}
         >
             {canGoBack ? (
                 <View
