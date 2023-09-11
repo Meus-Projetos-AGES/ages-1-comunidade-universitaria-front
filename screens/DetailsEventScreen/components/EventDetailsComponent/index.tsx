@@ -164,7 +164,7 @@ const EventDetailsComponent = ({ event }) => {
                 </ScrollView>
                 {event.eventDescription.length > 100 && (
                     <TouchableOpacity onPress={toggleDescription}>
-                        <Text style={{ color: theme.colors.lightBlue }}>
+                        <Text style={{ color: theme.colors.primary }}>
                             {isExpanded ? 'Ver menos' : 'Ver mais'}
                         </Text>
                     </TouchableOpacity>
