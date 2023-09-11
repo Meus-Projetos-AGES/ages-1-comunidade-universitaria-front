@@ -1,6 +1,5 @@
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { Appbar, Text } from 'react-native-paper'
-import { headerComponentStyles } from './styles'
-import { View } from 'react-native'
 import { theme } from '../../theme'
 
 const { Header, BackAction } = Appbar
@@ -9,43 +8,65 @@ interface HeaderComponentProps {
     title: string
     canGoBack?: boolean
     goBackFunction?: () => void
+    customHeaderStyles?: StyleProp<ViewStyle>
 }
 
 export function HeaderComponent({
     title,
     canGoBack = false,
     goBackFunction,
+    customHeaderStyles,
 }: HeaderComponentProps) {
     const {
-        colors: { primary },
+        colors: { primary, lightBlue },
     } = theme
-    const {
-        headerContainer,
-        headerTitle,
-        headerBackButtonContainer,
-        headerBackButton,
-    } = headerComponentStyles
 
     return (
-        <Header style={headerContainer}>
+        <Header
+            style={[
+                {
+                    paddingHorizontal: 20,
+                    paddingTop: 20,
+                    backgroundColor: 'white',
+                },
+                customHeaderStyles,
+            ]}
+        >
             {canGoBack ? (
-                <View style={headerBackButtonContainer}>
+                <View
+                    style={{
+                        width: 32,
+                        height: 32,
+                        backgroundColor: lightBlue,
+                        borderRadius: 25,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
                     <BackAction
-                        onPress={goBackFunction}
-                        style={headerBackButton}
                         iconColor={primary}
+                        size={18}
+                        onPress={goBackFunction}
                     />
                 </View>
             ) : null}
-            <Text
-                style={[
-                    headerTitle,
-                    { textAlign: canGoBack ? 'center' : 'left' },
-                ]}
+            <View
+                style={{
+                    flex: 1,
+                    paddingRight: 32,
+                }}
             >
-                {title}
-            </Text>
-            {canGoBack ? <View style={{ flex: 1 }} /> : null}
+                <Text
+                    style={{
+                        textAlign: canGoBack ? 'center' : 'left',
+                        color: primary,
+                        fontFamily: 'sora-semibold',
+                        fontSize: 24,
+                    }}
+                >
+                    {title}
+                </Text>
+            </View>
         </Header>
     )
 }
