@@ -1,24 +1,25 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
-    StyleSheet,
     View,
     Text,
     Keyboard,
     TouchableWithoutFeedback,
-    TouchableOpacity,
+    Platform,
+    ScrollView,
+    KeyboardAvoidingView,
 } from 'react-native'
-import { globalStyles } from '../../styles/global'
+//import { globalStyles } from '../../styles/global'
 import { Controller, useForm } from 'react-hook-form'
-import { TextInput } from 'react-native-paper'
-import { buttonComponentStyles } from '../../components/ButtonComponent/styles'
-import { cadastroEventoSchema } from '../../utils/schemas/cadastroEventoSchema'
+import { Checkbox /*TextInput */ } from 'react-native-paper'
+//import { buttonComponentStyles } from '../../components/ButtonComponent/styles'
+//import { cadastroEventoSchema } from '../../utils/schemas/cadastroEventoSchema'
 import { CadastroEvento } from '../../shared/CadastroEvento'
 import { styles } from './style'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { Checkbox } from 'react-native-paper'
 
 export default function Cadastro_evento() {
+    const [checked, setChecked] = useState(false)
     const {
         control,
         getValues,
@@ -39,8 +40,6 @@ export default function Cadastro_evento() {
 
     const {
         cadastroEventoContainer,
-        cadastroEventoFormContainer,
-        cadastroEventoFormTitle,
         cadastroEventoForm,
         cadastroEventoField,
     } = styles
@@ -49,166 +48,186 @@ export default function Cadastro_evento() {
         Keyboard.dismiss()
     }
 
-    function setIsChecked(arg0: boolean) {
-        throw new Error('Function not implemented.')
-    }
-
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <View style={cadastroEventoContainer}>
-                <View style={cadastroEventoFormContainer}>
-                    <Text style={cadastroEventoFormTitle}></Text>
-                    <View style={cadastroEventoForm}>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="eventName"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Nome do evento"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.eventName?.message}
-                                        style={{ height: 50, top: -50 }}
+            <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+                <KeyboardAvoidingView>
+                    <View style={cadastroEventoContainer}>
+                        <View style={cadastroEventoForm}>
+                            <View style={cadastroEventoField}>
+                                <Controller
+                                    control={control}
+                                    name="eventName"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Nome do evento"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={
+                                                errors.eventName?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={cadastroEventoField}>
+                                <Controller
+                                    control={control}
+                                    name="adress"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Endereço"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={
+                                                errors.adress?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={{ flexDirection: 'row', gap: 12 }}>
+                                <View style={cadastroEventoField}>
+                                    <Controller
+                                        control={control}
+                                        name="date"
+                                        render={({
+                                            field: { onChange, value },
+                                        }) => (
+                                            <InputComponent
+                                                placeholder="Data"
+                                                onChangeText={onChange}
+                                                value={value}
+                                                errorMessage={
+                                                    errors.date?.message
+                                                }
+                                            />
+                                        )}
                                     />
-                                )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="adress"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Endereço"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.adress?.message}
-                                        style={{ top: -40 }}
+                                </View>
+                                <View style={cadastroEventoField}>
+                                    <Controller
+                                        control={control}
+                                        name="time"
+                                        render={({
+                                            field: { onChange, value },
+                                        }) => (
+                                            <InputComponent
+                                                placeholder="Horário"
+                                                onChangeText={onChange}
+                                                value={value}
+                                                errorMessage={
+                                                    errors.time?.message
+                                                }
+                                            />
+                                        )}
                                     />
-                                )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="date"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Data"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.date?.message}
-                                        style={{
-                                            width: 160,
-                                            position: 'absolute',
-                                            top: -30,
-                                        }}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="time"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Horário"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.time?.message}
-                                        style={{
-                                            width: 155,
-                                            left: 175,
-                                            top: -36,
-                                        }}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="description"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Descrição"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={
-                                            errors.description?.message
+                                </View>
+                            </View>
+                            <View style={cadastroEventoField}>
+                                <Controller
+                                    control={control}
+                                    name="description"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Descrição"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={
+                                                errors.description?.message
+                                            }
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View
+                                style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    paddingTop: 4,
+                                }}
+                                onTouchEnd={() => setChecked(!checked)}
+                            >
+                                {Platform.OS === 'android' ? (
+                                    <Checkbox.Android
+                                        status={
+                                            checked ? 'checked' : 'unchecked'
                                         }
-                                        style={{ height: 110, top: -30 }}
+                                    />
+                                ) : (
+                                    <Checkbox.IOS
+                                        status={
+                                            checked ? 'checked' : 'unchecked'
+                                        }
                                     />
                                 )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="price"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Preço"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.price?.message}
-                                        style={{ top: 70 }}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="tags"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Tags #"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.tags?.message}
-                                        style={{ top: 75 }}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={cadastroEventoField}>
-                            <Controller
-                                control={control}
-                                name="spot"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Lugar"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        errorMessage={errors.spot?.message}
-                                        style={{ top: -155 }}
-                                    />
-                                )}
-                            />
+                                <Text style={{ fontSize: 14 }}>Grátis</Text>
+                            </View>
+                            <View style={cadastroEventoField}>
+                                <Controller
+                                    control={control}
+                                    name="price"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Preço"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={errors.price?.message}
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={cadastroEventoField}>
+                                <Controller
+                                    control={control}
+                                    name="tags"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Tags #"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={errors.tags?.message}
+                                        />
+                                    )}
+                                />
+                            </View>
+                            <View style={cadastroEventoField}>
+                                <Controller
+                                    control={control}
+                                    name="spot"
+                                    render={({
+                                        field: { onChange, value },
+                                    }) => (
+                                        <InputComponent
+                                            placeholder="Lugar"
+                                            onChangeText={onChange}
+                                            value={value}
+                                            errorMessage={errors.spot?.message}
+                                        />
+                                    )}
+                                />
+                            </View>
                         </View>
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Concluir"
+                                // eslint-disable-next-line @typescript-eslint/no-misused-promises
                                 onPress={handleSubmit(getValues)}
                             />
                         </View>
-                        <Checkbox.Item
-                            label="Grátis"
-                            status="checked"
-                            style={{
-                                width: 4,
-                                height: 20,
-                                borderWidth: 1,
-                                top: -240,
-                                borderColor: 'blue',
-                            }}
-                        />
                     </View>
-                </View>
-            </View>
+                </KeyboardAvoidingView>
+            </ScrollView>
         </TouchableWithoutFeedback>
     )
 }

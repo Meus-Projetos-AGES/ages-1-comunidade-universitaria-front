@@ -38,6 +38,7 @@ export default function App() {
                 />
                 <View
                     style={{ flex: 1, justifyContent: 'center' }}
+                    // eslint-disable-next-line @typescript-eslint/no-misused-promises
                     onLayout={onLayoutRootView}
                 >
                     <Routes />

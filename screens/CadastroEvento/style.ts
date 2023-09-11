@@ -7,9 +7,9 @@ const {
 
 export const styles = StyleSheet.create({
     cadastroEventoContainer: {
-        width: '100%',
-        height: '100%',
+        flex: 1,
         backgroundColor: 'white',
+        padding: 30,
     },
     cadastroEventoFormContainer: {
         flex: 1,
@@ -27,6 +27,6 @@ export const styles = StyleSheet.create({
         gap: 6,
     },
     cadastroEventoField: {
-        width: '100%',
+        flex: 1,
     },
 })

@@ -12,7 +12,7 @@ export const cadastroEventoSchema = z.object({
         .trim()
         .max(250, 'Limite de caracteres atingido'),
     date: z.string().nonempty('Campo obrigatório').trim(),
-    time: z.string().nonempty('Campo obrigatório').trim().toLowerCase(),
+    time: z.string().nonempty('Campo obrigatório').trim(),
     description: z.string().nonempty('Campo obrigatório'),
     price: z.string().nonempty('Campo obrigatório'),
     tags: z.string().nonempty('Campo obrigatório'),
