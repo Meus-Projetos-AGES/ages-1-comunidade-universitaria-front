@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons'
 import { View } from 'react-native'
 import { Text, TextInput, TextInputProps } from 'react-native-paper'
 import { theme } from '../../theme'
+import { inputComponentStyles } from './styles'
 
 interface InputComponentProps extends TextInputProps {
     errorMessage?: string | null

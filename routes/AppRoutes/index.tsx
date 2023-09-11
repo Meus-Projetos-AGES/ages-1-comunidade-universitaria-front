@@ -8,6 +8,7 @@ import { EventsIcon } from '../../assets/EventsIcon'
 import { GroupsIcon } from '../../assets/GroupsIcon'
 import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
+import Cadastro_evento from '../../screens/CadastroEvento'
 import { HomeScreen } from '../../screens/HomeScreen'
 import { theme } from '../../theme'
 
@@ -70,7 +71,7 @@ export default function AppRoutes() {
             />
             <Screen
                 name="events"
-                component={CadastroEvento}
+                component={Cadastro_evento}
                 options={{
                     header: () => <HeaderComponent title="Eventos" />,
                     tabBarIcon: ({ color }) => (
