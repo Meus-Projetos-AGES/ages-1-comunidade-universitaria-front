@@ -1,4 +1,4 @@
-export const event = [
+export const events = [
     {
         id: 1,
         eventName: 'Sinuca no 15',

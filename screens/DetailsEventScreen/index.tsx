@@ -5,24 +5,25 @@ import {
     Keyboard,
     TouchableWithoutFeedback,
     Dimensions,
+    ScrollView,
 } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
-import { event } from './mocks'
+import { events } from './mocks'
 import * as Clipboard from 'expo-clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { styles } from './styles'
-import EventDetails from './EventDetails'
+import EventDetails from './components/EventDetailsComponent'
 
 const EventScreen = () => {
     const navigation = useNavigation()
-    const [numEvent] = useState(0)
+    const [numEvent] = useState(1)
     const [isUserSubscribed, setIsSubscribed] = useState(false)
     const [, setShowEditButton] = useState(false)
 
     const currentUserId = '918'
-    const eventOwnerID = event[numEvent].EventOwnerID
+    const eventOwnerID = events[numEvent].EventOwnerID
     const isEventOwner = currentUserId === eventOwnerID
 
     const commonIconStyle = {
@@ -55,7 +56,7 @@ const EventScreen = () => {
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <View style={{ backgroundColor: theme.colors.background }}>
+            <ScrollView style={{ backgroundColor: theme.colors.background }}>
                 <View>
                     <Image
                         style={{
@@ -101,7 +102,7 @@ const EventScreen = () => {
                     }}
                 >
                     <View style={{ paddingTop: 20 }}>
-                        <EventDetails event={event[numEvent]} />
+                        <EventDetails event={events[numEvent]} />
                     </View>
                     <View style={{ paddingRight: 70 }}>
                         <View style={styles.informationButtonsWrapper}>
@@ -138,7 +139,7 @@ const EventScreen = () => {
                         </View>
                     </View>
                 </View>
-            </View>
+            </ScrollView>
         </TouchableWithoutFeedback>
     )
 }
