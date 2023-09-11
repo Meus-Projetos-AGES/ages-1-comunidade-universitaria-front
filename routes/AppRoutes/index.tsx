@@ -70,7 +70,7 @@ export default function AppRoutes() {
             />
             <Screen
                 name="events"
-                component={HomeScreen}
+                component={CadastroEvento}
                 options={{
                     header: () => <HeaderComponent title="Eventos" />,
                     tabBarIcon: ({ color }) => (
