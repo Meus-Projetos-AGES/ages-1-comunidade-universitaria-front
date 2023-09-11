@@ -38,11 +38,8 @@ export default function Cadastro_evento() {
         },
     })
 
-    const {
-        cadastroEventoContainer,
-        cadastroEventoForm,
-        cadastroEventoField,
-    } = styles
+    const { cadastroEventoContainer, cadastroEventoForm, cadastroEventoField } =
+        styles
 
     function dismissKeyboard() {
         Keyboard.dismiss()

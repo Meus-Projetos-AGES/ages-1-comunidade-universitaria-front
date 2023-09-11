@@ -17,7 +17,6 @@ const EventDetailsComponent = ({ event }) => {
         setIsExpanded(!isExpanded)
     }
 
-
     return (
         <View>
             <View

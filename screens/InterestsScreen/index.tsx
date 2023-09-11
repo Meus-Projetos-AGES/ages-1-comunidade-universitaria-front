@@ -39,7 +39,7 @@ export default function InterestScreen() {
                     style={{
                         flexWrap: 'wrap',
                         flexDirection: 'row',
-                        gap: 10
+                        gap: 10,
                     }}
                 >
                     <TagComponent
