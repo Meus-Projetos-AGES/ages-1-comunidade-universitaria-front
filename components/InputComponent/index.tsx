@@ -25,7 +25,7 @@ export function InputComponent({
                 style={{
                     fontSize: 14,
                     fontFamily: 'sora-semibold',
-                    paddingVertical: 4
+                    paddingVertical: 4,
                 }}
                 contentStyle={input}
                 outlineStyle={{
@@ -41,11 +41,13 @@ export function InputComponent({
             {invalid ? (
                 <View style={{ flexDirection: 'row', gap: 4 }}>
                     <Feather name="alert-circle" size={16} color={error} />
-                    <Text style={{
-                        color: error,
-                        fontSize: 13,
-                        fontFamily: 'sora-regular'
-                    }}>
+                    <Text
+                        style={{
+                            color: error,
+                            fontSize: 13,
+                            fontFamily: 'sora-regular',
+                        }}
+                    >
                         {errorMessage}
                     </Text>
                 </View>
