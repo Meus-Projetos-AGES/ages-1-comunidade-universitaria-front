@@ -1,15 +1,7 @@
-import React from 'react'
 import { View } from 'react-native'
-import { ButtonComponent } from '../../components/ButtonComponent'
-import { useAuth } from '../../hooks/useAuth'
+import { Text } from 'react-native-paper'
 
 export function HomeScreen() {
-    const { loading, signOut } = useAuth()
-
-    async function handleSignOut() {
-        await signOut()
-    }
-
     return (
         <View
             style={{
@@ -19,11 +11,7 @@ export function HomeScreen() {
                 paddingHorizontal: 30,
             }}
         >
-            <ButtonComponent
-                isLoading={loading}
-                content="Sair"
-                onPress={handleSignOut}
-            />
+            <Text>Não há nada para ver aqui, volte depois</Text>
         </View>
     )
 }

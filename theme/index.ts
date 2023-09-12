@@ -20,6 +20,7 @@ export const theme = {
         gray400: '#a0aec0',
         gray500: '#585858',
         background: '#fff',
+        gray600: '#606060',
     },
     fonts: configureFonts({ config: fontConfig }),
 }

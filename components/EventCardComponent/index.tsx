@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import { View } from 'react-native'
-import { Avatar, Card, Text } from 'react-native-paper'
+import { Card, Text } from 'react-native-paper'
 import { IEvent } from '../../shared/IEvent'
 
-const LeftContent = (props) => <Avatar.Icon {...props} icon="folder" />
+interface EventCardComponentProps extends IEvent {
+    onPress: () => void
+}
 
 export function EventCardComponent({
     title,
@@ -11,7 +13,8 @@ export function EventCardComponent({
     address,
     photoURL,
     price,
-}: IEvent) {
+    onPress,
+}: EventCardComponentProps) {
     const value = useMemo(() => {
         if (!price) {
             return (
@@ -32,6 +35,7 @@ export function EventCardComponent({
         <Card
             style={{ flex: 1, backgroundColor: 'white', borderColor: '#ccc' }}
             mode="outlined"
+            onPress={onPress}
         >
             <View style={{ flexDirection: 'row' }}>
                 <Card.Cover

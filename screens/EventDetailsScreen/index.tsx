@@ -1,34 +1,31 @@
-import React, { useEffect, useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import * as Clipboard from 'expo-clipboard'
+import { useEffect, useState } from 'react'
 import {
-    View,
+    Dimensions,
     Image,
     Keyboard,
+    ScrollView,
     TouchableWithoutFeedback,
-    Dimensions,
+    View,
 } from 'react-native'
-import { IconButton } from 'react-native-paper'
-import { theme } from '../../theme'
-import { event } from './mocks'
-import * as Clipboard from 'expo-clipboard'
-import { useNavigation } from '@react-navigation/native'
+import { IconButton, useTheme } from 'react-native-paper'
+import { events } from '../../assets/mocks/events'
 import { ButtonComponent } from '../../components/ButtonComponent'
+import { theme } from '../../theme'
+import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { styles } from './styles'
-import EventDetails from './EventDetails'
 
-const EventScreen = () => {
+const EventDetailsScreen = () => {
+    const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation()
-    const [numEvent] = useState(0)
+    const [numEvent] = useState(1)
     const [isUserSubscribed, setIsSubscribed] = useState(false)
     const [, setShowEditButton] = useState(false)
 
-    const currentUserId = '918'
-    const eventOwnerID = event[numEvent].EventOwnerID
+    const currentUserId = 918
+    const eventOwnerID = events[numEvent].creatorId
     const isEventOwner = currentUserId === eventOwnerID
-
-    const commonIconStyle = {
-        backgroundColor: theme.colors.secondary,
-        color: theme.colors.primary,
-    }
 
     useEffect(() => {
         if (isEventOwner) {
@@ -55,7 +52,7 @@ const EventScreen = () => {
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <View style={{ backgroundColor: theme.colors.background }}>
+            <ScrollView style={{ backgroundColor: colors.background }}>
                 <View>
                     <Image
                         style={{
@@ -68,40 +65,40 @@ const EventScreen = () => {
                         source={require('../../assets/imageEventDetails.png')}
                     />
                     <IconButton
-                        icon={'keyboard-backspace'}
+                        icon="keyboard-backspace"
                         size={20}
-                        iconColor={theme.colors.primary}
-                        onPress={() => navigation.goBack()}
+                        iconColor={colors.primary}
+                        onPress={navigation.goBack}
                         style={{
-                            left: '7%',
                             position: 'absolute',
-                            top: '30%',
-                            ...commonIconStyle,
+                            top: 10,
+                            left: 20,
+                            backgroundColor: colors.lightBlue,
                         }}
                     />
                     <IconButton
                         icon="share-variant"
-                        iconColor={theme.colors.primary}
+                        iconColor={colors.primary}
                         size={20}
                         onPress={() => {
                             void copyToClipboard()
                         }}
                         style={{
-                            right: '7%',
                             position: 'absolute',
-                            top: '30%',
-                            ...commonIconStyle,
+                            top: 10,
+                            right: 20,
+                            backgroundColor: colors.lightBlue,
                         }}
                     />
                 </View>
                 <View
                     style={{
-                        backgroundColor: theme.colors.background,
+                        backgroundColor: colors.background,
                         paddingHorizontal: 30,
                     }}
                 >
                     <View style={{ paddingTop: 20 }}>
-                        <EventDetails event={event[numEvent]} />
+                        <EventDetailsComponent {...events[numEvent]} />
                     </View>
                     <View style={{ paddingRight: 70 }}>
                         <View style={styles.informationButtonsWrapper}>
@@ -109,9 +106,9 @@ const EventScreen = () => {
                                 <IconButton
                                     icon={'thumb-up'}
                                     size={20}
-                                    iconColor={theme.colors.primary}
+                                    iconColor={colors.primary}
                                     style={{
-                                        backgroundColor: theme.colors.lightBlue,
+                                        backgroundColor: colors.lightBlue,
                                     }}
                                     onPress={() => {
                                         console.log('oi')
@@ -138,9 +135,9 @@ const EventScreen = () => {
                         </View>
                     </View>
                 </View>
-            </View>
+            </ScrollView>
         </TouchableWithoutFeedback>
     )
 }
 
-export default EventScreen
+export default EventDetailsScreen
