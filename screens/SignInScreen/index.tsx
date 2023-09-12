@@ -11,7 +11,6 @@ import {
 } from 'react-native'
 import { Checkbox, TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
-import MicrosoftIcon from '../../assets/microsoft-icon.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { useAuth } from '../../hooks/useAuth'
@@ -154,7 +153,7 @@ export function SignInScreen() {
                                 gap: 20,
                             }}
                         >
-                            <MicrosoftIcon width={24} height={24} />
+                            {/* <MicrosoftIcon width={24} height={24} /> */}
                             <Text
                                 style={{
                                     fontSize: 13,

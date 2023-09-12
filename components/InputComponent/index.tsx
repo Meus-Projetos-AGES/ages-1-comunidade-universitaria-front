@@ -1,8 +1,8 @@
+import { Platform, View } from 'react-native'
+import { Text, TextInput, TextInputProps, useTheme } from 'react-native-paper'
+
 import { Feather } from '@expo/vector-icons'
-import { View } from 'react-native'
-import { Text, TextInput, TextInputProps } from 'react-native-paper'
 import { theme } from '../../theme'
-import { inputComponentStyles } from './styles'
 
 interface InputComponentProps extends TextInputProps {
     errorMessage?: string | null
@@ -12,26 +12,29 @@ export function InputComponent({
     errorMessage = null,
     ...props
 }: InputComponentProps) {
-    const {
-        colors: { error },
-    } = theme
-    const { inputContainer, input } = inputComponentStyles
+    const { colors } = useTheme<typeof theme>()
     const invalid = !!errorMessage
 
     return (
-        <View style={inputContainer}>
+        <View style={{ gap: 5 }}>
             <TextInput
                 placeholderTextColor="#B5B5B5"
                 style={{
                     fontSize: 14,
-                    fontFamily: 'sora-semibold',
                     paddingVertical: 4,
+                    shadowColor:
+                        Platform.OS === 'ios' ? '#00000033' : 'transparent',
+                    shadowOffset: { width: 0, height: 0 },
+                    shadowOpacity: Platform.OS === 'ios' ? 0.6 : null,
+                    shadowRadius: 2,
                 }}
-                contentStyle={input}
+                contentStyle={{
+                    color: colors.gray500,
+                }}
                 outlineStyle={{
                     borderRadius: 8,
-                    borderWidth: 1,
-                    backgroundColor: 'white',
+                    borderWidth: Platform.OS === 'ios' ? 0.25 : 1,
+                    borderColor: invalid ? colors.error : '#ddd',
                 }}
                 error={invalid}
                 outlineColor="#BBB"
@@ -40,12 +43,15 @@ export function InputComponent({
             />
             {invalid ? (
                 <View style={{ flexDirection: 'row', gap: 4 }}>
-                    <Feather name="alert-circle" size={16} color={error} />
+                    <Feather
+                        name="alert-circle"
+                        size={14}
+                        color={colors.error}
+                    />
                     <Text
                         style={{
-                            color: error,
-                            fontSize: 13,
-                            fontFamily: 'sora-regular',
+                            color: colors.error,
+                            fontSize: 12,
                         }}
                     >
                         {errorMessage}

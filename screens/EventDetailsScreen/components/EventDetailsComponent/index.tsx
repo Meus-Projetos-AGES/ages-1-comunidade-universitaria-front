@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
-import { styles } from '../../styles'
+import { useState } from 'react'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
+import { IEvent } from '../../../../shared/IEvent'
 import { theme } from '../../../../theme'
+import { styles } from '../../styles'
 
 const eventsDateAndHourStyle = {
     flex: 1,
@@ -10,7 +11,7 @@ const eventsDateAndHourStyle = {
     fontFamily: 'sora-bold',
 }
 
-const EventDetailsComponent = ({ event }) => {
+export const EventDetailsComponent = (event: IEvent) => {
     const [isExpanded, setIsExpanded] = useState(false)
 
     const toggleDescription = () => {
@@ -18,7 +19,7 @@ const EventDetailsComponent = ({ event }) => {
     }
 
     return (
-        <View>
+        <View style={{ flex: 1 }}>
             <View
                 style={{
                     flexDirection: 'row',
@@ -26,14 +27,14 @@ const EventDetailsComponent = ({ event }) => {
                     justifyContent: 'space-between',
                 }}
             >
-                <View>
+                <View style={{ flex: 1 }}>
                     <Text
                         style={{
                             fontSize: 22,
                             fontFamily: 'sora-bold',
                         }}
                     >
-                        {event?.eventName}
+                        {event.title}
                     </Text>
                     <Text
                         style={{
@@ -42,12 +43,12 @@ const EventDetailsComponent = ({ event }) => {
                             fontFamily: 'sora-bold',
                         }}
                     >
-                        {event.eventPlace}
+                        {event.address}
                     </Text>
                 </View>
                 <View
                     style={
-                        event.freeOrNot === 1
+                        !event.price
                             ? styles.eventPriceWrapperFree
                             : styles.eventPriceWrapperPaid
                     }
@@ -59,7 +60,7 @@ const EventDetailsComponent = ({ event }) => {
                             fontFamily: 'sora-bold',
                         }}
                     >
-                        {event.freeOrNot === 1 ? 'FREE' : '$'}
+                        {!event.price ? 'FREE' : '$'}
                     </Text>
                 </View>
             </View>
@@ -70,7 +71,7 @@ const EventDetailsComponent = ({ event }) => {
                     paddingTop: 20,
                 }}
             >
-                {event.eventCommunity}
+                PUCRS
             </Text>
             <View
                 style={{
@@ -80,17 +81,17 @@ const EventDetailsComponent = ({ event }) => {
                 }}
             >
                 <Text style={{ color: '#00000066', fontSize: 13 }}>
-                    Organizado por{' '}
+                    Organizado por Vidaletti
                 </Text>
-                <Text
+                {/* <Text
                     style={{
                         fontSize: 13,
                         color: '#000000B2',
                         fontFamily: 'sora-bold',
                     }}
                 >
-                    {event.eventOwner}
-                </Text>
+                    Vidalleti
+                </Text> */}
             </View>
             <View
                 style={{
@@ -106,7 +107,7 @@ const EventDetailsComponent = ({ event }) => {
                     iconColor={theme.colors.primary}
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>
-                    {event.eventDate}
+                    {new Date(event.date).toLocaleDateString('pt-br')}
                 </Text>
                 <IconButton
                     size={20}
@@ -114,9 +115,7 @@ const EventDetailsComponent = ({ event }) => {
                     style={{ backgroundColor: theme.colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
-                <Text style={{ ...eventsDateAndHourStyle }}>
-                    {event.eventHour}
-                </Text>
+                <Text style={{ ...eventsDateAndHourStyle }}>20:00</Text>
             </View>
             <View
                 style={{
@@ -131,9 +130,7 @@ const EventDetailsComponent = ({ event }) => {
                     style={{ backgroundColor: theme.colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
-                <Text style={{ ...eventsDateAndHourStyle }}>
-                    {event.eventLocale}
-                </Text>
+                <Text style={{ ...eventsDateAndHourStyle }}>{event.spot}</Text>
             </View>
             <Text
                 style={{
@@ -142,7 +139,7 @@ const EventDetailsComponent = ({ event }) => {
                     fontFamily: 'sora-regular',
                 }}
             >
-                {event.hashtags}
+                {event.tags}
             </Text>
             <View>
                 <ScrollView style={{ maxHeight: isExpanded ? 'auto' : 200 }}>
@@ -153,15 +150,14 @@ const EventDetailsComponent = ({ event }) => {
                         style={{
                             paddingTop: 10,
                             fontSize: 14,
-                            fontFamily: 'sora-regular',
                         }}
                     >
                         {isExpanded
-                            ? event.eventDescription
-                            : event.eventDescription.slice(0, 100)}
+                            ? event.description
+                            : event.description?.slice(0, 100)}
                     </Text>
                 </ScrollView>
-                {event.eventDescription.length > 100 && (
+                {event.description?.length > 100 && (
                     <TouchableOpacity onPress={toggleDescription}>
                         <Text style={{ color: theme.colors.primary }}>
                             {isExpanded ? 'Ver menos' : 'Ver mais'}
@@ -172,5 +168,3 @@ const EventDetailsComponent = ({ event }) => {
         </View>
     )
 }
-
-export default EventDetailsComponent

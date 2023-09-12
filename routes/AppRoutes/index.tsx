@@ -8,8 +8,11 @@ import { EventsIcon } from '../../assets/EventsIcon'
 import { GroupsIcon } from '../../assets/GroupsIcon'
 import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
+import { GroupScreen } from '../../screens/GroupScreen'
 import { HomeScreen } from '../../screens/HomeScreen'
+import { ProfileScreen } from '../../screens/ProfileScreen'
 import { theme } from '../../theme'
+import EventsRoutes from './EventsRoutes'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -60,7 +63,7 @@ export default function AppRoutes() {
             />
             <Screen
                 name="groups"
-                component={HomeScreen}
+                component={GroupScreen}
                 options={{
                     header: () => <HeaderComponent title="Grupos" />,
                     tabBarIcon: ({ color }) => (
@@ -70,9 +73,9 @@ export default function AppRoutes() {
             />
             <Screen
                 name="events"
-                component={HomeScreen}
+                component={EventsRoutes}
                 options={{
-                    header: () => <HeaderComponent title="Eventos" />,
+                    headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <EventsIcon width={32} height={32} color={color} />
                     ),
@@ -80,7 +83,7 @@ export default function AppRoutes() {
             />
             <Screen
                 name="profile"
-                component={HomeScreen}
+                component={ProfileScreen}
                 options={{
                     header: () => <HeaderComponent title="Perfil" />,
                     tabBarIcon: ({ color }) => (

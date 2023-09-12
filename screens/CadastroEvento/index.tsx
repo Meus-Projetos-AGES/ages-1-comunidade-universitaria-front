@@ -1,31 +1,28 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import {
-    View,
-    Text,
     Keyboard,
-    TouchableWithoutFeedback,
+    KeyboardAvoidingView,
     Platform,
     ScrollView,
-    KeyboardAvoidingView,
+    Text,
+    TouchableWithoutFeedback,
+    View,
 } from 'react-native'
-//import { globalStyles } from '../../styles/global'
-import { Controller, useForm } from 'react-hook-form'
-import { Checkbox /*TextInput */ } from 'react-native-paper'
-//import { buttonComponentStyles } from '../../components/ButtonComponent/styles'
-//import { cadastroEventoSchema } from '../../utils/schemas/cadastroEventoSchema'
-import { CadastroEvento } from '../../shared/CadastroEvento'
-import { styles } from './style'
+import { Checkbox } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { ICadastroEvento } from '../../shared/ICadastroEvento'
+import { styles } from './style'
 
-export default function Cadastro_evento() {
+export function CadastroEvento() {
     const [checked, setChecked] = useState(false)
     const {
         control,
         getValues,
         handleSubmit,
         formState: { errors },
-    } = useForm<CadastroEvento>({
+    } = useForm<ICadastroEvento>({
         defaultValues: {
             eventName: '',
             adress: '',

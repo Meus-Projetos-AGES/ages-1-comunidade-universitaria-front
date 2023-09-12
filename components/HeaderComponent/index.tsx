@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import { Appbar, Text } from 'react-native-paper'
 import { theme } from '../../theme'
@@ -9,6 +10,8 @@ interface HeaderComponentProps {
     canGoBack?: boolean
     goBackFunction?: () => void
     customHeaderStyles?: StyleProp<ViewStyle>
+    rightButton?: 'add' | 'none'
+    navigateRightButton?: () => void
 }
 
 export function HeaderComponent({
@@ -16,6 +19,8 @@ export function HeaderComponent({
     canGoBack = false,
     goBackFunction,
     customHeaderStyles,
+    rightButton = 'none',
+    navigateRightButton,
 }: HeaderComponentProps) {
     const {
         colors: { primary, lightBlue },
@@ -67,6 +72,21 @@ export function HeaderComponent({
                     {title}
                 </Text>
             </View>
+            {rightButton === 'add' ? (
+                <View
+                    style={{
+                        width: 32,
+                        height: 32,
+                        backgroundColor: lightBlue,
+                        borderRadius: 25,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                    onTouchEnd={navigateRightButton}
+                >
+                    <Ionicons name="add-outline" size={24} color={primary} />
+                </View>
+            ) : null}
         </Header>
     )
 }
