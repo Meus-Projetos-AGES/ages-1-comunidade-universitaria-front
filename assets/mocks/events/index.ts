@@ -1,0 +1,41 @@
+import { IEvent } from '../../../shared/IEvent'
+
+export const events: IEvent[] = [
+    {
+        id: 1,
+        title: 'Sinuca no 15',
+        address: 'Av. Ipiranga, 6681',
+        date: '2023-09-20',
+        creatorId: 1,
+        tags: ['#sinuca', '#esporte', '#campeonato', '#pucrs'],
+        description: 'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
+        participants: [],
+        photoURL: 'https://picsum.photos/700',
+        spot: 'Prédio 15, sala 305',
+    },
+    {
+        id: 2,
+        title: 'Sinuca no 15',
+        address: 'Av. Ipiranga, 6681',
+        date: '2023-09-20',
+        creatorId: 1,
+        tags: ['#sinuca', '#esporte', '#campeonato', '#pucrs'],
+        description: 'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
+        participants: [],
+        photoURL: 'https://picsum.photos/700',
+        spot: 'Prédio 15, sala 305',
+        price: 99.9,
+    },
+    {
+        id: 3,
+        title: 'Sinuca no 15',
+        address: 'Av. Ipiranga, 6681',
+        date: '2023-09-20',
+        creatorId: 2,
+        tags: ['#sinuca', '#esporte', '#campeonato', '#pucrs'],
+        description: 'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
+        participants: [],
+        photoURL: 'https://picsum.photos/700',
+        spot: 'Prédio 15, sala 305',
+    },
+]
