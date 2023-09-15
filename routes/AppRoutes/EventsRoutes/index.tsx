@@ -32,10 +32,17 @@ export default function EventsRoutes() {
                     header: () => (
                         <HeaderComponent
                             title="Eventos"
-                            rightButton="add"
-                            navigateRightButton={() =>
-                                navigation.navigate('createEvent')
-                            }
+                            actionsButtons={[
+                                {
+                                    name: 'filter',
+                                    navigationFunction: () => {},
+                                },
+                                {
+                                    name: 'plus',
+                                    navigationFunction: () =>
+                                        navigation.navigate('createEvent'),
+                                },
+                            ]}
                         />
                     ),
                 }}

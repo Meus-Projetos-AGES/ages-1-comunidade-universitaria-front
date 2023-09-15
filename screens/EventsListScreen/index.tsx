@@ -8,16 +8,20 @@ export function EventsListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
 
     return (
-        <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 30 }}>
+        <View
+            style={{
+                flex: 1,
+                paddingHorizontal: 20,
+                paddingTop: 30,
+            }}
+        >
             <FlatList
                 data={events}
                 renderItem={({ item }) => (
                     <EventCardComponent
                         key={item.id}
                         onPress={() =>
-                            navigation.navigate('eventDetails', {
-                                ...events[0],
-                            })
+                            navigation.navigate('eventDetails', events[0])
                         }
                         {...item}
                     />

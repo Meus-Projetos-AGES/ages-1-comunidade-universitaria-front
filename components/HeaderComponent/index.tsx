@@ -1,17 +1,20 @@
-import { Ionicons } from '@expo/vector-icons'
 import { StyleProp, View, ViewStyle } from 'react-native'
-import { Appbar, Text } from 'react-native-paper'
+import { Appbar, IconButton, Text, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
-const { Header, BackAction } = Appbar
+const { Header } = Appbar
+
+interface ActionsButtonsProps {
+    name: 'plus' | 'filter'
+    navigationFunction: () => void
+}
 
 interface HeaderComponentProps {
     title: string
     canGoBack?: boolean
     goBackFunction?: () => void
     customHeaderStyles?: StyleProp<ViewStyle>
-    rightButton?: 'add' | 'none'
-    navigateRightButton?: () => void
+    actionsButtons?: ActionsButtonsProps[]
 }
 
 export function HeaderComponent({
@@ -19,12 +22,9 @@ export function HeaderComponent({
     canGoBack = false,
     goBackFunction,
     customHeaderStyles,
-    rightButton = 'none',
-    navigateRightButton,
+    actionsButtons = [],
 }: HeaderComponentProps) {
-    const {
-        colors: { primary, lightBlue },
-    } = theme
+    const { colors } = useTheme<typeof theme>()
 
     return (
         <Header
@@ -38,33 +38,20 @@ export function HeaderComponent({
             ]}
         >
             {canGoBack ? (
-                <View
-                    style={{
-                        width: 32,
-                        height: 32,
-                        backgroundColor: lightBlue,
-                        borderRadius: 25,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    }}
-                >
-                    <BackAction
-                        iconColor={primary}
-                        size={18}
-                        onPress={goBackFunction}
-                    />
-                </View>
+                <IconButton
+                    mode="contained-tonal"
+                    icon="arrow-left"
+                    size={18}
+                    iconColor={colors.primary}
+                    containerColor={colors.lightBlue}
+                    onPress={goBackFunction}
+                />
             ) : null}
-            <View
-                style={{
-                    flex: 1,
-                    paddingRight: 32,
-                }}
-            >
+            <View style={{ flex: 1, paddingRight: 32 }}>
                 <Text
                     style={{
                         textAlign: canGoBack ? 'center' : 'left',
-                        color: primary,
+                        color: colors.primary,
                         fontFamily: 'sora-semibold',
                         fontSize: 24,
                     }}
@@ -72,21 +59,19 @@ export function HeaderComponent({
                     {title}
                 </Text>
             </View>
-            {rightButton === 'add' ? (
-                <View
-                    style={{
-                        width: 32,
-                        height: 32,
-                        backgroundColor: lightBlue,
-                        borderRadius: 25,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    }}
-                    onTouchEnd={navigateRightButton}
-                >
-                    <Ionicons name="add-outline" size={24} color={primary} />
-                </View>
-            ) : null}
+            {actionsButtons.length > 0
+                ? actionsButtons.map(({ name, navigationFunction }) => (
+                      <IconButton
+                          key={name}
+                          mode="contained-tonal"
+                          icon={name}
+                          size={18}
+                          iconColor={colors.primary}
+                          containerColor={colors.lightBlue}
+                          onPress={navigationFunction}
+                      />
+                  ))
+                : null}
         </Header>
     )
 }
