@@ -4,8 +4,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/ty
 import { HeaderComponent } from '../../../components/HeaderComponent'
 import { CadastroEvento } from '../../../screens/CadastroEvento'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
-import { EventsListScreen } from '../../../screens/EventsListScreen'
 import { IEvent } from '../../../shared/IEvent'
+import EventsListRoutes from './EventsListRoutes'
 
 type EventsRoutes = {
     eventList: undefined
@@ -27,7 +27,6 @@ export default function EventsRoutes() {
         >
             <Screen
                 name="eventList"
-                component={EventsListScreen}
                 options={{
                     header: () => (
                         <HeaderComponent
@@ -43,10 +42,18 @@ export default function EventsRoutes() {
                                         navigation.navigate('createEvent'),
                                 },
                             ]}
+                            customHeaderStyles={{ marginBottom: 30 }}
                         />
                     ),
                 }}
-            />
+            >
+                {() => (
+                    <>
+                        {/* Componente de filtro */}
+                        <EventsListRoutes />
+                    </>
+                )}
+            </Screen>
             <Screen
                 name="eventDetails"
                 component={EventDetailsScreen}

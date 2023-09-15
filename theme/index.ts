@@ -17,10 +17,11 @@ export const theme = {
         primary: '#0054f7',
         secondary: '#fff',
         lightBlue: '#d5e3fe',
+        gray200: '#ddd',
         gray400: '#a0aec0',
         gray500: '#585858',
-        background: '#fff',
         gray600: '#606060',
+        background: '#fff',
     },
     fonts: configureFonts({ config: fontConfig }),
 }

@@ -4,7 +4,7 @@ import { events } from '../../assets/mocks/events'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 
-export function EventsListScreen() {
+export function EventsAllListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
 
     return (

@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { SafeAreaView, StatusBar } from 'react-native'
+import { Platform, SafeAreaView, StatusBar, View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
 import { useFonts } from 'expo-font'
@@ -29,13 +29,22 @@ export default function App() {
     return (
         <PaperProvider theme={theme}>
             <AuthProvider>
-                <SafeAreaView style={{ flex: 1 }} onLayout={onLayoutRootView}>
-                    <StatusBar
-                        barStyle="dark-content"
-                        backgroundColor="transparent"
-                    />
-                    <Routes />
-                </SafeAreaView>
+                <StatusBar
+                    barStyle="dark-content"
+                    backgroundColor="transparent"
+                />
+                {Platform.OS === 'ios' ? (
+                    <View style={{ flex: 1, paddingVertical: 20 }}>
+                        <Routes />
+                    </View>
+                ) : (
+                    <SafeAreaView
+                        style={{ flex: 1 }}
+                        onLayout={onLayoutRootView}
+                    >
+                        <Routes />
+                    </SafeAreaView>
+                )}
             </AuthProvider>
         </PaperProvider>
     )
