@@ -23,7 +23,7 @@ const EventDetailsScreen = () => {
     const [isUserSubscribed, setIsSubscribed] = useState(false)
     const [, setShowEditButton] = useState(false)
 
-    const currentUserId = 918
+    const currentUserId = 1
     const eventOwnerID = events[numEvent].creatorId
     const isEventOwner = currentUserId === eventOwnerID
 

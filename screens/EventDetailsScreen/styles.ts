@@ -30,8 +30,8 @@ export const styles = StyleSheet.create({
         height: windowHeight * 0.25,
     },
     circleStyle: {
-        width: windowWidth * 0.15,
-        height: windowHeight * 0.068,
+        width: 58,
+        height: 58,
         borderRadius: 50,
         backgroundColor: theme.colors.lightBlue,
         justifyContent: 'center',

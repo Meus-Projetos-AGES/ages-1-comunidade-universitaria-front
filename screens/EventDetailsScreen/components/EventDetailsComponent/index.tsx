@@ -81,23 +81,23 @@ export const EventDetailsComponent = (event: IEvent) => {
                 }}
             >
                 <Text style={{ color: '#00000066', fontSize: 13 }}>
-                    Organizado por Vidaletti
+                    Organizado por{' '}
                 </Text>
-                {/* <Text
+                <Text
                     style={{
                         fontSize: 13,
                         color: '#000000B2',
                         fontFamily: 'sora-bold',
                     }}
                 >
-                    Vidalleti
-                </Text> */}
+                    {event.creatorId}
+                </Text>
             </View>
             <View
                 style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    paddingTop: 30,
+                    paddingTop: 20,
                 }}
             >
                 <IconButton
@@ -121,7 +121,6 @@ export const EventDetailsComponent = (event: IEvent) => {
                 style={{
                     alignItems: 'center',
                     flexDirection: 'row',
-                    paddingTop: 12,
                 }}
             >
                 <IconButton
@@ -132,6 +131,22 @@ export const EventDetailsComponent = (event: IEvent) => {
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>{event.spot}</Text>
             </View>
+            {event.price ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <IconButton
+                        size={20}
+                        icon="currency-usd"
+                        style={{ backgroundColor: theme.colors.lightBlue }}
+                        iconColor={theme.colors.primary}
+                    />
+                    <Text style={{ ...eventsDateAndHourStyle }}>
+                        {event.price.toLocaleString('pt-br', {
+                            style: 'currency',
+                            currency: 'BRL',
+                        })}
+                    </Text>
+                </View>
+            ) : null}
             <Text
                 style={{
                     flexDirection: 'row',
@@ -142,22 +157,27 @@ export const EventDetailsComponent = (event: IEvent) => {
                 {event.tags}
             </Text>
             <View>
-                <ScrollView style={{ maxHeight: isExpanded ? 'auto' : 200 }}>
+                <ScrollView
+                    style={{
+                        maxHeight: isExpanded ? 'auto' : 200,
+                        paddingTop: 5,
+                    }}
+                >
                     <Text style={{ fontFamily: 'sora-bold', fontSize: 14 }}>
                         Descrição
                     </Text>
                     <Text
                         style={{
-                            paddingTop: 10,
+                            paddingTop: 5,
                             fontSize: 14,
                         }}
                     >
                         {isExpanded
                             ? event.description
-                            : event.description?.slice(0, 100)}
+                            : event.description?.slice(0, 255)}
                     </Text>
                 </ScrollView>
-                {event.description?.length > 100 && (
+                {event.description?.length > 255 && (
                     <TouchableOpacity onPress={toggleDescription}>
                         <Text style={{ color: theme.colors.primary }}>
                             {isExpanded ? 'Ver menos' : 'Ver mais'}
