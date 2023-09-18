@@ -90,7 +90,8 @@ export function CreateGroup() {
         setBoxChecked(updatedList)
     }
 
-    const [tagChecked, setTagChecked] = useState([])
+    const [selectedTags, setTagChecked] = useState([]);
+    const maxSelectedTags = 3;
     const tagTypes = [
         'Comédia',
         'Estudos',
@@ -101,11 +102,18 @@ export function CreateGroup() {
         'Artes',
         'Eventos',
     ]
-    const handleTagCheck = (tag: string) => {
-        let updatedList = [tag]
-        setTagChecked(updatedList)
-    }
-
+    const handleTagCheck = (tag) => {
+        if (selectedTags.includes(tag)) {
+          setTagChecked(selectedTags.filter((selectedTag) => selectedTag !== tag));
+        } else if (selectedTags.length < maxSelectedTags) {
+          setTagChecked([...selectedTags, tag]);
+        } else {
+          const newSelectedTags = [...selectedTags];
+          newSelectedTags.shift()
+          newSelectedTags.push(tag);
+          setTagChecked(newSelectedTags);
+        }
+      };
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
             <ScrollView style={styles.container}>
@@ -241,7 +249,7 @@ export function CreateGroup() {
                                     onPress={() => {
                                         handleTagCheck(tag)
                                     }}
-                                    isSelected={tagChecked.includes(tag)}
+                                    isSelected={selectedTags.includes(tag)}
                                 />
                             ))}
                         </View>
