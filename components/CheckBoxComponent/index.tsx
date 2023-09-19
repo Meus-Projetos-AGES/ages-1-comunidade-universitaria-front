@@ -13,7 +13,6 @@ interface CheckBoxComponentProps {
 
 export function CheckBoxComponent({
     label,
-    labelStyle,
     onPress,
     checked,
     customCheckBoxStyles,
@@ -26,14 +25,13 @@ export function CheckBoxComponent({
                 checkedColor={theme.colors.primary}
             />
             <Text
-                style={[
-                    {
+                style={{
                         fontSize: 14,
                         fontFamily: 'sora-bold',
                         color: theme.colors.gray600,
-                    },
-                    labelStyle,
-                ]}
+                        marginLeft: -20,
+                        
+                }}
             >
                 {label}
             </Text>

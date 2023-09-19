@@ -12,4 +12,5 @@ export const createGroupSchema = z.object({
         .trim(),
     community: z.string().nonempty('Coloque uma comunidade. Ex: PUC-RS').trim(),
     tags: z.string().nonempty('Coloque pelo menos uma tag no seu grupo').trim(),
+    groupType: z.string().nonempty('Coloque um tipo para seu grupo').trim(),
 })

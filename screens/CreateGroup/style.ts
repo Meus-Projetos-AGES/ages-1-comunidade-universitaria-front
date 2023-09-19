@@ -11,11 +11,5 @@ export const styles = StyleSheet.create({
         backgroundColor: theme.colors.lightBlue,
         borderRadius: 20,
         height: 200
-    },
-    gradient: {
-        flex: 1,
-        width: '100%',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }
+    }
 })

@@ -76,6 +76,7 @@ export function CreateGroup() {
             description: '',
             community: '',
             tags: '',
+            groupType: 'Publico',
         },
     })
 
@@ -83,15 +84,22 @@ export function CreateGroup() {
         Keyboard.dismiss()
     }
 
+    //GRUPOS
     const [checked, setBoxChecked] = useState([])
-    const groupsTypes = ['Publico', 'Privado', 'Nao listado']
-    const handleCheck = (group: string) => {
-        let updatedList = [group]
-        setBoxChecked(updatedList)
+    const groupsTypes = ['Publico', 'Privado', 'Invisivel']
+    const handleCheck = (group) => {
+        if (checked.includes(group)) {
+            const updatedList = []
+            setBoxChecked(updatedList)
+        } else {
+            const updatedList = [group]
+            setBoxChecked(updatedList)
+        }
     }
 
-    const [selectedTags, setTagChecked] = useState([]);
-    const maxSelectedTags = 3;
+    // TAGS
+    const [selectedTags, setTagChecked] = useState([])
+
     const tagTypes = [
         'Comédia',
         'Estudos',
@@ -102,18 +110,29 @@ export function CreateGroup() {
         'Artes',
         'Eventos',
     ]
+    const maxSelectedTags = 3
     const handleTagCheck = (tag) => {
         if (selectedTags.includes(tag)) {
-          setTagChecked(selectedTags.filter((selectedTag) => selectedTag !== tag));
+            setTagChecked(
+                selectedTags.filter((selectedTag) => selectedTag !== tag),
+            )
         } else if (selectedTags.length < maxSelectedTags) {
-          setTagChecked([...selectedTags, tag]);
+            setTagChecked([...selectedTags, tag])
         } else {
-          const newSelectedTags = [...selectedTags];
-          newSelectedTags.shift()
-          newSelectedTags.push(tag);
-          setTagChecked(newSelectedTags);
+            const newSelectedTags = [...selectedTags]
+            newSelectedTags.pop()
+            newSelectedTags.push(tag)
+            setTagChecked(newSelectedTags)
         }
-      };
+    }
+
+    // DESCRIÇÃO
+    const [description, setDescription] = useState('')
+    const maxDescriptionLength = 500
+    const handleDescriptionChange = (text) => {
+        setDescription(text)
+    }
+
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
             <ScrollView style={styles.container}>
@@ -146,8 +165,16 @@ export function CreateGroup() {
                                 render={({ field: { onChange, value } }) => (
                                     <InputComponent
                                         placeholder="Descrição"
-                                        onChangeText={onChange}
-                                        value={value}
+                                        onChangeText={handleDescriptionChange}
+                                        value={description}
+                                        multiline={true}
+                                        contentStyle={{
+                                            color:
+                                                description.length >
+                                                maxDescriptionLength
+                                                    ? 'red'
+                                                    : theme.colors.gray600,
+                                        }}
                                         style={{
                                             minHeight: 150,
                                             shadowColor:
@@ -167,6 +194,20 @@ export function CreateGroup() {
                                     />
                                 )}
                             />
+                            <Text
+                                style={{
+                                    position: 'absolute',
+                                    bottom: 10,
+                                    right: 10,
+                                    color:
+                                        description.length >
+                                        maxDescriptionLength
+                                            ? 'red'
+                                            : '#B5B5B5',
+                                }}
+                            >
+                                {description.length}/{maxDescriptionLength}
+                            </Text>
                         </View>
                         <View style={{ paddingTop: 10 }}>
                             <Controller
@@ -207,6 +248,7 @@ export function CreateGroup() {
                                     customCheckBoxStyles={{
                                         flexDirection: 'row',
                                         alignItems: 'center',
+                                        paddingRight: 10,
                                     }}
                                 />
                             ))}
@@ -257,7 +299,9 @@ export function CreateGroup() {
                     <View style={{ paddingTop: 30 }}>
                         <ButtonComponent
                             content="Criar grupo"
-                            onPress={handleSubmit(getValues)}
+                            onPress={() => {
+                                console.log(handleSubmit(getValues))
+                            }}
                         />
                     </View>
                 </KeyboardAvoidingView>
