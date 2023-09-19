@@ -90,7 +90,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                         fontFamily: 'sora-bold',
                     }}
                 >
-                    {event.creatorId}
+                    {event.participants[0]}
                 </Text>
             </View>
             <View
@@ -115,7 +115,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                     style={{ backgroundColor: theme.colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
-                <Text style={{ ...eventsDateAndHourStyle }}>20:00</Text>
+                <Text style={{ ...eventsDateAndHourStyle }}>{event.hour}</Text>
             </View>
             <View
                 style={{
