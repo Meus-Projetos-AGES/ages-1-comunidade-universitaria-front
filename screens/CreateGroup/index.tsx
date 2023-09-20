@@ -65,10 +65,15 @@ function ImagePickerComponent() {
 }
 
 export function CreateGroup() {
+    const [groupName, setGroupName] = useState('')
+    const [description, setDescription] = useState('')
+    const [community, setCommunity] = useState('')
+    const [selectedTags, setTagChecked] = useState([])
+    const [groupType, setGroupType] = useState('')
+    const maxDescriptionLength = 500
+
     const {
         control,
-        getValues,
-        handleSubmit,
         formState: { errors },
     } = useForm<ICreateGroup>({
         defaultValues: {
@@ -80,26 +85,25 @@ export function CreateGroup() {
         },
     })
 
-    function dismissKeyboard() {
-        Keyboard.dismiss()
-    }
-
     //GRUPOS
+    const defaultGroupType = 'Publico'
     const [checked, setBoxChecked] = useState([])
     const groupsTypes = ['Publico', 'Privado', 'Invisivel']
-    const handleCheck = (group) => {
+    const handleGroupCheck = (group: string) => {
         if (checked.includes(group)) {
-            const updatedList = []
+            const updatedList = checked.filter((item) => item !== group)
             setBoxChecked(updatedList)
+            if (groupType === group) {
+                setGroupType('')
+            }
         } else {
-            const updatedList = [group]
+            const updatedList = [...checked, group]
             setBoxChecked(updatedList)
+            setGroupType(group)
         }
     }
 
     // TAGS
-    const [selectedTags, setTagChecked] = useState([])
-
     const tagTypes = [
         'Comédia',
         'Estudos',
@@ -111,7 +115,7 @@ export function CreateGroup() {
         'Eventos',
     ]
     const maxSelectedTags = 3
-    const handleTagCheck = (tag) => {
+    const handleTagCheck = (tag: string) => {
         if (selectedTags.includes(tag)) {
             setTagChecked(
                 selectedTags.filter((selectedTag) => selectedTag !== tag),
@@ -126,11 +130,31 @@ export function CreateGroup() {
         }
     }
 
-    // DESCRIÇÃO
-    const [description, setDescription] = useState('')
-    const maxDescriptionLength = 500
-    const handleDescriptionChange = (text) => {
-        setDescription(text)
+    // SUBMIT FORM
+    async function submitNewGroup() {
+        const data = {
+            groupName: groupName,
+            description: description,
+            community: community,
+            tags: selectedTags.join(', '),
+            groupType: groupType,
+        }
+
+        const groupForm = new URLSearchParams(data).toString()
+
+        let request = await fetch('FALTA O CAMINHO AQUI!!', {
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+            },
+            body: groupForm,
+        })
+        console.log(groupForm)
+    }
+
+    function dismissKeyboard() {
+        Keyboard.dismiss()
     }
 
     return (
@@ -151,8 +175,13 @@ export function CreateGroup() {
                                     }) => (
                                         <InputComponent
                                             placeholder="Nome do grupo"
-                                            onChangeText={onChange}
-                                            value={value}
+                                            onChangeText={(text) => {
+                                                setGroupName(text)
+                                            }}
+                                            value={groupName}
+                                            contentStyle={{
+                                                color: theme.colors.gray600,
+                                            }}
                                         />
                                     )}
                                 />
@@ -165,7 +194,9 @@ export function CreateGroup() {
                                 render={({ field: { onChange, value } }) => (
                                     <InputComponent
                                         placeholder="Descrição"
-                                        onChangeText={handleDescriptionChange}
+                                        onChangeText={(text) => {
+                                            setDescription(text)
+                                        }}
                                         value={description}
                                         multiline={true}
                                         contentStyle={{
@@ -174,6 +205,7 @@ export function CreateGroup() {
                                                 maxDescriptionLength
                                                     ? 'red'
                                                     : theme.colors.gray600,
+                                            fontSize: 14,
                                         }}
                                         style={{
                                             minHeight: 150,
@@ -216,8 +248,10 @@ export function CreateGroup() {
                                 render={({ field: { onChange, value } }) => (
                                     <InputComponent
                                         placeholder="Comunidade acadêmica"
-                                        onChangeText={onChange}
-                                        value={value}
+                                        onChangeText={(text) => {
+                                            setCommunity(text)
+                                        }}
+                                        value={community}
                                         errorMessage={errors.community?.message}
                                     />
                                 )}
@@ -243,8 +277,8 @@ export function CreateGroup() {
                                 <CheckBoxComponent
                                     key={index}
                                     label={group}
-                                    onPress={() => handleCheck(group)}
-                                    checked={checked.includes(group)}
+                                    onPress={() => handleGroupCheck(group)}
+                                    checked={groupType === group}
                                     customCheckBoxStyles={{
                                         flexDirection: 'row',
                                         alignItems: 'center',
@@ -287,7 +321,9 @@ export function CreateGroup() {
                             {tagTypes.map((tag, index) => (
                                 <TagComponent
                                     key={index}
-                                    content={tag}
+                                    content={
+                                        selectedTags.includes(tag) ? tag : tag
+                                    }
                                     onPress={() => {
                                         handleTagCheck(tag)
                                     }}
@@ -300,7 +336,7 @@ export function CreateGroup() {
                         <ButtonComponent
                             content="Criar grupo"
                             onPress={() => {
-                                console.log(handleSubmit(getValues))
+                                submitNewGroup()
                             }}
                         />
                     </View>

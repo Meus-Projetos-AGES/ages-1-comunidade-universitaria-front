@@ -1,4 +1,7 @@
-import { z } from 'zod'
-import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
-
-export type ICreateGroup = z.infer<typeof createGroupSchema>
+export interface ICreateGroup {
+    groupName: string;
+    description: string;
+    community: string;
+    tags: string;
+    groupType: string;
+}

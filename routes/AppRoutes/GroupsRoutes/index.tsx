@@ -3,7 +3,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { HeaderComponent } from '../../../components/HeaderComponent'
 import { CreateGroup } from '../../../screens/CreateGroup'
-import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { GroupScreen } from '../../../screens/GroupListScreen'
 import { IGroup } from '../../../shared/IGroup'
 
@@ -19,7 +18,7 @@ const { Navigator, Screen } = createNativeStackNavigator<GroupsRoutes>()
 
 export default function GroupsRoutes() {
     const navigation = useNavigation<GroupsNavigatorRoutesProps>()
-
+    
     return (
         <Navigator
             screenOptions={{ headerShown: true }}
@@ -41,13 +40,8 @@ export default function GroupsRoutes() {
                 }}
             />
             <Screen
-                name="groupDetails"
-                component={EventDetailsScreen}
-                options={{ headerShown: false }}
-            />
-            <Screen
                 name="CreateGroup"
-                component={CreateGroup}
+                component={CreateGroup}       
                 options={{
                     header: () => (
                         <HeaderComponent
