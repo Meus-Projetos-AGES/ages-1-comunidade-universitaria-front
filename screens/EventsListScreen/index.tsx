@@ -3,9 +3,17 @@ import { FlatList, View } from 'react-native'
 import { events } from '../../assets/mocks/events'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
+import { fetchEvents } from '../../services/events/eventServices'
+import { useEffect, useState } from 'react'
 
 export function EventsListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
+    const [eventsData, setEventsData] = useState(null)
+
+    useEffect(() => {
+        //TODO chamar a busca de eventos
+        //fetchEvents()
+    }, [])
 
     return (
         <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 30 }}>
