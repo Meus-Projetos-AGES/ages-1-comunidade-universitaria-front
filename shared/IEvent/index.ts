@@ -3,6 +3,7 @@ export interface IEvent {
     title: string
     description: string
     date: string
+    hour: string
     address: string
     spot: string
     photoURL: string
