@@ -12,7 +12,8 @@ export function EventsListScreen() {
     const [eventsData, setEventsData] = useState<IEvent[]>([])
 
     useEffect(() => {
-        (async () => {
+        // eslint-disable-next-line no-extra-semi
+        ;(async () => {
             const res = await fetchEvents()
             setEventsData(res)
         })()
