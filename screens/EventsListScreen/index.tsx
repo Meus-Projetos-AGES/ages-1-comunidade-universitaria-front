@@ -3,7 +3,7 @@ import { FlatList, View } from 'react-native'
 import { events } from '../../assets/mocks/events'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
-import { fetchEvents } from '../../services/events/eventServices'
+import { fetchEvents } from '../../services/events/eventService'
 import { useEffect, useState } from 'react'
 import { IEvent } from '../../shared/IEvent'
 
