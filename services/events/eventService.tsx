@@ -21,7 +21,7 @@ export const fetchEvents = async (): Promise<IEvent[]> => {
  */
 export const fetchEventById = async (id: number): Promise<IEvent> => {
     try {
-        const res = await axios.get<IEvent>(`eventUrl/${id}`)
+        const res = await axios.get<IEvent>(`${eventUrl}/${id}`)
         return res.data
     } catch (error) {
         console.error(error)
