@@ -5,14 +5,17 @@ import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventServices'
 import { useEffect, useState } from 'react'
+import { IEvent } from '../../shared/IEvent'
 
 export function EventsListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
-    const [eventsData, setEventsData] = useState(null)
+    const [eventsData, setEventsData] = useState<IEvent[]>([])
 
     useEffect(() => {
-        //TODO chamar a busca de eventos
-        //fetchEvents()
+        (async () => {
+            const res = await fetchEvents()
+            setEventsData(res)
+        })()
     }, [])
 
     return (
