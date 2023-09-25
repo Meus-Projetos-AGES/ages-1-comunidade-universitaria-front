@@ -1,7 +1,9 @@
-import { TouchableOpacity, Text, StyleProp } from 'react-native'
+import { TouchableOpacity, Text, StyleProp, View } from 'react-native'
 import { theme } from '../../theme'
 import { CheckBox } from '@rneui/themed'
 import { ViewStyle } from 'react-native'
+import { useTheme } from 'react-native-paper'
+import { Feather } from '@expo/vector-icons'
 
 interface CheckBoxComponentProps {
     label: string
@@ -9,6 +11,7 @@ interface CheckBoxComponentProps {
     onPress: () => void
     checked: boolean
     customCheckBoxStyles?: StyleProp<ViewStyle>
+    errorMessage?: string | null
 }
 
 export function CheckBoxComponent({
@@ -16,13 +19,19 @@ export function CheckBoxComponent({
     onPress,
     checked,
     customCheckBoxStyles,
+    errorMessage = null
 }: CheckBoxComponentProps) {
+    const { colors } = useTheme<typeof theme>()
+    const invalid = !!errorMessage
     return (
         <TouchableOpacity style={customCheckBoxStyles} onPress={onPress}>
             <CheckBox
                 checked={checked}
                 onPress={onPress}
-                checkedColor={theme.colors.primary}
+                iconType="material-community"
+                checkedIcon="checkbox-outline"
+                uncheckedIcon={'checkbox-blank-outline'}
+                checkedColor={colors.primary}
             />
             <Text
                 style={{
@@ -35,6 +44,23 @@ export function CheckBoxComponent({
             >
                 {label}
             </Text>
+            {invalid ? (
+                <View style={{ flexDirection: 'row', gap: 4 }}>
+                    <Feather
+                        name="alert-circle"
+                        size={14}
+                        color={colors.error}
+                    />
+                    <Text
+                        style={{
+                            color: colors.error,
+                            fontSize: 12,
+                        }}
+                    >
+                        {errorMessage}
+                    </Text>
+                </View>
+            ) : null}
         </TouchableOpacity>
     )
 }

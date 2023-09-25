@@ -1,9 +1,11 @@
 export interface IGroup {
     id: number
-    title: string
-    description: string
-    photoURL: string
+    groupName: string,
+    groupDescription: string,
+    groupPhotoURL: string
+    groupType: string,
+    groupCommunity: string,
     creatorId: number
-    participants: string[]
-    tags: string[]
+    groupParticipants: string[]
+    groupTags: string[]
 }
