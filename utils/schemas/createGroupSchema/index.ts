@@ -6,5 +6,7 @@ export const createGroupSchema = z.object({
     groupDescription: z.string().nonempty('Campo obrigatório').trim(),
     groupCommunity: z.string().nonempty('Campo obrigatório').trim(),
     groupType: z.string().nonempty('Campo obrigatório').trim(),
-    groupTags: z.array(z.string()).nonempty('Selecione no minimo 1 e no máximo 3 tags para seu grupo'),
+    groupTags: z
+        .array(z.string())
+        .nonempty('Selecione no minimo 1 e no máximo 3 tags'),
 })

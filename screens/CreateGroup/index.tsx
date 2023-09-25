@@ -19,7 +19,7 @@ import { Feather } from '@expo/vector-icons'
 import { useTheme } from 'react-native-paper'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
-import { IGroup } from '../../shared/IGroup'
+import { ICreateGroup } from '../../shared/ICreateGroup'
 
 export function CreateGroup() {
     const { colors } = useTheme<typeof theme>()
@@ -28,18 +28,18 @@ export function CreateGroup() {
     const [groupType, setGroupType] = useState('')
     const [groupTypeError, setGroupTypeErrorVisible] = useState(false)
     const [checked, setBoxChecked] = useState([])
-    const maxDescriptionLength = 2
+    const maxDescriptionLength = 500
 
     const {
         control,
-        formState: { errors },
         setError,
         handleSubmit,
         getValues,
         trigger,
-    } = useForm<IGroup>({
+        formState: { errors },
+    } = useForm<ICreateGroup>({
         defaultValues: {
-            groupPhotoURL: '',
+            groupImage: '',
             groupName: '',
             groupDescription: '',
             groupCommunity: '',
@@ -54,10 +54,6 @@ export function CreateGroup() {
     // async function handleCreateGroup() {
     //     await createGroup(getValues());
     // }
-
-    function mostrarNaTela() {
-        console.log(getValues());
-    }
 
     //GRUPOS
     const groupsTypes = ['Publico', 'Privado', 'Invisivel']
@@ -153,36 +149,23 @@ export function CreateGroup() {
                             <Controller
                                 control={control}
                                 name="groupDescription"
-                                render={({ field: { onChange, value } }) => (
-                                    <>
+                                render={({ 
+                                    field: { onChange, value }, 
+                                }) => (
+                                    <View>
                                         <InputComponent
                                             placeholder="Descrição"
                                             onChangeText={onChange}
                                             value={value}
                                             multiline={true}
-                                            contentStyle={{fontSize: 14}}
-                                            style={{
-                                                minHeight: 100,
-                                                fontSize: 14,
-                                                paddingVertical: 4,
-                                                shadowColor:
-                                                    Platform.OS === 'ios'
-                                                        ? '#00000033'
-                                                        : 'transparent',
-                                                shadowOffset: {
-                                                    width: 0,
-                                                    height: 0,
-                                                },
-                                                shadowOpacity:
-                                                    Platform.OS === 'ios'
-                                                        ? 0.6
-                                                        : null,
-                                                shadowRadius: 2,
-                                            }}
-                                            errorMessage={
-                                                errors.groupDescription?.message
-                                            }
-                                            onChange={() => {trigger('groupDescription');}}
+                                            contentStyle={{
+                                                color:
+                                                    value.length > maxDescriptionLength
+                                                    ? colors.error : colors.gray500,
+                                                fontSize: 14}}
+                                            style={{minHeight: 100}}
+                                            errorMessage={errors.groupDescription?.message}
+                                            onChange={() => {trigger('groupDescription')}}
                                         />
                                         <Text
                                             style={{
@@ -196,7 +179,7 @@ export function CreateGroup() {
                                         >
                                             {value.length}/{maxDescriptionLength}
                                         </Text>
-                                    </>
+                                    </View>
                                 )}
                             />
                         </View>
@@ -348,7 +331,7 @@ export function CreateGroup() {
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Criar grupo"
-                                onPress={handleSubmit(mostrarNaTela)}
+                                onPress={handleSubmit(handleGroupCheck)}
                             />
                         </View>
                     </View>
