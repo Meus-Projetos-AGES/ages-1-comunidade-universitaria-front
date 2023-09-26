@@ -20,6 +20,7 @@ import { useTheme } from 'react-native-paper'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
 import { ICreateGroup } from '../../shared/ICreateGroup'
+import { addGroup } from '../../services/groups/groupService'
 
 export function CreateGroup() {
     const { colors } = useTheme<typeof theme>()
@@ -44,20 +45,30 @@ export function CreateGroup() {
             groupDescription: '',
             groupCommunity: '',
             groupTags: selectedTags,
-            groupType,
+            groupType: groupType,
         },
         mode: 'onSubmit',
         reValidateMode: 'onChange',
         resolver: zodResolver(createGroupSchema),
     })
+    
+    const createNewGroup = async (data: ICreateGroup) => {
+        const groupData = {
+            groupImage: null,
+            groupName: data.groupName,
+            groupDescription: data.groupDescription,
+            groupCommunity: data.groupCommunity,
+            groupTags: selectedTags as [string, ...string[]],
+            groupType: data.groupType
+        };
+        addGroup(groupData);
+        console.log(getValues());
+    };
 
-    // async function handleCreateGroup() {
-    //     await createGroup(getValues());
-    // }
 
     //GRUPOS
     const groupsTypes = ['Publico', 'Privado', 'Invisivel']
-    const handleGroupCheck = (group) => {
+    const handleGroupCheck = (group: string) => {
         if (checked.includes(group)) {
             const updatedList = checked.filter((item) => item !== group)
             setBoxChecked(updatedList)
@@ -74,7 +85,7 @@ export function CreateGroup() {
             setError('groupType', null)
             setGroupTypeErrorVisible(false)
         }
-        trigger('groupType')
+        void trigger('groupType')
     }
 
     // TAGS
@@ -93,7 +104,7 @@ export function CreateGroup() {
         const updatedTags = selectedTags.includes(tag)
             ? selectedTags.filter((selectedTag) => selectedTag !== tag)
             : [...selectedTags, tag]
-        if (updatedTags.length === 0){
+        if (updatedTags.length === 0) {
             setTagErrorVisible(true)
             setTagChecked(updatedTags)
         } else if (updatedTags.length <= maxSelectedTags) {
@@ -125,7 +136,7 @@ export function CreateGroup() {
                                     height: 200,
                                 }}
                             >
-                                <ImagePickerComponent label='Foto do Grupo'/>
+                                <ImagePickerComponent label="Foto do Grupo" />
                             </View>
                             <View style={{ paddingTop: 20 }}>
                                 <Controller
@@ -138,8 +149,12 @@ export function CreateGroup() {
                                             placeholder="Nome do grupo"
                                             onChangeText={onChange}
                                             value={value}
-                                            errorMessage={errors.groupName?.message}
-                                            onBlur={() => {trigger('groupName')}}
+                                            errorMessage={
+                                                errors.groupName?.message
+                                            }
+                                            onBlur={() => {
+                                                void trigger('groupName')
+                                            }}
                                         />
                                     )}
                                 />
@@ -149,9 +164,7 @@ export function CreateGroup() {
                             <Controller
                                 control={control}
                                 name="groupDescription"
-                                render={({ 
-                                    field: { onChange, value }, 
-                                }) => (
+                                render={({ field: { onChange, value } }) => (
                                     <View>
                                         <InputComponent
                                             placeholder="Descrição"
@@ -160,24 +173,51 @@ export function CreateGroup() {
                                             multiline={true}
                                             contentStyle={{
                                                 color:
-                                                    value.length > maxDescriptionLength
-                                                    ? colors.error : colors.gray500,
-                                                fontSize: 14}}
-                                            style={{minHeight: 100}}
-                                            errorMessage={errors.groupDescription?.message}
-                                            onChange={() => {trigger('groupDescription')}}
+                                                    value.length >
+                                                    maxDescriptionLength
+                                                        ? colors.error
+                                                        : colors.gray500,
+                                                fontSize: 14,
+                                            }}
+                                            style={{
+                                                height: 100,
+                                                fontSize: 14,
+                                                paddingVertical: 4,
+                                                shadowColor:
+                                                    Platform.OS === 'ios'
+                                                        ? '#00000033'
+                                                        : 'transparent',
+                                                shadowOffset: {
+                                                    width: 0,
+                                                    height: 0,
+                                                },
+                                                shadowOpacity:
+                                                    Platform.OS === 'ios'
+                                                        ? 0.6
+                                                        : null,
+                                                shadowRadius: 2,
+                                            }}
+                                            errorMessage={
+                                                errors.groupDescription?.message
+                                            }
+                                            onChange={() => {
+                                                void trigger('groupDescription')
+                                            }}
                                         />
                                         <Text
                                             style={{
                                                 position: 'absolute',
-                                                bottom: 5,
-                                                right: 10,
+                                                top: 90,
+                                                right: 5,
                                                 color:
-                                                        value.length > maxDescriptionLength
-                                                        ? colors.error : '#B5B5B5',
+                                                    value.length >
+                                                    maxDescriptionLength
+                                                        ? colors.error
+                                                        : '#B5B5B5',
                                             }}
                                         >
-                                            {value.length}/{maxDescriptionLength}
+                                            {value.length}/
+                                            {maxDescriptionLength}
                                         </Text>
                                     </View>
                                 )}
@@ -192,8 +232,12 @@ export function CreateGroup() {
                                         placeholder="Comunidade acadêmica"
                                         onChangeText={onChange}
                                         value={value}
-                                        onBlur={() => {trigger('groupCommunity')}}
-                                        errorMessage={errors.groupCommunity?.message}
+                                        onBlur={() => {
+                                            void trigger('groupCommunity')
+                                        }}
+                                        errorMessage={
+                                            errors.groupCommunity?.message
+                                        }
                                     />
                                 )}
                             />
@@ -217,30 +261,38 @@ export function CreateGroup() {
                                         <View
                                             style={{
                                                 flexDirection: 'row',
-                                                justifyContent: 'space-around',
                                             }}
                                         >
                                             {groupsTypes.map((group, index) => (
                                                 <View key={index}>
                                                     <CheckBoxComponent
                                                         label={group}
-                                                        onPress={() => {handleGroupCheck(group)}}
-                                                        checked={groupType === group}
+                                                        onPress={() => {
+                                                            handleGroupCheck(
+                                                                group,
+                                                            )
+                                                        }}
+                                                        checked={
+                                                            groupType === group
+                                                        }
                                                         customCheckBoxStyles={{
-                                                            flexDirection:'row',
-                                                            justifyContent:'space-evenly',
-                                                            alignItems:'center',
+                                                            flexDirection:
+                                                                'row',
+                                                            alignItems:
+                                                                'center',
                                                             paddingRight: 10,
                                                         }}
                                                     />
                                                 </View>
                                             ))}
                                         </View>
-                                        {setGroupTypeErrorVisible && groupTypeError && (
+                                        {setGroupTypeErrorVisible &&
+                                            groupTypeError && (
                                                 <View
                                                     style={{
                                                         flexDirection: 'row',
-                                                        opacity: errors.groupType
+                                                        opacity:
+                                                            errors.groupType
                                                                 ? 1
                                                                 : 0,
                                                         paddingRight: 10,
@@ -258,7 +310,10 @@ export function CreateGroup() {
                                                             paddingLeft: 5,
                                                         }}
                                                     >
-                                                        {errors.groupType?.message}
+                                                        {
+                                                            errors.groupType
+                                                                ?.message
+                                                        }
                                                     </Text>
                                                 </View>
                                             )}
@@ -294,10 +349,15 @@ export function CreateGroup() {
                                                 key={index}
                                                 content={
                                                     selectedTags.includes(tag)
-                                                        ? tag : tag
+                                                        ? tag
+                                                        : tag
                                                 }
-                                                onPress={() => {handleTagCheck(tag)}}
-                                                isSelected={selectedTags.includes(tag)}
+                                                onPress={() => {
+                                                    handleTagCheck(tag)
+                                                }}
+                                                isSelected={selectedTags.includes(
+                                                    tag,
+                                                )}
                                             />
                                         ))}
                                     </View>
@@ -305,7 +365,9 @@ export function CreateGroup() {
                                         <View
                                             style={{
                                                 flexDirection: 'row',
-                                                opacity: errors.groupTags ? 1 : 0,
+                                                opacity: errors.groupTags
+                                                    ? 1
+                                                    : 0,
                                                 top: 10,
                                             }}
                                         >
@@ -331,7 +393,7 @@ export function CreateGroup() {
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Criar grupo"
-                                onPress={handleSubmit(handleGroupCheck)}
+                                onPress={handleSubmit(createNewGroup)}
                             />
                         </View>
                     </View>
