@@ -8,19 +8,31 @@ const SearchBarComponent = () => {
   const onChangeSearch = query => setSearchQuery(query);
 
   return (
-    <Searchbar
-      placeholder="Pesquise por nome..."
-      style={styles.input}
-      onChangeText={onChangeSearch}
-      value={searchQuery}
-    />
+    <View style={styles.searchInput}>
+      <Searchbar
+        style={styles.input}
+        placeholder='Pesquise por Nome...'
+        onChangeText={onChangeSearch}
+        value={searchQuery}
+        inputStyle={styles.inputText}>
+      </Searchbar>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
     input:{
-        height:50,
-        color: "#000"
+      width: "95%",
+      height: 45
+    },
+
+    searchInput:{
+    },
+
+    inputText:{
+      marginTop: -6,
+      marginLeft: -4,
+      fontSize: 14
     }
 })
 
