@@ -48,7 +48,7 @@ export function CreateGroup() {
             groupDescription: '',
             groupCommunity: '',
             groupTags: [],
-            groupType
+            groupType,
         },
         mode: 'onChange',
         mode: 'onChange',
@@ -56,7 +56,7 @@ export function CreateGroup() {
         resolver: zodResolver(createGroupSchema),
     })
 
-    const createNewGroup = async (data: ICreateGroup) => {
+    const createNewGroup = (data: ICreateGroup) => {
         const groupData = {
             groupImage: null,
             groupName: data.groupName,
@@ -117,7 +117,7 @@ export function CreateGroup() {
         } else {
             setTagErrorVisible(true)
         }
-        trigger('groupTags')
+        void trigger('groupTags')
     }
 
     function dismissKeyboard() {
@@ -396,14 +396,8 @@ export function CreateGroup() {
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Criar grupo"
-                                onPress={handleSubmit(async () => {
-                                    const data = getValues()
-                                    await postGroup(data)
-                                    await queryClient.invalidateQueries(
-                                        Queries.GET_GROUPS,
-                                    )
-                                    navigation.goBack()
-                                })}
+                                // eslint-disable-next-line @typescript-eslint/no-misused-promises
+                                onPress={handleSubmit(createNewGroup)}
                             />
                         </View>
                     </View>
