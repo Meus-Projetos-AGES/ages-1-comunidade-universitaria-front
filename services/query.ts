@@ -1,0 +1,9 @@
+import { QueryClient } from 'react-query'
+
+export const queryClient = new QueryClient()
+
+export enum Queries {
+    GET_EVENTS = 'GET_EVENTS',
+    GET_GROUPS = 'GET_GROUPS',
+    GET_TAGS = 'GET_TAGS',
+}
