@@ -21,7 +21,7 @@ const EventDetailsScreen = () => {
     const navigation = useNavigation()
     const [numEvent] = useState(1)
     const [isUserSubscribed, setIsSubscribed] = useState(false)
-    const [, setShowEditButton] = useState(false)
+    const [showEditButton, setShowEditButton] = useState(false)
 
     const currentUserId = 1
     const eventOwnerID = events[numEvent].creatorId
@@ -29,7 +29,7 @@ const EventDetailsScreen = () => {
 
     useEffect(() => {
         if (isEventOwner) {
-            setShowEditButton(true)
+            setShowEditButton(!showEditButton)
         }
     }, [])
 
