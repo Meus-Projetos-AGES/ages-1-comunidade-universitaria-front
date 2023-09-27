@@ -1,5 +1,5 @@
-import axios from 'axios'
 import { IEvent } from '../../shared/IEvent'
+import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
 
@@ -8,7 +8,7 @@ const eventUrl = `${BASE_URL}/event`
  */
 export const fetchEvents = async (): Promise<IEvent[]> => {
     try {
-        const res = await axios.get<IEvent[]>(eventUrl)
+        const res = await Api.get<IEvent[]>(eventUrl)
         return res.data
     } catch (error) {
         console.error(error)
@@ -21,7 +21,7 @@ export const fetchEvents = async (): Promise<IEvent[]> => {
  */
 export const fetchEventById = async (id: number): Promise<IEvent> => {
     try {
-        const res = await axios.get<IEvent>(`${eventUrl}/${id}`)
+        const res = await Api.get<IEvent>(`${eventUrl}/${id}`)
         return res.data
     } catch (error) {
         console.error(error)
