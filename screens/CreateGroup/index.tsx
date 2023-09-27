@@ -63,7 +63,7 @@ export function CreateGroup() {
             groupDescription: data.groupDescription,
             groupCommunity: data.groupCommunity,
             groupTags: selectedTags as [string, ...string[]],
-            groupType: data.groupType,
+            groupType: data.groupType,g
         }
         addGroup(groupData)
         console.log(getValues())
