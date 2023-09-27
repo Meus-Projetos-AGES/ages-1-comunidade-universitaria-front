@@ -18,7 +18,7 @@ const { Navigator, Screen } = createNativeStackNavigator<GroupsRoutes>()
 
 export default function GroupsRoutes() {
     const navigation = useNavigation<GroupsNavigatorRoutesProps>()
-    
+
     return (
         <Navigator
             screenOptions={{ headerShown: true }}
@@ -41,7 +41,7 @@ export default function GroupsRoutes() {
             />
             <Screen
                 name="CreateGroup"
-                component={CreateGroup}       
+                component={CreateGroup}
                 options={{
                     header: () => (
                         <HeaderComponent

@@ -51,10 +51,23 @@ export function CreateGroup() {
             groupType
         },
         mode: 'onChange',
+        mode: 'onChange',
         reValidateMode: 'onChange',
         resolver: zodResolver(createGroupSchema),
     })
 
+    const createNewGroup = async (data: ICreateGroup) => {
+        const groupData = {
+            groupImage: null,
+            groupName: data.groupName,
+            groupDescription: data.groupDescription,
+            groupCommunity: data.groupCommunity,
+            groupTags: selectedTags as [string, ...string[]],
+            groupType: data.groupType,
+        }
+        addGroup(groupData)
+        console.log(getValues())
+    }
 
     //GRUPOS
     const groupsTypes = ['Publico', 'Privado', 'Invisivel']
