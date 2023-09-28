@@ -8,6 +8,7 @@ import {
     View,
     Text,
 } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { useState } from 'react'
@@ -20,9 +21,11 @@ import { useTheme } from 'react-native-paper'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
 import { ICreateGroup } from '../../shared/ICreateGroup'
-import { addGroup } from '../../services/groups/groupService'
+import { postGroup } from '../../services/groups/groupService'
+import { Queries, queryClient } from '../../services/query'
 
 export function CreateGroup() {
+    const navigation = useNavigation()
     const { colors } = useTheme<typeof theme>()
     const [selectedTags, setTagChecked] = useState([])
     const [tagErrorVisible, setTagErrorVisible] = useState(false)
@@ -44,26 +47,13 @@ export function CreateGroup() {
             groupName: '',
             groupDescription: '',
             groupCommunity: '',
-            groupTags: selectedTags,
-            groupType: groupType,
+            groupTags: [],
+            groupType
         },
-        mode: 'onSubmit',
+        mode: 'onChange',
         reValidateMode: 'onChange',
         resolver: zodResolver(createGroupSchema),
     })
-    
-    const createNewGroup = async (data: ICreateGroup) => {
-        const groupData = {
-            groupImage: null,
-            groupName: data.groupName,
-            groupDescription: data.groupDescription,
-            groupCommunity: data.groupCommunity,
-            groupTags: selectedTags as [string, ...string[]],
-            groupType: data.groupType
-        };
-        addGroup(groupData);
-        console.log(getValues());
-    };
 
 
     //GRUPOS
@@ -393,7 +383,14 @@ export function CreateGroup() {
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Criar grupo"
-                                onPress={handleSubmit(createNewGroup)}
+                                onPress={handleSubmit(async () => {
+                                    const data = getValues()
+                                    await postGroup(data)
+                                    await queryClient.invalidateQueries(
+                                        Queries.GET_GROUPS,
+                                    )
+                                    navigation.goBack()
+                                })}
                             />
                         </View>
                     </View>
