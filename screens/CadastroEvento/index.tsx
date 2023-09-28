@@ -73,7 +73,7 @@ export function CadastroEvento() {
                             <View style={cadastroEventoField}>
                                 <Controller
                                     control={control}
-                                    name="adress"
+                                    name="address"
                                     render={({
                                         field: { onChange, value },
                                     }) => (
@@ -97,6 +97,7 @@ export function CadastroEvento() {
                                             field: { onChange, value },
                                         }) => (
                                             <InputComponent
+                                                inputMode="numeric"
                                                 placeholder="Data"
                                                 onChangeText={onChange}
                                                 value={value}
@@ -115,6 +116,7 @@ export function CadastroEvento() {
                                             field: { onChange, value },
                                         }) => (
                                             <InputComponent
+                                                inputMode="numeric"
                                                 placeholder="Horário"
                                                 onChangeText={onChange}
                                                 value={value}
