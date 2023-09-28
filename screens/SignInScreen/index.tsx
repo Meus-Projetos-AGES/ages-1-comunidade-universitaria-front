@@ -8,6 +8,7 @@ import {
     Text,
     TouchableWithoutFeedback,
     View,
+    Image,
 } from 'react-native'
 import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
@@ -141,7 +142,7 @@ export function SignInScreen() {
                                 gap: 20,
                             }}
                         >
-                            {/* <MicrosoftIcon width={24} height={24} /> */}
+                            {<Image source={require('../../assets/microsoftLogo.png')} />}
                             <Text
                                 style={{
                                     fontSize: 13,
