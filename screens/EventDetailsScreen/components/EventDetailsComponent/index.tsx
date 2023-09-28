@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { IEvent } from '../../../../shared/IEvent'
-import { theme } from '../../../../theme'
+import { customColors, theme } from '../../../../theme'
 import { styles } from '../../styles'
 
 const eventsDateAndHourStyle = {
@@ -103,7 +103,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                 <IconButton
                     size={20}
                     icon="calendar"
-                    style={{ backgroundColor: theme.colors.lightBlue }}
+                    style={{ backgroundColor: customColors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>
@@ -112,7 +112,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                 <IconButton
                     size={20}
                     icon="clock"
-                    style={{ backgroundColor: theme.colors.lightBlue }}
+                    style={{ backgroundColor: customColors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>
@@ -131,7 +131,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                 <IconButton
                     size={20}
                     icon="map-marker"
-                    style={{ backgroundColor: theme.colors.lightBlue }}
+                    style={{ backgroundColor: customColors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>{event.spot}</Text>
@@ -141,7 +141,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                     <IconButton
                         size={20}
                         icon="currency-usd"
-                        style={{ backgroundColor: theme.colors.lightBlue }}
+                        style={{ backgroundColor: customColors.lightBlue }}
                         iconColor={theme.colors.primary}
                     />
                     <Text style={{ ...eventsDateAndHourStyle }}>

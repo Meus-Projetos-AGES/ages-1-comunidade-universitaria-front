@@ -1,5 +1,5 @@
 import { useNavigation } from '@react-navigation/native'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
     Keyboard,
@@ -13,15 +13,15 @@ import { Checkbox, TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { useAuth } from '../../hooks/useAuth'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { ISignIn } from '../../shared/ISignIn'
 import { theme } from '../../theme'
+import { AuthContext } from '../../contexts/AuthContext'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
-    const { loading, signIn } = useAuth()
+    const { loading, signIn } = useContext(AuthContext)
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
     const { control, handleSubmit, getValues } = useForm<ISignIn>({

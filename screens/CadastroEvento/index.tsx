@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
@@ -12,10 +13,13 @@ import {
 import { Checkbox } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { postEvent } from '../../services/events/eventService'
+import { Queries, queryClient } from '../../services/query'
 import { ICadastroEvento } from '../../shared/ICadastroEvento'
 import { styles } from './style'
 
 export function CadastroEvento() {
+    const navigation = useNavigation()
     const [checked, setChecked] = useState(false)
     const {
         control,
@@ -25,7 +29,7 @@ export function CadastroEvento() {
     } = useForm<ICadastroEvento>({
         defaultValues: {
             eventName: '',
-            adress: '',
+            address: '',
             date: '',
             time: '',
             description: '',
@@ -78,7 +82,7 @@ export function CadastroEvento() {
                                             onChangeText={onChange}
                                             value={value}
                                             errorMessage={
-                                                errors.adress?.message
+                                                errors.address?.message
                                             }
                                         />
                                     )}
@@ -215,8 +219,14 @@ export function CadastroEvento() {
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Concluir"
-                                // eslint-disable-next-line @typescript-eslint/no-misused-promises
-                                onPress={handleSubmit(getValues)}
+                                onPress={handleSubmit(async () => {
+                                    const data = getValues()
+                                    await postEvent(data)
+                                    await queryClient.invalidateQueries(
+                                        Queries.GET_EVENTS,
+                                    )
+                                    navigation.goBack()
+                                })}
                             />
                         </View>
                     </View>

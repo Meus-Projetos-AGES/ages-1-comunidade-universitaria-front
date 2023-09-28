@@ -1,5 +1,5 @@
 import { Dimensions, StyleSheet } from 'react-native'
-import { theme } from '../../theme'
+import { customColors } from '../../theme'
 
 const windowWidth = Dimensions.get('window').width
 const windowHeight = Dimensions.get('window').height
@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
         width: 58,
         height: 58,
         borderRadius: 50,
-        backgroundColor: theme.colors.lightBlue,
+        backgroundColor: customColors.lightBlue,
         justifyContent: 'center',
         alignItems: 'center',
     },

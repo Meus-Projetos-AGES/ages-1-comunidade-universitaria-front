@@ -1,14 +1,15 @@
 import { NavigationContainer } from '@react-navigation/native'
-import { useAuth } from '../hooks/useAuth'
-import { theme } from '../theme'
+import { useContext } from 'react'
+import { AuthContext } from '../contexts/AuthContext'
+import { navigationTheme } from '../theme'
 import AppRoutes from './AppRoutes'
 import AuthRoutes from './AuthRoutes'
 
 export default function Routes() {
-    const { signed } = useAuth()
+    const { signed } = useContext(AuthContext)
 
     return (
-        <NavigationContainer theme={theme}>
+        <NavigationContainer theme={navigationTheme}>
             {signed ? <AppRoutes /> : <AuthRoutes />}
         </NavigationContainer>
     )

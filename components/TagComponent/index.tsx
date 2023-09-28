@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 import { Button, Text } from 'react-native-paper'
-import { theme } from '../../theme'
+import { customColors, theme } from '../../theme'
 
 interface TagComponentProps {
     content: string
@@ -22,11 +22,11 @@ export function TagComponent({
             style={{
                 borderRadius: 25,
                 borderWidth: Platform.OS === 'ios' ? 0 : 0.25,
-                borderColor: isSelected ? colors.primary : colors.gray600,
+                borderColor: isSelected ? colors.primary : customColors.gray600,
                 shadowColor:
                     Platform.OS === 'android' && isSelected
                         ? 'transparent'
-                        : colors.gray600,
+                        : customColors.gray600,
                 shadowRadius: Platform.OS === 'ios' ? 2 : 0,
                 shadowOpacity: Platform.OS === 'ios' ? 0.35 : 0,
                 backgroundColor: isSelected ? colors.primary : 'white',

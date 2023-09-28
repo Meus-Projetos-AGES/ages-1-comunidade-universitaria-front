@@ -1,5 +1,4 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import * as Clipboard from 'expo-clipboard'
 import { useCallback } from 'react'
 import {
     Dimensions,
@@ -7,16 +6,18 @@ import {
     Keyboard,
     RefreshControl,
     ScrollView,
+    Share,
     TouchableWithoutFeedback,
     View,
 } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
+import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEventById } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
-import { theme } from '../../theme'
+import { customColors, theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { styles } from './styles'
 
@@ -29,7 +30,7 @@ const EventDetailsScreen = () => {
     const { eventId } = route.params as EventsRoutes['eventDetails']
 
     const { colors } = useTheme<typeof theme>()
-    const navigation = useNavigation()
+    const navigation = useNavigation<AppNavigatorRoutesProps>()
 
     const { data: event, isLoading } = useQuery(
         [Queries.GET_EVENT_BY_ID, eventId],
@@ -53,24 +54,8 @@ const EventDetailsScreen = () => {
         [eventId],
     )
 
-    // const [isUserSubscribed, setIsSubscribed] = useState(false)
-
-    // const currentUserId = 1
-    // const isEventOwner = currentUserId === eventOwnerID
-
-    // const showEditButton = useMemo(() => isEventOwner, [isEventOwner])
-
-    // const toggleSubscriptionState = () => {
-    //     setIsSubscribed(!isUserSubscribed)
-    // }
-
     const editEventScreen = () => {
-        //navigation.navigate('Home');
-    }
-
-    const copyToClipboard = async () => {
-        const url = 'https://www.google.com/'
-        await Clipboard.setStringAsync(url)
+        navigation.navigate('home')
     }
 
     const dismissKeyboard = () => {
@@ -100,7 +85,7 @@ const EventDetailsScreen = () => {
                         source={
                             event?.photoURL
                                 ? { uri: event.photoURL }
-                                : require('../../assets/imageEventDetails.png')
+                                : undefined
                         }
                     />
                     <IconButton
@@ -112,7 +97,7 @@ const EventDetailsScreen = () => {
                             position: 'absolute',
                             top: 10,
                             left: 20,
-                            backgroundColor: colors.lightBlue,
+                            backgroundColor: customColors.lightBlue,
                         }}
                     />
                     <IconButton
@@ -120,13 +105,18 @@ const EventDetailsScreen = () => {
                         iconColor={colors.primary}
                         size={20}
                         onPress={() => {
-                            void copyToClipboard()
+                            // TODO: URL
+                            void Share.share({
+                                url: event.title,
+                                title: event.title,
+                                message: event.description,
+                            })
                         }}
                         style={{
                             position: 'absolute',
                             top: 10,
                             right: 20,
-                            backgroundColor: colors.lightBlue,
+                            backgroundColor: customColors.lightBlue,
                         }}
                     />
                 </View>
@@ -147,7 +137,7 @@ const EventDetailsScreen = () => {
                                     size={20}
                                     iconColor={colors.primary}
                                     style={{
-                                        backgroundColor: colors.lightBlue,
+                                        backgroundColor: customColors.lightBlue,
                                     }}
                                     onPress={() => {
                                         console.log('oi')

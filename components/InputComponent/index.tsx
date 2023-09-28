@@ -2,7 +2,7 @@ import { Platform, View } from 'react-native'
 import { Text, TextInput, TextInputProps, useTheme } from 'react-native-paper'
 
 import { Feather } from '@expo/vector-icons'
-import { theme } from '../../theme'
+import { customColors, theme } from '../../theme'
 
 interface InputComponentProps extends TextInputProps {
     errorMessage?: string | null
@@ -29,7 +29,7 @@ export function InputComponent({
                     shadowRadius: 2,
                 }}
                 contentStyle={{
-                    color: colors.gray500,
+                    color: customColors.gray500,
                 }}
                 outlineStyle={{
                     borderRadius: 8,

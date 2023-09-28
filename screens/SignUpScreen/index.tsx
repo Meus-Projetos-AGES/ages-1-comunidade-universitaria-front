@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
     Keyboard,
@@ -8,19 +8,16 @@ import {
     TouchableWithoutFeedback,
     View,
 } from 'react-native'
-import { TextInput, useTheme } from 'react-native-paper'
+import { TextInput } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { useAuth } from '../../hooks/useAuth'
+import { AuthContext } from '../../contexts/AuthContext'
 import { ISignUp } from '../../shared/ISignUp'
-import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
+import { customColors } from '../../theme'
 
 export function SignUpScreen() {
-    const {
-        colors: { gray500 },
-    } = useTheme<typeof theme>()
-    const { loading, signUp } = useAuth()
+    const { loading, signUp } = useContext(AuthContext)
     const {
         control,
         getValues,
@@ -63,7 +60,7 @@ export function SignUpScreen() {
                             style={{
                                 fontFamily: 'sora-bold',
                                 fontSize: 14,
-                                color: gray500,
+                                color: customColors.gray500,
                                 paddingBottom: 20,
                             }}
                         >
