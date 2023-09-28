@@ -1,6 +1,6 @@
 import { ReactNode, createContext, useState } from 'react'
 import { Platform, ToastAndroid } from 'react-native'
-import { ISignIn } from '../../shared/ISignIn'
+import { ISignIn } from '../../shared/IUser'
 import { ISignUp } from '../../shared/ISignUp'
 
 interface AuthContextDataProps {

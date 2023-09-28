@@ -15,25 +15,23 @@ import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { useAuth } from '../../hooks/useAuth'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { ISignIn } from '../../shared/ISignIn'
+import { IUser } from '../../shared/IUser'
 import { theme } from '../../theme'
+import { postLogin } from '../../services/users/userService'
+import { Queries, queryClient } from '../../services/query'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
-    const { loading, signIn } = useAuth()
+    const { loading } = useAuth()
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-    const { control, handleSubmit, getValues } = useForm<ISignIn>({
+    const { control, handleSubmit, getValues } = useForm<IUser>({
         defaultValues: {
             email: '',
             password: '',
         },
     })
-
-    async function handleSignIn() {
-        await signIn(getValues())
-    }
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -121,7 +119,14 @@ export function SignInScreen() {
                         <ButtonComponent
                             isLoading={loading}
                             content="Entrar"
-                            onPress={handleSubmit(handleSignIn)}
+                            onPress={handleSubmit(async () => {
+                                const data = getValues()
+                                await postLogin(data)
+                                await queryClient.invalidateQueries(
+                                    Queries.GET_USERS,
+                                )
+                                navigation.navigate('interests');
+                            })}
                         />
                         <Text
                             style={{

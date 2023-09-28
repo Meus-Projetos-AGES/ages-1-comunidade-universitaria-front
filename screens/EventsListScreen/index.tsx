@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import { FlatList, View } from 'react-native'
-import { events } from '../../assets/mocks/events'
+import { events } from '../../components/assets/mocks/events'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventService'

@@ -10,7 +10,7 @@ import {
     View,
 } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
-import { events } from '../../assets/mocks/events'
+import { events } from '../../components/assets/mocks/events'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
