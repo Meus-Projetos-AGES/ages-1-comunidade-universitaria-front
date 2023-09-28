@@ -6,7 +6,7 @@ export const cadastroEventoSchema = z.object({
         .nonempty('Campo obrigatório')
         .trim()
         .max(250, 'Limite de caracteres atingido'),
-    adress: z
+    address: z
         .string()
         .nonempty('Campo obrigatório')
         .trim()

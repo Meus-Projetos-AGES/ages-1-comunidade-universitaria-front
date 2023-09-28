@@ -1,9 +1,10 @@
 import { View } from 'react-native'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { useAuth } from '../../hooks/useAuth'
+import { useContext } from 'react'
+import { AuthContext } from '../../contexts/AuthContext'
 
 export function ProfileScreen() {
-    const { loading, signOut } = useAuth()
+    const { loading, signOut } = useContext(AuthContext)
 
     async function handleSignOut() {
         await signOut()

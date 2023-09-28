@@ -1,5 +1,6 @@
 import { Platform } from 'react-native'
-import { MD3LightTheme, configureFonts } from 'react-native-paper'
+import { MD3LightTheme, MD3Theme, configureFonts } from 'react-native-paper'
+import { NavigationTheme } from 'react-native-paper/lib/typescript/types'
 
 const fontConfig = {
     fontFamily: Platform.select({
@@ -10,17 +11,35 @@ const fontConfig = {
     }),
 }
 
-export const theme = {
+export const customColors = {
+    primary: '#0054f7',
+    secondary: '#fff',
+    lightBlue: '#d5e3fe',
+    gray400: '#a0aec0',
+    gray500: '#585858',
+    background: '#fff',
+    gray600: '#606060',
+}
+
+export const theme: MD3Theme = {
     ...MD3LightTheme,
     colors: {
         ...MD3LightTheme.colors,
         primary: '#0054f7',
         secondary: '#fff',
-        lightBlue: '#d5e3fe',
-        gray400: '#a0aec0',
-        gray500: '#585858',
         background: '#fff',
-        gray600: '#606060',
     },
     fonts: configureFonts({ config: fontConfig }),
+}
+
+export const navigationTheme: NavigationTheme = {
+    dark: false,
+    colors: {
+        primary: '#0054f7',
+        background: '#fff',
+        card: '#fff',
+        text: '#000',
+        border: '#fff',
+        notification: '#fff',
+    },
 }
