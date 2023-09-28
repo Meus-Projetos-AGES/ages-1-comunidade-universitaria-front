@@ -1,41 +1,68 @@
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useRoute } from '@react-navigation/native'
 import * as Clipboard from 'expo-clipboard'
-import { useEffect, useState } from 'react'
+import { useCallback } from 'react'
 import {
     Dimensions,
     Image,
     Keyboard,
+    RefreshControl,
     ScrollView,
     TouchableWithoutFeedback,
     View,
 } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
-import { events } from '../../assets/mocks/events'
+import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
+import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
+import { fetchEventById } from '../../services/events/eventService'
+import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { styles } from './styles'
 
+// TODO: CHANGE THIS
+const isEventOwner = false
+const isUserSubscribed = false
+
 const EventDetailsScreen = () => {
+    const route = useRoute()
+    const { eventId } = route.params as EventsRoutes['eventDetails']
+
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation()
-    const [numEvent] = useState(1)
-    const [isUserSubscribed, setIsSubscribed] = useState(false)
-    const [, setShowEditButton] = useState(false)
 
-    const currentUserId = 1
-    const eventOwnerID = events[numEvent].creatorId
-    const isEventOwner = currentUserId === eventOwnerID
+    const { data: event, isLoading } = useQuery(
+        [Queries.GET_EVENT_BY_ID, eventId],
+        () => fetchEventById(eventId),
+        {
+            refetchOnWindowFocus: true,
+            staleTime: 1000 * 60 * 2, // 2 minutes
+            onError: () => {
+                alert('Erro ao carregar evento!')
+                navigation.goBack()
+            },
+        },
+    )
 
-    useEffect(() => {
-        if (isEventOwner) {
-            setShowEditButton(true)
-        }
-    }, [])
+    const onRefresh = useCallback(
+        () =>
+            void queryClient.invalidateQueries([
+                Queries.GET_EVENT_BY_ID,
+                eventId,
+            ]),
+        [eventId],
+    )
 
-    const toggleSubscriptionState = () => {
-        setIsSubscribed(!isUserSubscribed)
-    }
+    // const [isUserSubscribed, setIsSubscribed] = useState(false)
+
+    // const currentUserId = 1
+    // const isEventOwner = currentUserId === eventOwnerID
+
+    // const showEditButton = useMemo(() => isEventOwner, [isEventOwner])
+
+    // const toggleSubscriptionState = () => {
+    //     setIsSubscribed(!isUserSubscribed)
+    // }
 
     const editEventScreen = () => {
         //navigation.navigate('Home');
@@ -52,7 +79,15 @@ const EventDetailsScreen = () => {
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <ScrollView style={{ backgroundColor: colors.background }}>
+            <ScrollView
+                style={{ backgroundColor: colors.background }}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={isLoading}
+                        onRefresh={onRefresh}
+                    />
+                }
+            >
                 <View>
                     <Image
                         style={{
@@ -62,7 +97,11 @@ const EventDetailsScreen = () => {
                                 200,
                             ),
                         }}
-                        source={require('../../assets/imageEventDetails.png')}
+                        source={
+                            event?.photoURL
+                                ? { uri: event.photoURL }
+                                : require('../../assets/imageEventDetails.png')
+                        }
                     />
                     <IconButton
                         icon="keyboard-backspace"
@@ -98,7 +137,7 @@ const EventDetailsScreen = () => {
                     }}
                 >
                     <View style={{ paddingTop: 20 }}>
-                        <EventDetailsComponent {...events[numEvent]} />
+                        <EventDetailsComponent {...event} />
                     </View>
                     <View style={{ paddingRight: 70 }}>
                         <View style={styles.informationButtonsWrapper}>
@@ -128,7 +167,9 @@ const EventDetailsScreen = () => {
                                             ? 'Inscrito'
                                             : 'Inscrever-se'
                                     }
-                                    onPress={toggleSubscriptionState}
+                                    onPress={() => {
+                                        console.log('TODO')
+                                    }}
                                     mode={'contained'}
                                 />
                             )}

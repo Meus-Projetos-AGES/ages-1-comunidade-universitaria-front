@@ -4,6 +4,7 @@ export const queryClient = new QueryClient()
 
 export enum Queries {
     GET_EVENTS = 'GET_EVENTS',
+    GET_EVENT_BY_ID = 'GET_EVENT_BY_ID',
     GET_GROUPS = 'GET_GROUPS',
     GET_TAGS = 'GET_TAGS',
 }

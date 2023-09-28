@@ -7,12 +7,8 @@ const eventUrl = `${BASE_URL}/event`
  * Busca todos os eventos cadastrados
  */
 export const fetchEvents = async (): Promise<IEvent[]> => {
-    try {
-        const res = await Api.get<IEvent[]>(eventUrl)
-        return res.data
-    } catch (error) {
-        console.error(error)
-    }
+    const res = await Api.get<IEvent[]>(eventUrl)
+    return res.data
 }
 
 /**
@@ -20,10 +16,6 @@ export const fetchEvents = async (): Promise<IEvent[]> => {
  * @param id Id do evento
  */
 export const fetchEventById = async (id: number): Promise<IEvent> => {
-    try {
-        const res = await Api.get<IEvent>(`${eventUrl}/${id}`)
-        return res.data
-    } catch (error) {
-        console.error(error)
-    }
+    const res = await Api.get<IEvent>(`${eventUrl}/${id}`)
+    return res.data
 }

@@ -1,31 +1,45 @@
 import { useNavigation } from '@react-navigation/native'
-import { useEffect } from 'react'
-import { FlatList, View } from 'react-native'
+import { useCallback } from 'react'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { useQuery } from 'react-query'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventService'
-import { Queries } from '../../services/query'
+import { Queries, queryClient } from '../../services/query'
 
 export function EventsListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
 
-    const { data: events } = useQuery(Queries.GET_EVENTS, () => {
-        return fetchEvents()
-    })
+    const { data: events, isLoading } = useQuery(
+        Queries.GET_EVENTS,
+        fetchEvents,
+        {
+            refetchOnWindowFocus: true,
+            staleTime: 1000 * 60 * 2, // 2 minutes
+        },
+    )
 
-    console.log(events)
+    const onRefresh = useCallback(
+        () => void queryClient.invalidateQueries(Queries.GET_EVENTS),
+        [],
+    )
 
     return (
         <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 30 }}>
             <FlatList
                 data={events}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={isLoading}
+                        onRefresh={onRefresh}
+                    />
+                }
                 renderItem={({ item }) => (
                     <EventCardComponent
-                        key={item.id}
+                        key={item.eventId}
                         onPress={() =>
                             navigation.navigate('eventDetails', {
-                                ...events[0],
+                                eventId: item.eventId,
                             })
                         }
                         {...item}

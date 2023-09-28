@@ -7,9 +7,9 @@ import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { EventsListScreen } from '../../../screens/EventsListScreen'
 import { IEvent } from '../../../shared/IEvent'
 
-type EventsRoutes = {
+export type EventsRoutes = {
     eventList: undefined
-    eventDetails: IEvent
+    eventDetails: { eventId: IEvent['eventId'] }
     createEvent: undefined
 }
 
