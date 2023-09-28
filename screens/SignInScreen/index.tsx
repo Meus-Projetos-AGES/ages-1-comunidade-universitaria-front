@@ -17,7 +17,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { IUser } from '../../shared/IUser'
 import { theme } from '../../theme'
-import { postLogin } from '../../services/users/userService'
+import { postUser } from '../../services/users/userService'
 import { Queries, queryClient } from '../../services/query'
 
 export function SignInScreen() {
@@ -121,7 +121,7 @@ export function SignInScreen() {
                             content="Entrar"
                             onPress={handleSubmit(async () => {
                                 const data = getValues()
-                                await postLogin(data)
+                                await postUser(data)
                                 await queryClient.invalidateQueries(
                                     Queries.GET_USERS,
                                 )
