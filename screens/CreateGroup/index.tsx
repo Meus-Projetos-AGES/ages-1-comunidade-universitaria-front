@@ -27,7 +27,7 @@ import { Queries, queryClient } from '../../services/query'
 export function CreateGroup() {
     const navigation = useNavigation()
     const { colors } = useTheme<typeof theme>()
-    const [selectedTags, setTagChecked] = useState([])
+    const [selectedTags, setSelectedTags] = useState([])
     const [tagErrorVisible, setTagErrorVisible] = useState(false)
     const [groupType, setGroupType] = useState('')
     const [groupTypeError, setGroupTypeErrorVisible] = useState(false)
@@ -109,11 +109,11 @@ export function CreateGroup() {
             : [...selectedTags, tag]
         if (updatedTags.length === 0) {
             setTagErrorVisible(true)
-            setTagChecked(updatedTags)
+            setSelectedTags(updatedTags)
         } else if (updatedTags.length <= maxSelectedTags) {
             setTagErrorVisible(false)
             const newUpdatedTags = [...updatedTags]
-            setTagChecked(newUpdatedTags)
+            setSelectedTags(newUpdatedTags)
         } else {
             setTagErrorVisible(true)
         }

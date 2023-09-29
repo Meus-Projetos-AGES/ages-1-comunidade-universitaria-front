@@ -44,7 +44,7 @@ export function SignInScreen() {
                 showsVerticalScrollIndicator={false}
             >
                 <View style={{ flex: 1, paddingHorizontal: 30 }}>
-                    <View style={{ paddingVertical: 50 }}>
+                    <View style={{ paddingVertical: 100 }}>
                         <Logo width="100%" height="60" />
                     </View>
                     <View style={{ flex: 1, gap: 20 }}>

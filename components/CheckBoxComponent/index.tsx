@@ -36,7 +36,6 @@ export function CheckBoxComponent({
             <Text
                 style={{
                         fontSize: 14,
-                        fontFamily: 'sora-bold',
                         color: colors.gray600, 
                         marginLeft: -15,
                 }}
