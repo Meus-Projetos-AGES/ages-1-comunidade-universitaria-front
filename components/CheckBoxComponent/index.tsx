@@ -18,6 +18,7 @@ export function CheckBoxComponent({
     label,
     onPress,
     checked,
+    labelStyle,
     customCheckBoxStyles,
     errorMessage = null
 }: CheckBoxComponentProps) {
@@ -34,11 +35,14 @@ export function CheckBoxComponent({
                 checkedColor={colors.primary}
             />
             <Text
-                style={{
+                style={[
+                    {
                         fontSize: 14,
                         color: colors.gray600, 
                         marginLeft: -15,
-                }}
+                    },
+                    labelStyle,
+                ]}
             >
                 {label}
             </Text>
