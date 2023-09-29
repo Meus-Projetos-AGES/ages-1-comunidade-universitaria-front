@@ -15,6 +15,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { ISignUp } from '../../shared/ISignUp'
 import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
+import { postUser } from '../../services/users/userService'
 
 export function SignUpScreen() {
     const {
@@ -40,10 +41,6 @@ export function SignUpScreen() {
         resolver: zodResolver(signUpSchema),
     })
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-
-    async function handleSignUp() {
-        await signUp(getValues())
-    }
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -208,7 +205,10 @@ export function SignUpScreen() {
                                 <ButtonComponent
                                     isLoading={loading}
                                     content="Avançar"
-                                    onPress={handleSubmit(handleSignUp)}
+                                    onPress={handleSubmit( async () => {
+                                        const data = getValues()
+                                        await postUser(data)
+                                    })}
                                 />
                             </View>
                         </View>
