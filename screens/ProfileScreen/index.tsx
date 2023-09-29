@@ -1,4 +1,5 @@
 import { View, Text } from 'react-native'
+import { Avatar } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { useAuth } from '../../hooks/useAuth'
 import { theme } from '../../theme'
@@ -19,29 +20,45 @@ export function ProfileScreen() {
         <View 
             style={{
                 flex: 1,
-                alignItens: 'center', 
-                textAlign: 'center',
+                alignContent: 'center',
                 paddingHorizontal: 20,
-                paddingTop: 30
+                paddingTop: 30,
             }}
         >
             <View //Foto de perfil
                 style={{
                     flexDirection: 'row',
+                    alignItems: 'center',
+                    paddingHorizontal: 13,
+                    gap:10,
                 }}
             >
-            <Text
+            <Avatar.Image size={84} source={require('../../assets/logo.png')} 
                 style={{
-                    paddingHorizontal: 10,
+                    //Adicionar estilo para a borda do avatar
                 }}
-            >Foto de perfil</Text>
-                <View>
+            />
+                <View style={{alignContent: 'center', alignItems: 'center'}}>
                     <Text style={{fontFamily: 'sora-semibold', fontSize: 16, color: gray600}}>João Dias</Text>
                     <Text style={{fontFamily: 'sora-semibold', fontSize: 14,color: gray400}}>@joao.dias</Text>
                 </View>
             </View>
-            <View style={{paddingVertical: 20, }}>
+            <View style={{paddingVertical: 20, gap: 30}}>
                 <Text style={{fontFamily: 'sora-semibold', fontSize: 13, color: gray500}}>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</Text>
+            </View>
+            <View style={{paddingHorizontal: 10, flexDirection: 'row', justifyContent: 'space-between'}}>
+                <View>
+                    <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>14</Text>
+                    <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>Publicações</Text>
+                </View>
+                <View>
+                    <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>234</Text>
+                    <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>Seguidores</Text>
+                </View>
+                <View>
+                    <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>203</Text>
+                    <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>Seguindo</Text>
+                </View>  
             </View>
         </View>
         
