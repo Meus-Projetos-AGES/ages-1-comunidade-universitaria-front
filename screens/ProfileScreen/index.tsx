@@ -60,6 +60,29 @@ export function ProfileScreen() {
                     <Text style={{textAlign: 'center', fontFamily: 'sora-bold'}}>Seguindo</Text>
                 </View>  
             </View>
+            <View> 
+                <View style={{paddingTop: 10, paddingBottom: 10}}>
+                    <ButtonComponent
+                        isLoading={loading}
+                        content="Informações da conta"
+                        onPress={handleSignOut}
+                    />
+                </View>
+                <View style={{paddingBottom: 80}}>
+                    <ButtonComponent
+                        isLoading={loading}
+                        content="Configurações"
+                        onPress={handleSignOut}
+                    />
+                </View>
+                <View style={{}}>
+                    <ButtonComponent
+                        isLoading={loading}
+                        content="Sair"
+                        onPress={handleSignOut}
+                    />
+                </View>
+            </View>
         </View>
         
         //Voltar para a tela de login 
