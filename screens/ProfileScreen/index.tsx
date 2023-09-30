@@ -29,7 +29,6 @@ export function ProfileScreen() {
                 style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    paddingHorizontal: 13,
                     gap:10,
                 }}
             >
@@ -66,6 +65,17 @@ export function ProfileScreen() {
                         isLoading={loading}
                         content="Informações da conta"
                         onPress={handleSignOut}
+                        customButtonStyles={{
+                            borderRadius: 0,
+                            backgroundColor: 'white',
+                            borderWidth: 0,
+                        }}
+                        customTextStyles={{
+                            fontFamily: 'sora-bold',
+                            color: 'black',
+                            fontSize: 12,
+                            textAlign: 'left',
+                        }}
                     />
                 </View>
                 <View style={{paddingBottom: 80}}>
