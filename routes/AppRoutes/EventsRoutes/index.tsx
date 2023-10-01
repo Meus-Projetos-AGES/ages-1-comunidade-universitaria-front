@@ -1,6 +1,8 @@
 import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
+import { View } from 'react-native'
+import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { HeaderComponent } from '../../../components/HeaderComponent'
 import { CadastroEvento } from '../../../screens/CadastroEvento'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
@@ -29,31 +31,27 @@ export default function EventsRoutes() {
                 name="eventList"
                 options={{
                     header: () => (
-                        <HeaderComponent
-                            title="Eventos"
-                            actionsButtons={[
-                                {
-                                    name: 'filter',
-                                    navigationFunction: () => {},
-                                },
-                                {
-                                    name: 'plus',
-                                    navigationFunction: () =>
-                                        navigation.navigate('createEvent'),
-                                },
-                            ]}
-                            customHeaderStyles={{ marginBottom: 30 }}
-                        />
+                        <View style={{ paddingBottom: 20 }}>
+                            <HeaderComponent title="Eventos" />
+                            <ActionsBarComponent
+                                actionsButtons={[
+                                    {
+                                        name: 'filter',
+                                        navigationFunction: () => {},
+                                    },
+                                    {
+                                        name: 'plus',
+                                        navigationFunction: () =>
+                                            navigation.navigate('createEvent'),
+                                    },
+                                ]}
+                            />
+                            {/* COMPONENTE DE FILTRO AQUI */}
+                        </View>
                     ),
                 }}
-            >
-                {() => (
-                    <>
-                        {/* Componente de filtro */}
-                        <EventsListRoutes />
-                    </>
-                )}
-            </Screen>
+                component={EventsListRoutes}
+            />
             <Screen
                 name="eventDetails"
                 component={EventDetailsScreen}
