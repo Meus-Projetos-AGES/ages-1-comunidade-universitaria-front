@@ -69,6 +69,26 @@ export function ProfileScreen() {
                             borderRadius: 0,
                             backgroundColor: 'white',
                             borderWidth: 0,
+                            alignItems: 'flex-start',
+                        }}
+                        customTextStyles={{
+                            fontFamily: 'sora-bold',
+                            color: 'black',
+                            fontSize: 12,
+                            
+                        }}
+                    />
+                </View>
+                <View style={{paddingBottom: 80}}>
+                    <ButtonComponent
+                        isLoading={loading}
+                        content="Configurações"
+                        onPress={handleSignOut}
+                        customButtonStyles={{
+                            borderRadius: 0,
+                            backgroundColor: 'white',
+                            borderWidth: 0,
+                            alignItems: 'flex-start',
                         }}
                         customTextStyles={{
                             fontFamily: 'sora-bold',
@@ -78,18 +98,23 @@ export function ProfileScreen() {
                         }}
                     />
                 </View>
-                <View style={{paddingBottom: 80}}>
-                    <ButtonComponent
-                        isLoading={loading}
-                        content="Configurações"
-                        onPress={handleSignOut}
-                    />
-                </View>
                 <View style={{}}>
                     <ButtonComponent
                         isLoading={loading}
                         content="Sair"
                         onPress={handleSignOut}
+                        customButtonStyles={{
+                            borderRadius: 0,
+                            backgroundColor: 'white',
+                            borderWidth: 0,
+                            alignItems: 'flex-start',
+                        }}
+                        customTextStyles={{
+                            fontFamily: 'sora-bold',
+                            color: 'black',
+                            fontSize: 12,
+                            textAlign: 'left',
+                        }}
                     />
                 </View>
             </View>
