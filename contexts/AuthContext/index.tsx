@@ -1,12 +1,15 @@
-import { ReactNode, createContext, useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { ReactNode, createContext, useEffect, useState } from 'react'
 import { Platform, ToastAndroid } from 'react-native'
-import { ISignIn } from '../../shared/IUser'
+import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
+import { postLogin, postUser } from '../../services/users/userService'
+import { ILogin } from '../../shared/ILogin'
 import { ISignUp } from '../../shared/ISignUp'
 
 interface AuthContextDataProps {
     loading: boolean
     signed: boolean
-    signIn: ({ email, password }: ISignIn) => Promise<void>
+    signIn: ({ email, password }: ILogin) => Promise<void>
     signUp: ({
         name,
         lastName,
@@ -14,7 +17,7 @@ interface AuthContextDataProps {
         email,
         password,
         confirmPassword,
-    }: ISignUp) => Promise<void>
+    }: Partial<ISignUp>) => Promise<void>
     signOut: () => Promise<void>
 }
 
@@ -27,18 +30,15 @@ const AuthContext = createContext<AuthContextDataProps>(
 )
 
 function AuthProvider({ children }: AuthContextProviderProps) {
+    const { navigate } = useNavigation<AppNavigatorRoutesProps>()
     const [loading, setLoading] = useState<boolean>(false)
     const [signed, setSigned] = useState<boolean>(false)
 
-    async function signIn({ email, password }: ISignIn) {
+    async function signIn({ email, password }: ILogin) {
         try {
             setLoading(true)
-            const response = await new Promise((resolve) =>
-                setTimeout(resolve, 1000),
-            )
-            //     const response = await new Promise((resolve, reject) =>
-            //     setTimeout(reject, 1000),
-            // )
+            const resp = await postLogin(email, password)
+
             setSigned(true)
 
             Platform.OS === 'android'
@@ -49,19 +49,18 @@ function AuthProvider({ children }: AuthContextProviderProps) {
                   )
                 : null
             setLoading(false)
-
-            return response as Promise<void>
+            return resp
         } catch (error: any) {
             setLoading(false)
             console.log(error)
 
-            Platform.OS === 'android'
-                ? ToastAndroid.showWithGravity(
-                      'Usuário ou senha incorreto(s)',
-                      ToastAndroid.SHORT,
-                      ToastAndroid.TOP,
-                  )
-                : null
+            // Platform.OS === 'android'
+            //     ? ToastAndroid.showWithGravity(
+            //           'Usuário ou senha incorreto(s)',
+            //           ToastAndroid.SHORT,
+            //           ToastAndroid.TOP,
+            //       )
+            //     : null
 
             return error
         }
@@ -77,9 +76,14 @@ function AuthProvider({ children }: AuthContextProviderProps) {
     }: ISignUp) {
         try {
             setLoading(true)
-            const response = await new Promise((resolve) =>
-                setTimeout(resolve, 1000),
-            )
+            const resp = await postUser({
+                name,
+                lastName,
+                college,
+                email,
+                password,
+                confirmPassword,
+            })
             //     const response = await new Promise((resolve, reject) =>
             //     setTimeout(reject, 1000),
             // )
@@ -90,7 +94,7 @@ function AuthProvider({ children }: AuthContextProviderProps) {
                 : null
             setLoading(false)
 
-            return response as Promise<void>
+            return resp
         } catch (error: any) {
             setLoading(false)
             console.log(error)
@@ -124,6 +128,12 @@ function AuthProvider({ children }: AuthContextProviderProps) {
             return error
         }
     }
+
+    useEffect(() => {
+        if (signed) {
+            navigate('home')
+        }
+    }, [signed])
 
     return (
         <AuthContext.Provider

@@ -15,7 +15,6 @@ import { useAuth } from '../../hooks/useAuth'
 import { ISignUp } from '../../shared/ISignUp'
 import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
-import { postUser } from '../../services/users/userService'
 
 export function SignUpScreen() {
     const {
@@ -207,7 +206,7 @@ export function SignUpScreen() {
                                     content="Avançar"
                                     onPress={handleSubmit( async () => {
                                         const data = getValues()
-                                        await postUser(data)
+                                        await signUp(data)
                                     })}
                                 />
                             </View>

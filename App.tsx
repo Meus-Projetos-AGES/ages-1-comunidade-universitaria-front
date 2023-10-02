@@ -6,7 +6,7 @@ import { PaperProvider } from 'react-native-paper'
 import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { NavigationContainer } from '@react-navigation/native'
 import { AuthProvider } from './contexts/AuthContext'
 import Routes from './routes'
 import { theme } from './theme'
@@ -30,16 +30,16 @@ export default function App() {
     }
 
     return (
-        <AuthProvider>
-            <PaperProvider theme={theme}>
-                <StatusBar
-                    barStyle="dark-content"
-                    backgroundColor="transparent"
-                />
-                <SafeAreaView style={{ flex: 1 }} onLayout={onLayoutRootView}>
-                    <Routes />
-                </SafeAreaView>
-            </PaperProvider>
-        </AuthProvider>
+        <NavigationContainer theme={theme}>
+            <AuthProvider>
+                <PaperProvider theme={theme}>
+                    <StatusBar
+                        barStyle="dark-content"
+                        backgroundColor="transparent"
+                    />
+                        <Routes />
+                </PaperProvider>
+            </AuthProvider>
+        </NavigationContainer>
     )
 }

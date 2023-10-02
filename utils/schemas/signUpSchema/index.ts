@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const signUpSchema = z
     .object({
-        id: z.string().uuid(),
+        fullName: z.string().nonempty('Campo obrigatório').trim(),
         name: z
             .string()
             .nonempty('Campo obrigatório')

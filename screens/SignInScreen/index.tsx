@@ -15,18 +15,18 @@ import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { useAuth } from '../../hooks/useAuth'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { IUser } from '../../shared/IUser'
+import { ILogin } from '../../shared/ILogin'
 import { theme } from '../../theme'
-import { authenticateUser } from '../../services/users/userService'
-import { Queries, queryClient } from '../../services/query'
+import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
-    const { loading } = useAuth()
+
+    const { loading, signIn } = useAuth()
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-    const { control, handleSubmit, getValues } = useForm<IUser>({
+    const { control, handleSubmit, getValues } = useForm<ILogin>({
         defaultValues: {
             email: '',
             password: '',
@@ -121,11 +121,8 @@ export function SignInScreen() {
                             content="Entrar"
                             onPress={handleSubmit(async () => {
                                 const data = getValues()
-                                await authenticateUser(data)
-                                await queryClient.invalidateQueries(
-                                    Queries.GET_USERS,
-                                )
-                                navigation.navigate('signUp');
+                                await signIn(data)
+                                // navigation.navigate('home')
                             })}
                         />
                         <Text
