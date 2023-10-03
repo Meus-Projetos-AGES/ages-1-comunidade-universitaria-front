@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import { Appbar, Text } from 'react-native-paper'
-import { theme } from '../../theme'
+import { customColors, theme } from '../../theme'
 
 const { Header, BackAction } = Appbar
 
@@ -23,7 +23,7 @@ export function HeaderComponent({
     navigateRightButton,
 }: HeaderComponentProps) {
     const {
-        colors: { primary, lightBlue },
+        colors: { primary },
     } = theme
 
     return (
@@ -42,7 +42,7 @@ export function HeaderComponent({
                     style={{
                         width: 32,
                         height: 32,
-                        backgroundColor: lightBlue,
+                        backgroundColor: customColors.lightBlue,
                         borderRadius: 25,
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -77,7 +77,7 @@ export function HeaderComponent({
                     style={{
                         width: 32,
                         height: 32,
-                        backgroundColor: lightBlue,
+                        backgroundColor: customColors.lightBlue,
                         borderRadius: 25,
                         alignItems: 'center',
                         justifyContent: 'center',

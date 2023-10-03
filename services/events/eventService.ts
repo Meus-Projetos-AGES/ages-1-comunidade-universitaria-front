@@ -35,7 +35,7 @@ export const postEvent = async (
         title: cadastroEvento.eventName,
         description: cadastroEvento.description,
         date: date.format(),
-        address: cadastroEvento.adress,
+        address: cadastroEvento.address,
         spot: cadastroEvento.spot,
         photoURL: 'https://picsum.photos/700',
     }

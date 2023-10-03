@@ -11,6 +11,10 @@ import { AuthProvider } from './contexts/AuthContext'
 import Routes from './routes'
 import { theme } from './theme'
 
+// React Query
+import { QueryClientProvider } from 'react-query'
+import { queryClient } from './services/query'
+
 export default function App() {
     const [fontsLoaded, fontError] = useFonts({
         'sora-regular': require('./assets/fonts/Sora-Regular.ttf'),
@@ -30,6 +34,7 @@ export default function App() {
     }
 
     return (
+        <QueryClientProvider client={queryClient}>
         <NavigationContainer theme={theme}>
             <AuthProvider>
                 <PaperProvider theme={theme}>
@@ -41,5 +46,6 @@ export default function App() {
                 </PaperProvider>
             </AuthProvider>
         </NavigationContainer>
+        </QueryClientProvider>
     )
 }

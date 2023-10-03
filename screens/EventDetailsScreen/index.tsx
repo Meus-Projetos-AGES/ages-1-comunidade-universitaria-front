@@ -1,49 +1,61 @@
-import { useNavigation } from '@react-navigation/native'
-import * as Clipboard from 'expo-clipboard'
-import { useEffect, useState } from 'react'
+import { useNavigation, useRoute } from '@react-navigation/native'
+import { useCallback } from 'react'
 import {
     Dimensions,
     Image,
     Keyboard,
+    RefreshControl,
     ScrollView,
+    Share,
     TouchableWithoutFeedback,
     View,
 } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
-import { events } from '../../components/assets/mocks/events'
+import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { theme } from '../../theme'
+import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
+import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
+import { fetchEventById } from '../../services/events/eventService'
+import { Queries, queryClient } from '../../services/query'
+import { customColors, theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { styles } from './styles'
 
+// TODO: CHANGE THIS
+const isEventOwner = false
+const isUserSubscribed = false
+
 const EventDetailsScreen = () => {
+    const route = useRoute()
+    const { eventId } = route.params as EventsRoutes['eventDetails']
+
     const { colors } = useTheme<typeof theme>()
-    const navigation = useNavigation()
-    const [numEvent] = useState(1)
-    const [isUserSubscribed, setIsSubscribed] = useState(false)
-    const [showEditButton, setShowEditButton] = useState(false)
+    const navigation = useNavigation<AppNavigatorRoutesProps>()
 
-    const currentUserId = 1
-    const eventOwnerID = events[numEvent].creatorId
-    const isEventOwner = currentUserId === eventOwnerID
+    const { data: event, isLoading } = useQuery(
+        [Queries.GET_EVENT_BY_ID, eventId],
+        () => fetchEventById(eventId),
+        {
+            refetchOnWindowFocus: true,
+            staleTime: 1000 * 60 * 2, // 2 minutes
+            onError: () => {
+                alert('Erro ao carregar evento!')
+                navigation.goBack()
+            },
+        },
+    )
 
-    useEffect(() => {
-        if (isEventOwner) {
-            setShowEditButton(!showEditButton)
-        }
-    }, [])
-
-    const toggleSubscriptionState = () => {
-        setIsSubscribed(!isUserSubscribed)
-    }
+    const onRefresh = useCallback(
+        () =>
+            void queryClient.invalidateQueries([
+                Queries.GET_EVENT_BY_ID,
+                eventId,
+            ]),
+        [eventId],
+    )
 
     const editEventScreen = () => {
-        //navigation.navigate('Home');
-    }
-
-    const copyToClipboard = async () => {
-        const url = 'https://www.google.com/'
-        await Clipboard.setStringAsync(url)
+        navigation.navigate('home')
     }
 
     const dismissKeyboard = () => {
@@ -52,7 +64,15 @@ const EventDetailsScreen = () => {
 
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <ScrollView style={{ backgroundColor: colors.background }}>
+            <ScrollView
+                style={{ backgroundColor: colors.background }}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={isLoading}
+                        onRefresh={onRefresh}
+                    />
+                }
+            >
                 <View>
                     <Image
                         style={{
@@ -62,7 +82,11 @@ const EventDetailsScreen = () => {
                                 200,
                             ),
                         }}
-                        source={require('../../assets/imageEventDetails.png')}
+                        source={
+                            event?.photoURL
+                                ? { uri: event.photoURL }
+                                : undefined
+                        }
                     />
                     <IconButton
                         icon="keyboard-backspace"
@@ -73,7 +97,7 @@ const EventDetailsScreen = () => {
                             position: 'absolute',
                             top: 10,
                             left: 20,
-                            backgroundColor: colors.lightBlue,
+                            backgroundColor: customColors.lightBlue,
                         }}
                     />
                     <IconButton
@@ -81,13 +105,18 @@ const EventDetailsScreen = () => {
                         iconColor={colors.primary}
                         size={20}
                         onPress={() => {
-                            void copyToClipboard()
+                            // TODO: URL
+                            void Share.share({
+                                url: event.title,
+                                title: event.title,
+                                message: event.description,
+                            })
                         }}
                         style={{
                             position: 'absolute',
                             top: 10,
                             right: 20,
-                            backgroundColor: colors.lightBlue,
+                            backgroundColor: customColors.lightBlue,
                         }}
                     />
                 </View>
@@ -98,7 +127,7 @@ const EventDetailsScreen = () => {
                     }}
                 >
                     <View style={{ paddingTop: 20 }}>
-                        <EventDetailsComponent {...events[numEvent]} />
+                        <EventDetailsComponent {...event} />
                     </View>
                     <View style={{ paddingRight: 70 }}>
                         <View style={styles.informationButtonsWrapper}>
@@ -108,7 +137,7 @@ const EventDetailsScreen = () => {
                                     size={20}
                                     iconColor={colors.primary}
                                     style={{
-                                        backgroundColor: colors.lightBlue,
+                                        backgroundColor: customColors.lightBlue,
                                     }}
                                     onPress={() => {
                                         console.log('oi')
@@ -128,7 +157,9 @@ const EventDetailsScreen = () => {
                                             ? 'Inscrito'
                                             : 'Inscrever-se'
                                     }
-                                    onPress={toggleSubscriptionState}
+                                    onPress={() => {
+                                        console.log('TODO')
+                                    }}
                                     mode={'contained'}
                                 />
                             )}

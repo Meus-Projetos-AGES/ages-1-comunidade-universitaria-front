@@ -1,10 +1,10 @@
 import { StyleProp, TextStyle, ViewStyle } from 'react-native'
-import { Button, Text, useTheme } from 'react-native-paper'
-import { theme } from '../../theme'
+import { Button, Text } from 'react-native-paper'
+import { customColors } from '../../theme'
 
 interface ButtonComponentProps {
     content: string
-    onPress: () => void
+    onPress: () => any
     mode?: 'text' | 'contained' | 'outlined' | 'elevated' | 'contained-tonal'
     customButtonStyles?: StyleProp<ViewStyle>
     customTextStyles?: StyleProp<TextStyle>
@@ -19,8 +19,6 @@ export function ButtonComponent({
     customTextStyles,
     isLoading = false,
 }: ButtonComponentProps) {
-    const { colors } = useTheme<typeof theme>()
-
     return (
         <Button
             style={[
@@ -29,7 +27,9 @@ export function ButtonComponent({
                     borderRadius: 50,
                     borderWidth: 1,
                     borderColor:
-                        mode === 'outlined' ? colors.gray400 : colors.primary,
+                        mode === 'outlined'
+                            ? customColors.gray400
+                            : customColors.primary,
                 },
                 customButtonStyles,
             ]}
@@ -43,7 +43,10 @@ export function ButtonComponent({
                         fontSize: 16,
                         fontFamily: 'sora-bold',
                         paddingVertical: 6,
-                        color: mode === 'outlined' ? colors.primary : 'white',
+                        color:
+                            mode === 'outlined'
+                                ? customColors.primary
+                                : 'white',
                     },
                     customTextStyles,
                 ]}
