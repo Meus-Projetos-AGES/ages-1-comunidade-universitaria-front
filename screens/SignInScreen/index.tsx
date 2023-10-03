@@ -8,8 +8,9 @@ import {
     Text,
     TouchableWithoutFeedback,
     View,
+    Image,
 } from 'react-native'
-import { Checkbox, TextInput, useTheme } from 'react-native-paper'
+import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
@@ -17,6 +18,7 @@ import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { ISignIn } from '../../shared/ISignIn'
 import { theme } from '../../theme'
 import { AuthContext } from '../../contexts/AuthContext'
+import { CheckBoxComponent } from '../../components/CheckBoxComponent'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
@@ -42,7 +44,7 @@ export function SignInScreen() {
                 showsVerticalScrollIndicator={false}
             >
                 <View style={{ flex: 1, paddingHorizontal: 30 }}>
-                    <View style={{ paddingVertical: 50 }}>
+                    <View style={{ paddingVertical: 100 }}>
                         <Logo width="100%" height="60" />
                     </View>
                     <View style={{ flex: 1, gap: 20 }}>
@@ -91,31 +93,18 @@ export function SignInScreen() {
                                         />
                                     )}
                                 />
-                            </View>
-                            <View
-                                style={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    paddingTop: 4,
-                                }}
-                                onTouchEnd={() => setChecked(!checked)}
-                            >
-                                {Platform.OS === 'android' ? (
-                                    <Checkbox.Android
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                ) : (
-                                    <Checkbox.IOS
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                )}
-                                <Text style={{ fontSize: 14 }}>
-                                    Lembrar minha senha
-                                </Text>
+                                <CheckBoxComponent
+                                    label={'Lembrar minha senha'}
+                                    onPress={() => {
+                                        setChecked(!checked)
+                                    }}
+                                    checked={checked}
+                                    customCheckBoxStyles={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'flex-start',
+                                    }}
+                                />
                             </View>
                         </View>
                         <ButtonComponent
@@ -153,7 +142,7 @@ export function SignInScreen() {
                                 gap: 20,
                             }}
                         >
-                            {/* <MicrosoftIcon width={24} height={24} /> */}
+                            {<Image source={require('../../assets/microsoftLogo.png')} />}
                             <Text
                                 style={{
                                     fontSize: 13,

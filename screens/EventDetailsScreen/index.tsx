@@ -95,7 +95,7 @@ const EventDetailsScreen = () => {
                         onPress={navigation.goBack}
                         style={{
                             position: 'absolute',
-                            top: 10,
+                            top: 50,
                             left: 20,
                             backgroundColor: customColors.lightBlue,
                         }}
@@ -114,7 +114,7 @@ const EventDetailsScreen = () => {
                         }}
                         style={{
                             position: 'absolute',
-                            top: 10,
+                            top: 50,
                             right: 20,
                             backgroundColor: customColors.lightBlue,
                         }}
