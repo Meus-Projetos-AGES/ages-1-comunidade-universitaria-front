@@ -1,16 +1,8 @@
 import axios from 'axios'
 
-const Api = axios.create({})
-
 /**
- * Intercepta a resposta da requisição e verifica se o status é 401
+ * Instância do axios para a aplicação inteira
  */
-Api.interceptors.response.use((response) => {
-    if (response.status === 401) {
-        alert('TODO: Logout')
-    }
-
-    return response
-})
+const Api = axios.create({})
 
 export default Api

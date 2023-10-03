@@ -1,68 +1,63 @@
 import { useNavigation } from '@react-navigation/native'
-import { ReactNode, createContext, useEffect, useState } from 'react'
-import { Platform, ToastAndroid } from 'react-native'
+import { ReactNode, createContext, useEffect, useMemo, useState } from 'react'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
+import Api from '../../services/api'
 import { postLogin, postUser } from '../../services/users/userService'
-import { ILogin } from '../../shared/ILogin'
-import { ISignUp } from '../../shared/ISignUp'
+import { ISignUp } from '../../shared/ICadastroUsuario'
+import { ILoginRequestDTO } from '../../shared/ILogin'
+import { parseJwt } from '../../utils/token'
+// Storage
+// import AsyncStorage from '@react-native-async-storage/async-storage'
+import { TokenType } from '../../shared/ISignUp'
 
 interface AuthContextDataProps {
     loading: boolean
     signed: boolean
-    signIn: ({ email, password }: ILogin) => Promise<void>
-    signUp: ({
-        name,
-        lastName,
-        college,
-        email,
-        password,
-        confirmPassword,
-    }: Partial<ISignUp>) => Promise<void>
-    signOut: () => Promise<void>
+    userData?: TokenType
+    signIn: ({ email, password }: ILoginRequestDTO) => Promise<any> // TODO:
+    signUp: (user: Partial<ISignUp>) => Promise<any> // TODO:
+    signOut: () => void | Promise<void>
 }
 
 interface AuthContextProviderProps {
     children: ReactNode
+    token?: string
 }
 
-const AuthContext = createContext<AuthContextDataProps>(
-    {} as AuthContextDataProps,
-)
+const AuthContext = createContext<AuthContextDataProps>({
+    loading: false,
+    signed: false,
+    userData: undefined,
+    signIn: () => Promise.reject(),
+    signOut: () => Promise.reject(),
+    signUp: () => Promise.reject(),
+})
 
-function AuthProvider({ children }: AuthContextProviderProps) {
-    const { navigate } = useNavigation<AppNavigatorRoutesProps>()
+function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
+    const navigator = useNavigation<AppNavigatorRoutesProps>()
     const [loading, setLoading] = useState<boolean>(false)
-    const [signed, setSigned] = useState<boolean>(false)
+    const [token, setToken] = useState<string>(tkn)
+    const signed = useMemo(() => Boolean(token), [token])
 
-    async function signIn({ email, password }: ILogin) {
+    const userData = useMemo(() => {
+        return parseJwt(token)
+    }, [token])
+
+    async function signIn(user: ILoginRequestDTO) {
+        const { email, password } = user
         try {
             setLoading(true)
             const resp = await postLogin(email, password)
+            // await AsyncStorage.setItem('token', resp.token)
+            setToken(resp.token)
 
-            setSigned(true)
-
-            Platform.OS === 'android'
-                ? ToastAndroid.showWithGravity(
-                      'Logado',
-                      ToastAndroid.SHORT,
-                      ToastAndroid.TOP,
-                  )
-                : null
-            setLoading(false)
             return resp
-        } catch (error: any) {
-            setLoading(false)
+        } catch (error) {
             console.log(error)
-
-            // Platform.OS === 'android'
-            //     ? ToastAndroid.showWithGravity(
-            //           'Usuário ou senha incorreto(s)',
-            //           ToastAndroid.SHORT,
-            //           ToastAndroid.TOP,
-            //       )
-            //     : null
-
-            return error
+            // TODO: Toast de erro
+            throw error
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -84,56 +79,50 @@ function AuthProvider({ children }: AuthContextProviderProps) {
                 password,
                 confirmPassword,
             })
-            //     const response = await new Promise((resolve, reject) =>
-            //     setTimeout(reject, 1000),
-            // )
-            setSigned(true)
-
-            Platform.OS === 'android'
-                ? ToastAndroid.show('Usuário criado', ToastAndroid.TOP)
-                : null
-            setLoading(false)
+            await signIn({ email, password })
+            // TODO: Toast "Usuario criado com sucesso"
 
             return resp
         } catch (error: any) {
-            setLoading(false)
             console.log(error)
 
-            Platform.OS === 'android'
-                ? ToastAndroid.show('Erro ao criar usuário', ToastAndroid.TOP)
-                : null
+            // TODO: Toast de erro
 
-            return error
+            throw error
+        } finally {
+            setLoading(false)
         }
     }
 
-    async function signOut() {
-        try {
-            setLoading(true)
-            const response = await new Promise((resolve) =>
-                setTimeout(resolve, 1000),
-            )
-            //     const response = await new Promise((resolve, reject) =>
-            //     setTimeout(reject, 1000),
-            // )
-            setSigned(false)
-
-            setLoading(false)
-
-            return response as Promise<void>
-        } catch (error: any) {
-            setLoading(false)
-            console.log(error)
-
-            return error
-        }
+    function signOut() {
+        // await AsyncStorage.removeItem('token')
+        setToken(undefined)
     }
 
     useEffect(() => {
+        // TODO: Ainda acho que isso aqui é gambi
         if (signed) {
-            navigate('home')
+            navigator?.navigate('home')
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [signed])
+
+    useEffect(() => {
+        Api.interceptors.request.use((config) => {
+            config.headers.Authorization = `Bearer ${token}`
+            return config
+        })
+
+        Api.interceptors.response.use((response) => {
+            if (response.status === 401) {
+                alert('Sessão expirada')
+                void signOut()
+            }
+
+            return response
+        })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [token])
 
     return (
         <AuthContext.Provider
@@ -141,8 +130,9 @@ function AuthProvider({ children }: AuthContextProviderProps) {
                 loading,
                 signed,
                 signIn,
-                signUp,
                 signOut,
+                signUp,
+                userData,
             }}
         >
             {children}

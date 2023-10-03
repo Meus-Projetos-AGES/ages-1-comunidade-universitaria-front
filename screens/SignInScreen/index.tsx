@@ -13,10 +13,10 @@ import { Checkbox, TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { ILogin } from '../../shared/ILogin'
-import { theme } from '../../theme'
 import { AuthContext } from '../../contexts/AuthContext'
+import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
+import { ILoginRequestDTO } from '../../shared/ILogin'
+import { theme } from '../../theme'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
@@ -24,7 +24,7 @@ export function SignInScreen() {
     const { loading, signIn } = useContext(AuthContext)
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-    const { control, handleSubmit, getValues } = useForm<ILogin>({
+    const { control, handleSubmit, getValues } = useForm<ILoginRequestDTO>({
         defaultValues: {
             email: '',
             password: '',
@@ -54,6 +54,7 @@ export function SignInScreen() {
                                             placeholder="E-mail"
                                             onChangeText={onChange}
                                             value={value}
+                                            autoCapitalize="none"
                                         />
                                     )}
                                 />
@@ -96,19 +97,9 @@ export function SignInScreen() {
                                 }}
                                 onTouchEnd={() => setChecked(!checked)}
                             >
-                                {Platform.OS === 'android' ? (
-                                    <Checkbox.Android
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                ) : (
-                                    <Checkbox.IOS
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                )}
+                                <Checkbox.Android
+                                    status={checked ? 'checked' : 'unchecked'}
+                                />
                                 <Text style={{ fontSize: 14 }}>
                                     Lembrar minha senha
                                 </Text>

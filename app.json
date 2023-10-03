@@ -26,11 +26,7 @@
             "favicon": "./assets/logo.png",
             "bundler": "metro"
         },
-        "extra": {
-            "eas": {
-                "projectId": "1e9d76c0-e5ba-4ab5-ac53-aeb022f3135a"
-            }
-        },
+        "extra": {},
         "owner": "tiagoqvilla"
     }
 }

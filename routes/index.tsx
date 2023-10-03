@@ -1,4 +1,5 @@
-import { useAuth } from '../hooks/useAuth'
+import { useContext } from 'react'
+import { AuthContext } from '../contexts/AuthContext'
 import AppRoutes from './AppRoutes'
 import AuthRoutes from './AuthRoutes'
 
