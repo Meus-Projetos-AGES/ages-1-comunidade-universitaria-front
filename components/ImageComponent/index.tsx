@@ -5,7 +5,7 @@ import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
 import { Text } from 'react-native'
 
-export function ImagePickerComponent({ label }) {
+export function ImageComponent({ label }) {
     const [image, setImage] = useState(null)
     const [showImage, setshowImage] = useState(true)
 

@@ -19,6 +19,7 @@ export const customColors = {
     gray500: '#585858',
     background: '#fff',
     gray600: '#606060',
+    error: 'red',
 }
 
 export const theme: MD3Theme = {
