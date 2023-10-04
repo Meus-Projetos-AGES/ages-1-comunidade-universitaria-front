@@ -12,7 +12,7 @@ import { TextInput } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
-import { ISignUp } from '../../shared/ISignUp'
+import { ISignUp } from '../../shared/ICadastroUsuario'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 import { customColors } from '../../theme'
 
@@ -201,7 +201,7 @@ export function SignUpScreen() {
                                 <ButtonComponent
                                     isLoading={loading}
                                     content="Avançar"
-                                    onPress={handleSubmit( async () => {
+                                    onPress={handleSubmit(async () => {
                                         const data = getValues()
                                         await signUp(data)
                                     })}
