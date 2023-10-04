@@ -8,8 +8,9 @@ import {
     Text,
     TouchableWithoutFeedback,
     View,
+    Image,
 } from 'react-native'
-import { Checkbox, TextInput, useTheme } from 'react-native-paper'
+import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
@@ -96,6 +97,18 @@ export function SignInScreen() {
                                         />
                                     )}
                                 />
+                                <CheckBoxComponent
+                                    label={'Lembrar minha senha'}
+                                    onPress={() => {
+                                        setChecked(!checked)
+                                    }}
+                                    checked={checked}
+                                    customCheckBoxStyles={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'flex-start',
+                                    }}
+                                />
                             </View>
                             <View
                                 style={{
@@ -152,7 +165,7 @@ export function SignInScreen() {
                                 gap: 20,
                             }}
                         >
-                            {/* <MicrosoftIcon width={24} height={24} /> */}
+                            {<Image source={require('../../assets/microsoftLogo.png')} />}
                             <Text
                                 style={{
                                     fontSize: 13,

@@ -13,6 +13,7 @@ import { HomeScreen } from '../../screens/HomeScreen'
 import { ProfileScreen } from '../../screens/ProfileScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
+import GroupsRoutes from './GroupsRoutes'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -63,9 +64,9 @@ export default function AppRoutes() {
             />
             <Screen
                 name="groups"
-                component={GroupScreen}
+                component={GroupsRoutes}
                 options={{
-                    header: () => <HeaderComponent title="Grupos" />,
+                    headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <GroupsIcon width={32} height={32} color={color} />
                     ),
