@@ -1,8 +1,10 @@
 import { Text, View } from 'react-native'
 import { Avatar, useTheme } from 'react-native-paper'
+import { AccountIcon } from '../../../assets/AccountIcon'
 import { ButtonComponent } from '../../../components/ButtonComponent'
 import { useAuth } from '../../../hooks/useAuth'
 import { theme } from '../../../theme'
+import { TabProfileComponent } from './components/TabProfileComponent'
 
 export function ProfileScreen() {
     const { colors } = useTheme<typeof theme>()
@@ -72,12 +74,22 @@ export function ProfileScreen() {
             >
                 <View>
                     <Text
-                        style={{ textAlign: 'center', fontFamily: 'sora-bold' }}
+                        style={{
+                            textAlign: 'center',
+                            fontFamily: 'sora-bold',
+                            fontSize: 16,
+                            lineHeight: 20,
+                        }}
                     >
                         14
                     </Text>
                     <Text
-                        style={{ textAlign: 'center', fontFamily: 'sora-bold' }}
+                        style={{
+                            textAlign: 'center',
+                            fontFamily: 'sora-semibold',
+                            fontSize: 14,
+                            lineHeight: 20,
+                        }}
                     >
                         Publicações
                     </Text>
@@ -107,24 +119,16 @@ export function ProfileScreen() {
                     </Text>
                 </View>
             </View>
-            <View style={{ paddingTop: 10, paddingBottom: 10 }}>
-                <ButtonComponent
-                    isLoading={loading}
-                    content="Informações da conta"
-                    onPress={handleSignOut}
-                    customButtonStyles={{
-                        borderRadius: 0,
-                        backgroundColor: 'white',
-                        borderWidth: 0,
-                        alignItems: 'flex-start',
-                    }}
-                    customTextStyles={{
-                        fontFamily: 'sora-bold',
-                        color: 'black',
-                        fontSize: 12,
-                    }}
-                />
-            </View>
+            <TabProfileComponent
+                icon={() => (
+                    <AccountIcon
+                        width={24}
+                        height={24}
+                        color={colors.primary}
+                    />
+                )}
+                label="Informações da conta"
+            />
             <View style={{ paddingBottom: 80 }}>
                 <ButtonComponent
                     isLoading={loading}
