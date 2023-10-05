@@ -10,9 +10,9 @@ import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
 import { GroupScreen } from '../../screens/GroupScreen'
 import { HomeScreen } from '../../screens/HomeScreen'
-import { ProfileScreen } from '../../screens/ProfileScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
+import { ProfileRoutes } from './ProfileRoutes'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -83,9 +83,9 @@ export default function AppRoutes() {
             />
             <Screen
                 name="profile"
-                component={ProfileScreen}
+                component={ProfileRoutes}
                 options={{
-                    header: () => <HeaderComponent title="Perfil" />,
+                    headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <AccountIcon width={32} height={32} color={color} />
                     ),
