@@ -18,6 +18,7 @@ import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
+import { CheckBoxComponent } from '../../components/CheckBoxComponent'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
@@ -110,21 +111,6 @@ export function SignInScreen() {
                                     }}
                                 />
                             </View>
-                            <View
-                                style={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    paddingTop: 4,
-                                }}
-                                onTouchEnd={() => setChecked(!checked)}
-                            >
-                                <Checkbox.Android
-                                    status={checked ? 'checked' : 'unchecked'}
-                                />
-                                <Text style={{ fontSize: 14 }}>
-                                    Lembrar minha senha
-                                </Text>
-                            </View>
                         </View>
                         <ButtonComponent
                             isLoading={loading}
@@ -165,7 +151,11 @@ export function SignInScreen() {
                                 gap: 20,
                             }}
                         >
-                            {<Image source={require('../../assets/microsoftLogo.png')} />}
+                            {
+                                <Image
+                                    source={require('../../assets/microsoftLogo.png')}
+                                />
+                            }
                             <Text
                                 style={{
                                     fontSize: 13,

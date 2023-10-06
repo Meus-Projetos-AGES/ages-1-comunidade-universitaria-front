@@ -127,6 +127,7 @@ export function SignUpScreen() {
                                             onChangeText={onChange}
                                             value={value}
                                             errorMessage={errors.email?.message}
+                                            autoCapitalize="none"
                                         />
                                     )}
                                 />

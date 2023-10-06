@@ -1,5 +1,5 @@
 import { TouchableOpacity, Text, StyleProp, View } from 'react-native'
-import { theme } from '../../theme'
+import { customColors, theme } from '../../theme'
 import { CheckBox } from '@rneui/themed'
 import { ViewStyle } from 'react-native'
 import { useTheme } from 'react-native-paper'
@@ -20,7 +20,7 @@ export function CheckBoxComponent({
     checked,
     labelStyle,
     customCheckBoxStyles,
-    errorMessage = null
+    errorMessage = null,
 }: CheckBoxComponentProps) {
     const { colors } = useTheme<typeof theme>()
     const invalid = !!errorMessage
@@ -38,7 +38,7 @@ export function CheckBoxComponent({
                 style={[
                     {
                         fontSize: 14,
-                        color: colors.gray600, 
+                        color: customColors.gray600,
                         marginLeft: -15,
                     },
                     labelStyle,
