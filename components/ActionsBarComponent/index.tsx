@@ -4,7 +4,7 @@ import { theme } from '../../theme'
 
 interface SearchbarOptionsProps {
     onChangeText: (query: string) => void
-    value: string
+    query: string
 }
 
 interface ActionsButtonsProps {
@@ -50,7 +50,7 @@ export function ActionsBarComponent({
                 }}
                 loading={false}
                 onChangeText={searchBarOptions?.onChangeText}
-                value={searchBarOptions?.value}
+                value={searchBarOptions?.query}
             />
             <View style={{ flexDirection: 'row' }}>
                 {actionsButtons.map(({ name, navigationFunction }) => (

@@ -19,7 +19,7 @@ export function EventsSubscribedListScreen() {
                 data={events}
                 renderItem={({ item }) => (
                     <EventCardComponent
-                        key={item.id}
+                        key={item.eventId}
                         onPress={() =>
                             navigation.navigate('eventDetails', events[0])
                         }

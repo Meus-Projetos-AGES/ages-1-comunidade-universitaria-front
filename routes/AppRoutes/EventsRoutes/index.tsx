@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { FilterComponent } from '../../../components/FilterComponent'
@@ -24,6 +24,13 @@ const { Navigator, Screen } = createNativeStackNavigator<EventsRoutes>()
 export default function EventsRoutes() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
     const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
+    const [query, setQuery] = useState<string>()
+
+    useEffect(() => {
+        const timer = setTimeout(() => {}, 2000)
+
+        return () => clearTimeout(timer)
+    }, [query])
 
     return (
         <Navigator
@@ -49,6 +56,11 @@ export default function EventsRoutes() {
                                             navigation.navigate('createEvent'),
                                     },
                                 ]}
+                                searchBarOptions={{
+                                    query,
+                                    onChangeText: (currentQuery: string) =>
+                                        setQuery(currentQuery),
+                                }}
                             />
                             {filterIsOn ? (
                                 <FilterComponent
