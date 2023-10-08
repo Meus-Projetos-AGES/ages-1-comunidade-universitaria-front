@@ -1,13 +1,16 @@
 import { useCallback } from 'react'
-import { Platform, SafeAreaView, StatusBar, View } from 'react-native'
+import { SafeAreaView, StatusBar } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
 import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 
-import { AuthProvider } from './contexts/AuthContext'
 import Routes from './routes'
 import { theme } from './theme'
+
+// React Query
+import { QueryClientProvider } from 'react-query'
+import { queryClient } from './services/query'
 
 export default function App() {
     const [fontsLoaded, fontError] = useFonts({
@@ -27,25 +30,16 @@ export default function App() {
     }
 
     return (
-        <PaperProvider theme={theme}>
-            <AuthProvider>
+        <QueryClientProvider client={queryClient}>
+            <PaperProvider theme={theme}>
                 <StatusBar
                     barStyle="dark-content"
                     backgroundColor="transparent"
                 />
-                {Platform.OS === 'ios' ? (
-                    <View style={{ flex: 1, paddingVertical: 20 }}>
-                        <Routes />
-                    </View>
-                ) : (
-                    <SafeAreaView
-                        style={{ flex: 1 }}
-                        onLayout={onLayoutRootView}
-                    >
-                        <Routes />
-                    </SafeAreaView>
-                )}
-            </AuthProvider>
-        </PaperProvider>
+                <SafeAreaView style={{ flex: 1 }} onLayout={onLayoutRootView}>
+                    <Routes />
+                </SafeAreaView>
+            </PaperProvider>
+        </QueryClientProvider>
     )
 }

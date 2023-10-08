@@ -4,6 +4,8 @@ import { theme } from '../../theme'
 const windowWidth = Dimensions.get('window').width
 const windowHeight = Dimensions.get('window').height
 
+const { colors } = theme
+
 export const styles = StyleSheet.create({
     eventPriceWrapperFree: {
         width: windowWidth * 0.165,
@@ -30,10 +32,10 @@ export const styles = StyleSheet.create({
         height: windowHeight * 0.25,
     },
     circleStyle: {
-        width: windowWidth * 0.15,
-        height: windowHeight * 0.068,
+        width: '20%',
+        height: '25%',
         borderRadius: 50,
-        backgroundColor: theme.colors.lightBlue,
+        backgroundColor: colors.lightBlue,
         justifyContent: 'center',
         alignItems: 'center',
     },

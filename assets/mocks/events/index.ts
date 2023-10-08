@@ -2,10 +2,11 @@ import { IEvent } from '../../../shared/IEvent'
 
 export const events: IEvent[] = [
     {
-        id: 1,
+        eventId: 1,
         title: 'Sinuca no 15',
         address: 'Av. Ipiranga, 6681',
         date: '2023-09-20',
+        // hour: '9:00',
         creatorId: 1,
         tags: ['#sinuca', '#esporte', '#campeonato', '#pucrs'],
         description: 'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
@@ -14,10 +15,11 @@ export const events: IEvent[] = [
         spot: 'Prédio 15, sala 305',
     },
     {
-        id: 2,
+        eventId: 2,
         title: 'Sinuca no 15',
         address: 'Av. Ipiranga, 6681',
         date: '2023-09-20',
+        // hour: '21:00',
         creatorId: 1,
         tags: ['#sinuca', '#esporte', '#campeonato', '#pucrs'],
         description: 'Jogue uma sinuca no 15 campeonato na famosa mesa azul',
@@ -27,10 +29,11 @@ export const events: IEvent[] = [
         price: 99.9,
     },
     {
-        id: 3,
+        eventId: 3,
         title: 'Sinuca no 15',
         address: 'Av. Ipiranga, 6681',
         date: '2023-09-20',
+        // hour: '15:30',
         creatorId: 2,
         tags: ['#sinuca', '#esporte', '#campeonato', '#pucrs'],
         description: 'Jogue uma sinuca no 15 campeonato na famosa mesa azul',

@@ -1,5 +1,5 @@
 export interface IEvent {
-    id: number
+    eventId: number
     title: string
     description: string
     date: string

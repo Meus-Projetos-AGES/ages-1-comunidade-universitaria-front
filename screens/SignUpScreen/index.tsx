@@ -11,16 +11,12 @@ import {
 import { TextInput, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { useAuth } from '../../hooks/useAuth'
 import { ISignUp } from '../../shared/ISignUp'
 import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 export function SignUpScreen() {
-    const {
-        colors: { gray500 },
-    } = useTheme<typeof theme>()
-    const { loading, signUp } = useAuth()
+    const { colors } = useTheme<typeof theme>()
     const {
         control,
         getValues,
@@ -41,9 +37,7 @@ export function SignUpScreen() {
     })
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
 
-    async function handleSignUp() {
-        await signUp(getValues())
-    }
+    async function handleSignUp() {}
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -63,7 +57,7 @@ export function SignUpScreen() {
                             style={{
                                 fontFamily: 'sora-bold',
                                 fontSize: 14,
-                                color: gray500,
+                                color: colors.gray500,
                                 paddingBottom: 20,
                             }}
                         >
@@ -206,7 +200,6 @@ export function SignUpScreen() {
                             </View>
                             <View style={{ paddingTop: 30 }}>
                                 <ButtonComponent
-                                    isLoading={loading}
                                     content="Avançar"
                                     onPress={handleSubmit(handleSignUp)}
                                 />
