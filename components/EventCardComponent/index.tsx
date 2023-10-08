@@ -10,7 +10,7 @@ interface EventCardComponentProps extends IEvent {
 export function EventCardComponent({
     title,
     date,
-    address,
+    spot,
     photoURL,
     price,
     onPress,
@@ -74,7 +74,7 @@ export function EventCardComponent({
                                 fontSize: 14,
                             }}
                         >
-                            {address}
+                            {spot}
                         </Text>
                     </Card.Content>
                 </View>
