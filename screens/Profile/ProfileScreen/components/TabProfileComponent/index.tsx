@@ -21,7 +21,11 @@ export function TabProfileComponent({
     return (
         <Card
             mode="contained"
-            style={{ width: '100%', backgroundColor: 'transparent' }}
+            style={{
+                width: '100%',
+                height: 60,
+                backgroundColor: 'transparent',
+            }}
             onPress={onPress}
         >
             <Card.Title
