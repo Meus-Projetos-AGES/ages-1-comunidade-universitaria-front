@@ -1,18 +1,16 @@
+import { useNavigation } from '@react-navigation/native'
 import { Text, View } from 'react-native'
 import { Avatar, useTheme } from 'react-native-paper'
 import { AccountIcon } from '../../../assets/AccountIcon'
-import { ButtonComponent } from '../../../components/ButtonComponent'
-import { useAuth } from '../../../hooks/useAuth'
+import { LogoutIcon } from '../../../assets/LogoutIcon'
+import { SettingsIcon } from '../../../assets/SettingsIcon'
+import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
 import { theme } from '../../../theme'
 import { TabProfileComponent } from './components/TabProfileComponent'
 
 export function ProfileScreen() {
     const { colors } = useTheme<typeof theme>()
-    const { loading, signOut } = useAuth()
-
-    async function handleSignOut() {
-        await signOut()
-    }
+    const navigation = useNavigation<ProfileNavigatorRoutesProps>()
 
     return (
         <View
@@ -34,7 +32,7 @@ export function ProfileScreen() {
                         style={{
                             fontFamily: 'sora-semibold',
                             fontSize: 16,
-                            color: colors.gray600,
+                            color: colors.gray800,
                             lineHeight: 22,
                         }}
                     >
@@ -52,12 +50,12 @@ export function ProfileScreen() {
                     </Text>
                 </View>
             </View>
-            <View style={{ paddingVertical: 20, gap: 30 }}>
+            <View style={{ paddingVertical: 30 }}>
                 <Text
                     style={{
                         fontFamily: 'sora-semibold',
                         fontSize: 13,
-                        color: colors.gray500,
+                        color: colors.gray700,
                     }}
                 >
                     It is a long established fact that a reader will be
@@ -65,20 +63,15 @@ export function ProfileScreen() {
                     its layout.
                 </Text>
             </View>
-            <View
-                style={{
-                    paddingHorizontal: 10,
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                }}
-            >
-                <View>
+            <View style={{ flexDirection: 'row', paddingVertical: 10 }}>
+                <View style={{ flex: 1 }}>
                     <Text
                         style={{
                             textAlign: 'center',
                             fontFamily: 'sora-bold',
                             fontSize: 16,
                             lineHeight: 20,
+                            color: colors.gray700,
                         }}
                     >
                         14
@@ -89,82 +82,99 @@ export function ProfileScreen() {
                             fontFamily: 'sora-semibold',
                             fontSize: 14,
                             lineHeight: 20,
+                            color: colors.gray700,
                         }}
                     >
                         Publicações
                     </Text>
                 </View>
-                <View>
+                <View style={{ flex: 1 }}>
                     <Text
-                        style={{ textAlign: 'center', fontFamily: 'sora-bold' }}
+                        style={{
+                            textAlign: 'center',
+                            fontFamily: 'sora-bold',
+                            fontSize: 16,
+                            lineHeight: 20,
+                            color: colors.gray700,
+                        }}
                     >
                         234
                     </Text>
                     <Text
-                        style={{ textAlign: 'center', fontFamily: 'sora-bold' }}
+                        style={{
+                            textAlign: 'center',
+                            fontFamily: 'sora-semibold',
+                            fontSize: 14,
+                            lineHeight: 20,
+                            color: colors.gray700,
+                        }}
                     >
                         Seguidores
                     </Text>
                 </View>
-                <View>
+                <View style={{ flex: 1 }}>
                     <Text
-                        style={{ textAlign: 'center', fontFamily: 'sora-bold' }}
+                        style={{
+                            textAlign: 'center',
+                            fontFamily: 'sora-bold',
+                            fontSize: 16,
+                            lineHeight: 20,
+                            color: colors.gray700,
+                        }}
                     >
                         203
                     </Text>
                     <Text
-                        style={{ textAlign: 'center', fontFamily: 'sora-bold' }}
+                        style={{
+                            textAlign: 'center',
+                            fontFamily: 'sora-semibold',
+                            fontSize: 14,
+                            lineHeight: 20,
+                            color: colors.gray700,
+                        }}
                     >
                         Seguindo
                     </Text>
                 </View>
             </View>
-            <TabProfileComponent
-                icon={() => (
-                    <AccountIcon
-                        width={24}
-                        height={24}
-                        color={colors.primary}
-                    />
-                )}
-                label="Informações da conta"
-            />
-            <View style={{ paddingBottom: 80 }}>
-                <ButtonComponent
-                    isLoading={loading}
-                    content="Configurações"
-                    onPress={handleSignOut}
-                    customButtonStyles={{
-                        borderRadius: 0,
-                        backgroundColor: 'white',
-                        borderWidth: 0,
-                        alignItems: 'flex-start',
-                    }}
-                    customTextStyles={{
-                        fontFamily: 'sora-bold',
-                        color: 'black',
-                        fontSize: 12,
-                        textAlign: 'left',
-                    }}
+            <View style={{ flex: 1, paddingTop: 30, gap: 10 }}>
+                <TabProfileComponent
+                    icon={() => (
+                        <AccountIcon
+                            width={24}
+                            height={24}
+                            color={colors.primary}
+                        />
+                    )}
+                    label="Informações da conta"
+                    onPress={() => navigation.navigate('accountInfo')}
                 />
+                <TabProfileComponent
+                    icon={() => (
+                        <SettingsIcon
+                            width={32}
+                            height={32}
+                            color={colors.primary}
+                        />
+                    )}
+                    label="Configurações"
+                    onPress={() => navigation.navigate('settings')}
+                />
+                <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+                    <TabProfileComponent
+                        icon={() => (
+                            <LogoutIcon
+                                width={32}
+                                height={32}
+                                color={colors.primary}
+                            />
+                        )}
+                        label="Logout"
+                        onPress={() => {}}
+                        hasRightContent={false}
+                    />
+                </View>
             </View>
-            <ButtonComponent
-                isLoading={loading}
-                content="Sair"
-                onPress={handleSignOut}
-                customButtonStyles={{
-                    borderRadius: 0,
-                    backgroundColor: 'white',
-                    borderWidth: 0,
-                    alignItems: 'flex-start',
-                }}
-                customTextStyles={{
-                    fontFamily: 'sora-bold',
-                    color: 'black',
-                    fontSize: 12,
-                    textAlign: 'left',
-                }}
-            />
         </View>
     )
 }

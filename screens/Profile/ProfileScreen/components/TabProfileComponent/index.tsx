@@ -1,27 +1,49 @@
-import { Button, Text } from 'react-native-paper'
-import { IconSource } from 'react-native-paper/lib/typescript/components/Icon'
+import { Entypo } from '@expo/vector-icons'
+import { ReactNode } from 'react'
+import { Card, useTheme } from 'react-native-paper'
+import { theme } from '../../../../../theme'
 
 interface TabProfileComponentProps {
-    icon: IconSource
+    icon: () => ReactNode
     label: string
+    onPress: () => void
+    hasRightContent?: boolean
 }
 
-export function TabProfileComponent({ icon, label }: TabProfileComponentProps) {
+export function TabProfileComponent({
+    icon,
+    label,
+    onPress,
+    hasRightContent = true,
+}: TabProfileComponentProps) {
+    const { colors } = useTheme<typeof theme>()
+
     return (
-        <Button
-            icon={icon}
-            style={{
-                height: 50,
-                borderRadius: 0,
-                alignItems: 'flex-start',
-                justifyContent: 'center',
-            }}
-            // onPress={() => console.log('Pressed')}
+        <Card
+            mode="contained"
+            style={{ width: '100%', backgroundColor: 'transparent' }}
+            onPress={onPress}
         >
-            <Text style={{ fontSize: 12, fontFamily: 'sora-semibold' }}>
-                {label}
-            </Text>
-            {/* Colocar seta aqui */}
-        </Button>
+            <Card.Title
+                title={label}
+                left={icon}
+                titleStyle={{
+                    fontFamily: 'sora-semibold',
+                    fontSize: 13,
+                    color: colors.gray700,
+                }}
+                right={
+                    hasRightContent
+                        ? () => (
+                              <Entypo
+                                  name="chevron-small-right"
+                                  size={24}
+                                  color={colors.gray600}
+                              />
+                          )
+                        : null
+                }
+            />
+        </Card>
     )
 }
