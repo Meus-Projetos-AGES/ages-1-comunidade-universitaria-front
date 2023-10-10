@@ -4,7 +4,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/ty
 import { HeaderComponent } from '../../components/HeaderComponent'
 import { SignInScreen } from '../../screens/SignInScreen'
 import { SignUpScreen } from '../../screens/SignUpScreen'
- 
+import InterestScreen from '../../screens/InterestsScreen'
+
 type AuthRoutes = {
     signIn: undefined
     signUp: undefined
@@ -41,6 +42,7 @@ export default function AuthRoutes() {
                     ),
                 }}
             />
+            <Screen name="interests" component={InterestScreen} />
         </Navigator>
     )
 }

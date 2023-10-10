@@ -2,23 +2,23 @@ import { useNavigation } from '@react-navigation/native'
 import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
+    Image,
     Keyboard,
     Platform,
     ScrollView,
     Text,
     TouchableWithoutFeedback,
     View,
-    Image,
 } from 'react-native'
 import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
+import { CheckBoxComponent } from '../../components/CheckBoxComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
-import { CheckBoxComponent } from '../../components/CheckBoxComponent'
 
 export function SignInScreen() {
     const { colors } = useTheme<typeof theme>()
@@ -118,7 +118,6 @@ export function SignInScreen() {
                             onPress={handleSubmit(async () => {
                                 const data = getValues()
                                 await signIn(data)
-                                // navigation.navigate('home')
                             })}
                         />
                         <Text

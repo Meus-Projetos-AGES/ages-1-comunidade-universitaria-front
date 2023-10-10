@@ -1,6 +1,4 @@
-import { useNavigation } from '@react-navigation/native'
 import { ReactNode, createContext, useEffect, useMemo, useState } from 'react'
-import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import Api from '../../services/api'
 import { postLogin, postUser } from '../../services/users/userService'
 import { ISignUp } from '../../shared/ICadastroUsuario'
@@ -34,7 +32,6 @@ const AuthContext = createContext<AuthContextDataProps>({
 })
 
 function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
-    const navigator = useNavigation<AppNavigatorRoutesProps>()
     const [loading, setLoading] = useState<boolean>(false)
     const [token, setToken] = useState<string>(tkn)
     const signed = useMemo(() => Boolean(token), [token])
@@ -79,7 +76,7 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
                 password,
                 confirmPassword,
             })
-            await signIn({ email, password })
+            // await signIn({ email, password })
             // TODO: Toast "Usuario criado com sucesso"
 
             return resp
@@ -98,14 +95,6 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
         // await AsyncStorage.removeItem('token')
         setToken(undefined)
     }
-
-    useEffect(() => {
-        // TODO: Ainda acho que isso aqui é gambi
-        if (signed) {
-            navigator?.navigate('home')
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [signed])
 
     useEffect(() => {
         Api.interceptors.request.use((config) => {
