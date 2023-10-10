@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { View } from 'react-native'
-import { Card, Text } from 'react-native-paper'
+import { Card, Text, useTheme } from 'react-native-paper'
 import { IEvent } from '../../shared/IEvent'
+import { theme } from '../../theme'
 
 interface EventCardComponentProps extends IEvent {
     onPress: () => void
@@ -10,71 +11,86 @@ interface EventCardComponentProps extends IEvent {
 export function EventCardComponent({
     title,
     date,
-    address,
+    spot,
     photoURL,
     price,
     onPress,
 }: EventCardComponentProps) {
-    const value = useMemo(() => {
+    const { colors } = useTheme<typeof theme>()
+    const tag = useMemo(() => {
         if (!price) {
             return (
-                <Text variant="bodyMedium" style={{ textAlign: 'center' }}>
-                    Gratuito
-                </Text>
+                <View
+                    style={{
+                        backgroundColor: colors.primary,
+                        position: 'absolute',
+                        top: 0,
+                        right: 0,
+                        padding: 6,
+                        borderBottomLeftRadius: 10,
+                    }}
+                >
+                    <Text
+                        style={{
+                            fontFamily: 'sora-bold',
+                            fontSize: 14,
+                            color: 'white',
+                        }}
+                    >
+                        Grátis
+                    </Text>
+                </View>
             )
         }
 
-        return (
-            <Text variant="bodyMedium" style={{ textAlign: 'center' }}>
-                Valor: {price}
-            </Text>
-        )
+        return null
     }, [price])
 
     return (
         <Card
-            style={{ flex: 1, backgroundColor: 'white', borderColor: '#ccc' }}
+            style={{
+                flex: 1,
+                height: 150,
+                backgroundColor: 'transparent',
+                borderColor: '#ccc',
+                overflow: 'hidden',
+            }}
             mode="outlined"
             onPress={onPress}
         >
+            {tag}
             <View style={{ flexDirection: 'row' }}>
                 <Card.Cover
                     source={{ uri: photoURL }}
                     style={{
-                        width: '45%',
+                        flex: 1,
                         height: '100%',
                         borderTopRightRadius: 0,
                         borderBottomRightRadius: 0,
                     }}
                 />
-                <View
-                    style={{
-                        flex: 1,
-                        paddingVertical: 20,
-                    }}
-                >
-                    <Card.Content style={{ gap: 10 }}>
-                        <Text style={{ textAlign: 'center', fontSize: 14 }}>
+                <View style={{ flex: 1, height: '100%', paddingVertical: 20 }}>
+                    <Card.Content
+                        style={{
+                            height: '100%',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: 10,
+                        }}
+                    >
+                        <Text style={{ fontSize: 14 }}>
                             {new Date(date).toLocaleDateString('pt-br')}
                         </Text>
                         <Text
-                            style={{
-                                textAlign: 'center',
-                                fontFamily: 'sora-bold',
-                                fontSize: 18,
-                            }}
+                            style={{ fontFamily: 'sora-bold', fontSize: 18 }}
                             numberOfLines={1}
                         >
                             {title}
                         </Text>
                         <Text
-                            style={{
-                                textAlign: 'center',
-                                fontFamily: 'sora-medium',
-                                fontSize: 14,
-                            }}
+                            style={{ fontFamily: 'sora-medium', fontSize: 14 }}
                         >
-                            {address}
+                            {spot}
                         </Text>
                     </Card.Content>
                 </View>
