@@ -135,7 +135,9 @@ export const EventDetailsComponent = (event: IEvent) => {
                     style={{ backgroundColor: colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
-                <Text style={{ ...eventsDateAndHourStyle }}>{event.address}</Text>
+                <Text style={{ ...eventsDateAndHourStyle }}>
+                    {event.address}
+                </Text>
             </View>
             {event.price ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>

@@ -1,31 +1,27 @@
+import { Feather } from '@expo/vector-icons'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
     Keyboard,
     KeyboardAvoidingView,
     Platform,
     ScrollView,
+    Text,
     TouchableWithoutFeedback,
     View,
-    Text,
 } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { ButtonComponent } from '../../components/ButtonComponent'
-import { InputComponent } from '../../components/InputComponent'
-import { useState } from 'react'
-import { theme } from '../../theme'
-import { CheckBoxComponent } from '../../components/CheckBoxComponent'
-import { TagComponent } from '../../components/TagComponent'
-import { ImagePickerComponent } from '../../components/ImagePickerComponent'
-import { Feather } from '@expo/vector-icons'
 import { useTheme } from 'react-native-paper'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
+import { ButtonComponent } from '../../components/ButtonComponent'
+import { CheckBoxComponent } from '../../components/CheckBoxComponent'
+import { ImagePickerComponent } from '../../components/ImagePickerComponent'
+import { InputComponent } from '../../components/InputComponent'
+import { TagComponent } from '../../components/TagComponent'
 import { ICreateGroup } from '../../shared/ICreateGroup'
-import { postGroup } from '../../services/groups/groupService'
-import { Queries, queryClient } from '../../services/query'
+import { theme } from '../../theme'
+import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
 
 export function CreateGroup() {
-    const navigation = useNavigation()
     const { colors } = useTheme<typeof theme>()
     const [selectedTags, setSelectedTags] = useState([])
     const [tagErrorVisible, setTagErrorVisible] = useState(false)
@@ -51,21 +47,20 @@ export function CreateGroup() {
             groupType,
         },
         mode: 'onChange',
-        mode: 'onChange',
         reValidateMode: 'onChange',
         resolver: zodResolver(createGroupSchema),
     })
 
-    const createNewGroup = (data: ICreateGroup) => {
-        const groupData = {
-            groupImage: null,
-            groupName: data.groupName,
-            groupDescription: data.groupDescription,
-            groupCommunity: data.groupCommunity,
-            groupTags: selectedTags as [string, ...string[]],
-            groupType: data.groupType,g
-        }
-        addGroup(groupData)
+    const createNewGroup = () => {
+        // const groupData = {
+        //     groupImage: null,
+        //     groupName: data.groupName,
+        //     groupDescription: data.groupDescription,
+        //     groupCommunity: data.groupCommunity,
+        //     groupTags: selectedTags as [string, ...string[]],
+        //     groupType: data.groupType,
+        // }
+        // addGroup(groupData)
         console.log(getValues())
     }
 

@@ -15,10 +15,11 @@ import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { ISignUp } from '../../shared/ICadastroUsuario'
-import { customColors } from '../../theme'
+import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 export function SignUpScreen() {
+    const { signUp } = useContext(AuthContext)
     const { colors } = useTheme<typeof theme>()
     const {
         control,
