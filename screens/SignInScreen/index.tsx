@@ -15,8 +15,9 @@ import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { CheckBoxComponent } from '../../components/CheckBoxComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { ISignIn } from '../../shared/ISignIn'
+import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
 
 export function SignInScreen() {
@@ -24,14 +25,12 @@ export function SignInScreen() {
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-    const { control, handleSubmit, getValues } = useForm<ISignIn>({
+    const { control, handleSubmit, getValues } = useForm<ILoginRequestDTO>({
         defaultValues: {
             email: '',
             password: '',
         },
     })
-
-    async function handleSignIn() {}
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -40,8 +39,16 @@ export function SignInScreen() {
                 showsVerticalScrollIndicator={false}
             >
                 <View style={{ flex: 1, paddingHorizontal: 30 }}>
-                    <View style={{ paddingVertical: 100 }}>
-                        <Logo width="100%" height="60" />
+                    <View
+                        style={{
+                            paddingVertical: 100,
+                        }}
+                    >
+                        <Logo
+                            width="100%"
+                            height="60"
+                            style={{ maxHeight: 100 }}
+                        />
                     </View>
                     <View style={{ flex: 1, gap: 20 }}>
                         <View style={{ gap: 2 }}>
@@ -56,6 +63,7 @@ export function SignInScreen() {
                                             placeholder="E-mail"
                                             onChangeText={onChange}
                                             value={value}
+                                            autoCapitalize="none"
                                         />
                                     )}
                                 />
@@ -105,7 +113,10 @@ export function SignInScreen() {
                         </View>
                         <ButtonComponent
                             content="Entrar"
-                            onPress={handleSubmit(handleSignIn)}
+                            onPress={handleSubmit(async () => {
+                                const data = getValues()
+                                await signIn(data)
+                            })}
                         />
                         <Text
                             style={{

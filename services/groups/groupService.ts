@@ -6,16 +6,18 @@ const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const groupsUrl = `${BASE_URL}/groups`
 
 export const fetchGroups = async (): Promise<IGroup[]> => {
-    const response = await Api.get(groupsUrl)
+    const response = await Api.get<IGroup[]>(groupsUrl)
     return response.data
 }
 
 export const fetchGroupsById = async (id: string): Promise<IGroup> => {
-    const response = await Api.get(`${groupsUrl}/${id}`)
+    const response = await Api.get<IGroup>(`${groupsUrl}/${id}`)
     return response.data
 }
 
-export const postGroup = async (createdGroup: ICreateGroup): Promise<IGroup> => {
+export const postGroup = async (
+    createdGroup: ICreateGroup,
+): Promise<IGroup> => {
     const group: Partial<IGroup> = {
         groupName: createdGroup.groupName,
         groupDescription: createdGroup.groupDescription,
@@ -23,6 +25,6 @@ export const postGroup = async (createdGroup: ICreateGroup): Promise<IGroup> => 
         groupPhotoUrl: createdGroup.groupImage,
         groupType: createdGroup.groupType,
     }
-    const response = await Api.post(groupsUrl, group)
+    const response = await Api.post<IGroup>(groupsUrl, group)
     return response.data
 }

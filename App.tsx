@@ -1,12 +1,12 @@
-import { useCallback } from 'react'
-import { SafeAreaView, StatusBar } from 'react-native'
+import { StatusBar, View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
 import { useFonts } from 'expo-font'
-import * as SplashScreen from 'expo-splash-screen'
 
+import { NavigationContainer } from '@react-navigation/native'
+import { AuthProvider } from './contexts/AuthContext'
 import Routes from './routes'
-import { theme } from './theme'
+import { navigationTheme, theme } from './theme'
 
 // React Query
 import { QueryClientProvider } from 'react-query'
@@ -19,27 +19,24 @@ export default function App() {
         'sora-semibold': require('./assets/fonts/Sora-SemiBold.ttf'),
         'sora-bold': require('./assets/fonts/Sora-Bold.ttf'),
     })
-    const onLayoutRootView = useCallback(async () => {
-        if (fontsLoaded || fontError) {
-            await SplashScreen.hideAsync()
-        }
-    }, [fontsLoaded, fontError])
 
     if (!fontsLoaded && !fontError) {
-        return null
+        return <View />
     }
 
     return (
-        <QueryClientProvider client={queryClient}>
-            <PaperProvider theme={theme}>
-                <StatusBar
-                    barStyle="dark-content"
-                    backgroundColor="transparent"
-                />
-                <SafeAreaView style={{ flex: 1 }} onLayout={onLayoutRootView}>
-                    <Routes />
-                </SafeAreaView>
-            </PaperProvider>
-        </QueryClientProvider>
+        <NavigationContainer theme={navigationTheme}>
+            <QueryClientProvider client={queryClient}>
+                <AuthProvider>
+                    <PaperProvider theme={theme}>
+                        <StatusBar
+                            barStyle="dark-content"
+                            backgroundColor="transparent"
+                        />
+                        <Routes />
+                    </PaperProvider>
+                </AuthProvider>
+            </QueryClientProvider>
+        </NavigationContainer>
     )
 }

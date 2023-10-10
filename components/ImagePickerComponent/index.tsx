@@ -21,7 +21,7 @@ export function ImagePickerComponent({ label }) {
 
     return (
         <TouchableOpacity
-            onPress={pickImage}
+            onPress={void pickImage}
             style={{
                 flex: 1,
                 alignItems: 'center',

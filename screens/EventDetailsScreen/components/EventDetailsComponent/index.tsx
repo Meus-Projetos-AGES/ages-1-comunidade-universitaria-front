@@ -44,7 +44,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                             fontFamily: 'sora-bold',
                         }}
                     >
-                        {event.address}
+                        {event.spot}
                     </Text>
                 </View>
                 <View
@@ -72,7 +72,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                     paddingTop: 20,
                 }}
             >
-                PUCRS
+                {/* {event.community} */}
             </Text>
             <View
                 style={{
@@ -135,7 +135,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                     style={{ backgroundColor: colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
-                <Text style={{ ...eventsDateAndHourStyle }}>{event.spot}</Text>
+                <Text style={{ ...eventsDateAndHourStyle }}>{event.address}</Text>
             </View>
             {event.price ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>

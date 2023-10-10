@@ -1,14 +1,8 @@
+import { StyleProp, Text, TouchableOpacity, View } from 'react-native'
+import { customColors, theme } from '../../theme'
 import { Feather } from '@expo/vector-icons'
-import { CheckBox } from '@rneui/themed'
-import {
-    StyleProp,
-    Text,
-    TouchableOpacity,
-    View,
-    ViewStyle,
-} from 'react-native'
-import { useTheme } from 'react-native-paper'
-import { theme } from '../../theme'
+import { ViewStyle } from 'react-native'
+import { Checkbox, useTheme } from 'react-native-paper'
 
 interface CheckBoxComponentProps {
     label: string
@@ -31,20 +25,20 @@ export function CheckBoxComponent({
     const invalid = !!errorMessage
     return (
         <TouchableOpacity style={customCheckBoxStyles} onPress={onPress}>
-            <CheckBox
-                checked={checked}
+            <Checkbox.Android
+                status={checked ? 'checked' : 'unchecked'}
                 onPress={onPress}
-                iconType="material-community"
-                checkedIcon="checkbox-outline"
-                uncheckedIcon={'checkbox-blank-outline'}
-                checkedColor={colors.primary}
+                // iconType="material-community"
+                // checkedIcon="checkbox-outline"
+                // uncheckedIcon={'checkbox-blank-outline'}
+                // checkedColor={colors.primary}
             />
             <Text
                 style={[
                     {
                         fontSize: 14,
-                        color: colors.gray600,
-                        marginLeft: -15,
+                        color: customColors.gray600,
+                        marginLeft: 0,
                     },
                     labelStyle,
                 ]}
