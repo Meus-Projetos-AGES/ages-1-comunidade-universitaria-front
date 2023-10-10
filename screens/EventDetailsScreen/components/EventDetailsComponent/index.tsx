@@ -71,7 +71,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                     paddingTop: 20,
                 }}
             >
-                PUCRS
+                {/* {event.community} */}
             </Text>
             <View
                 style={{

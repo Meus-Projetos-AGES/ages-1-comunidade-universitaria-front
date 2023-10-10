@@ -1,16 +1,13 @@
-import axios from 'axios'
-
-const Api = axios.create({})
+import axios, { AxiosError } from 'axios'
 
 /**
- * Intercepta a resposta da requisição e verifica se o status é 401
+ * Instância do axios para a aplicação inteira
  */
-Api.interceptors.response.use((response) => {
-    if (response.status === 401) {
-        alert('TODO: Logout')
-    }
+const Api = axios.create({})
 
-    return response
+Api.interceptors.response.use(undefined, (error) => {
+    console.warn('Erro na requisição:', (error as AxiosError)?.response?.data)
+    throw error
 })
 
 export default Api

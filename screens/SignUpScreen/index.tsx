@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useNavigation } from '@react-navigation/native'
 import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
@@ -12,9 +13,10 @@ import { TextInput } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
-import { ISignUp } from '../../shared/ISignUp'
-import { signUpSchema } from '../../utils/schemas/signUpSchema'
+import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
+import { ISignUp } from '../../shared/ICadastroUsuario'
 import { customColors } from '../../theme'
+import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 export function SignUpScreen() {
     const { loading, signUp } = useContext(AuthContext)
@@ -37,10 +39,7 @@ export function SignUpScreen() {
         resolver: zodResolver(signUpSchema),
     })
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-
-    async function handleSignUp() {
-        await signUp(getValues())
-    }
+    const navigator = useNavigation<AuthNavigatorRoutesProps>()
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -131,6 +130,7 @@ export function SignUpScreen() {
                                             onChangeText={onChange}
                                             value={value}
                                             errorMessage={errors.email?.message}
+                                            autoCapitalize="none"
                                         />
                                     )}
                                 />
@@ -205,7 +205,11 @@ export function SignUpScreen() {
                                 <ButtonComponent
                                     isLoading={loading}
                                     content="Avançar"
-                                    onPress={handleSubmit(handleSignUp)}
+                                    onPress={handleSubmit(async () => {
+                                        const data = getValues()
+                                        await signUp(data)
+                                        navigator.navigate('interests')
+                                    })}
                                 />
                             </View>
                         </View>
