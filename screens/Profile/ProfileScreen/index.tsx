@@ -1,9 +1,11 @@
 import { useNavigation } from '@react-navigation/native'
+import { useContext } from 'react'
 import { Text, View } from 'react-native'
 import { Avatar, useTheme } from 'react-native-paper'
 import { AccountIcon } from '../../../assets/AccountIcon'
 import { LogoutIcon } from '../../../assets/LogoutIcon'
 import { SettingsIcon } from '../../../assets/SettingsIcon'
+import { AuthContext } from '../../../contexts/AuthContext'
 import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
 import { theme } from '../../../theme'
 import { TabProfileComponent } from './components/TabProfileComponent'
@@ -11,6 +13,7 @@ import { TabProfileComponent } from './components/TabProfileComponent'
 export function ProfileScreen() {
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<ProfileNavigatorRoutesProps>()
+    const { signOut } = useContext(AuthContext)
 
     return (
         <View
@@ -170,7 +173,8 @@ export function ProfileScreen() {
                             />
                         )}
                         label="Logout"
-                        onPress={() => {}}
+                        // eslint-disable-next-line @typescript-eslint/no-misused-promises
+                        onPress={signOut}
                         hasRightContent={false}
                     />
                 </View>
