@@ -23,6 +23,7 @@ export function HeaderComponent({
         <Header
             style={[
                 {
+                    height: 80,
                     paddingHorizontal: 20,
                     paddingTop: Platform.OS === 'ios' ? 0 : 20,
                     backgroundColor: 'white',
@@ -39,6 +40,7 @@ export function HeaderComponent({
                     flexDirection: 'row',
                     justifyContent: 'center',
                     paddingVertical: 10,
+                    gap: 50,
                 }}
             >
                 {canGoBack ? (
@@ -54,7 +56,6 @@ export function HeaderComponent({
                 <Text
                     style={{
                         flex: 1,
-                        textAlign: canGoBack ? 'center' : 'left',
                         color: colors.primary,
                         fontFamily: 'sora-semibold',
                         fontSize: 24,
