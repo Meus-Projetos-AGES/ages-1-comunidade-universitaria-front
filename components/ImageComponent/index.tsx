@@ -4,7 +4,7 @@ import { Image, Text, TouchableOpacity } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
 
-export function ImagePickerComponent({ label }) {
+export function ImageComponent({ label }) {
     const [image, setImage] = useState(null)
     const [showImage, setshowImage] = useState(true)
 
