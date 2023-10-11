@@ -1,9 +1,9 @@
+import { useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
     Keyboard,
     KeyboardAvoidingView,
-    Platform,
     ScrollView,
     Text,
     TouchableWithoutFeedback,
@@ -12,10 +12,13 @@ import {
 import { Checkbox } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { postEvent } from '../../services/events/eventService'
+import { Queries, queryClient } from '../../services/query'
 import { ICadastroEvento } from '../../shared/ICadastroEvento'
 import { styles } from './style'
 
 export function CadastroEvento() {
+    const navigation = useNavigation()
     const [checked, setChecked] = useState(false)
     const {
         control,
@@ -25,7 +28,7 @@ export function CadastroEvento() {
     } = useForm<ICadastroEvento>({
         defaultValues: {
             eventName: '',
-            adress: '',
+            address: '',
             date: '',
             time: '',
             description: '',
@@ -69,7 +72,7 @@ export function CadastroEvento() {
                             <View style={cadastroEventoField}>
                                 <Controller
                                     control={control}
-                                    name="adress"
+                                    name="address"
                                     render={({
                                         field: { onChange, value },
                                     }) => (
@@ -78,7 +81,7 @@ export function CadastroEvento() {
                                             onChangeText={onChange}
                                             value={value}
                                             errorMessage={
-                                                errors.adress?.message
+                                                errors.address?.message
                                             }
                                         />
                                     )}
@@ -93,6 +96,7 @@ export function CadastroEvento() {
                                             field: { onChange, value },
                                         }) => (
                                             <InputComponent
+                                                inputMode="numeric"
                                                 placeholder="Data"
                                                 onChangeText={onChange}
                                                 value={value}
@@ -111,6 +115,7 @@ export function CadastroEvento() {
                                             field: { onChange, value },
                                         }) => (
                                             <InputComponent
+                                                inputMode="numeric"
                                                 placeholder="Horário"
                                                 onChangeText={onChange}
                                                 value={value}
@@ -148,19 +153,10 @@ export function CadastroEvento() {
                                 }}
                                 onTouchEnd={() => setChecked(!checked)}
                             >
-                                {Platform.OS === 'android' ? (
-                                    <Checkbox.Android
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                ) : (
-                                    <Checkbox.IOS
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                )}
+                                <Checkbox.Android
+                                    status={checked ? 'checked' : 'unchecked'}
+                                />
+
                                 <Text style={{ fontSize: 14 }}>Grátis</Text>
                             </View>
                             <View style={cadastroEventoField}>
@@ -215,8 +211,14 @@ export function CadastroEvento() {
                         <View style={{ paddingTop: 30 }}>
                             <ButtonComponent
                                 content="Concluir"
-                                // eslint-disable-next-line @typescript-eslint/no-misused-promises
-                                onPress={handleSubmit(getValues)}
+                                onPress={handleSubmit(async () => {
+                                    const data = getValues()
+                                    await postEvent(data)
+                                    await queryClient.invalidateQueries(
+                                        Queries.GET_EVENTS,
+                                    )
+                                    navigation.goBack()
+                                })}
                             />
                         </View>
                     </View>

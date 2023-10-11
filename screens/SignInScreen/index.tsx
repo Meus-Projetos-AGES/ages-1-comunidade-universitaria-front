@@ -1,7 +1,8 @@
 import { useNavigation } from '@react-navigation/native'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
+    Image,
     Keyboard,
     Platform,
     ScrollView,
@@ -9,31 +10,28 @@ import {
     TouchableWithoutFeedback,
     View,
 } from 'react-native'
-import { Checkbox, TextInput, useTheme } from 'react-native-paper'
+import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
+import { CheckBoxComponent } from '../../components/CheckBoxComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { useAuth } from '../../hooks/useAuth'
+import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { ISignIn } from '../../shared/ISignIn'
+import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
 
 export function SignInScreen() {
+    const { signIn, loading } = useContext(AuthContext)
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
-    const { loading, signIn } = useAuth()
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-    const { control, handleSubmit, getValues } = useForm<ISignIn>({
+    const { control, handleSubmit, getValues } = useForm<ILoginRequestDTO>({
         defaultValues: {
             email: '',
             password: '',
         },
     })
-
-    async function handleSignIn() {
-        await signIn(getValues())
-    }
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -42,8 +40,16 @@ export function SignInScreen() {
                 showsVerticalScrollIndicator={false}
             >
                 <View style={{ flex: 1, paddingHorizontal: 30 }}>
-                    <View style={{ paddingVertical: 50 }}>
-                        <Logo width="100%" height="60" />
+                    <View
+                        style={{
+                            paddingVertical: 100,
+                        }}
+                    >
+                        <Logo
+                            width="100%"
+                            height="60"
+                            style={{ maxHeight: 100 }}
+                        />
                     </View>
                     <View style={{ flex: 1, gap: 20 }}>
                         <View style={{ gap: 2 }}>
@@ -58,6 +64,7 @@ export function SignInScreen() {
                                             placeholder="E-mail"
                                             onChangeText={onChange}
                                             value={value}
+                                            autoCapitalize="none"
                                         />
                                     )}
                                 />
@@ -91,37 +98,27 @@ export function SignInScreen() {
                                         />
                                     )}
                                 />
-                            </View>
-                            <View
-                                style={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    paddingTop: 4,
-                                }}
-                                onTouchEnd={() => setChecked(!checked)}
-                            >
-                                {Platform.OS === 'android' ? (
-                                    <Checkbox.Android
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                ) : (
-                                    <Checkbox.IOS
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                )}
-                                <Text style={{ fontSize: 14 }}>
-                                    Lembrar minha senha
-                                </Text>
+                                <CheckBoxComponent
+                                    label={'Lembrar minha senha'}
+                                    onPress={() => {
+                                        setChecked(!checked)
+                                    }}
+                                    checked={checked}
+                                    customCheckBoxStyles={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'flex-start',
+                                    }}
+                                />
                             </View>
                         </View>
                         <ButtonComponent
-                            isLoading={loading}
                             content="Entrar"
-                            onPress={handleSubmit(handleSignIn)}
+                            onPress={handleSubmit(async () => {
+                                const data = getValues()
+                                await signIn(data)
+                            })}
+                            isLoading={loading}
                         />
                         <Text
                             style={{
@@ -153,7 +150,11 @@ export function SignInScreen() {
                                 gap: 20,
                             }}
                         >
-                            {/* <MicrosoftIcon width={24} height={24} /> */}
+                            {
+                                <Image
+                                    source={require('../../assets/microsoftLogo.png')}
+                                />
+                            }
                             <Text
                                 style={{
                                     fontSize: 13,

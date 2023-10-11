@@ -10,6 +10,7 @@ interface InputComponentProps extends TextInputProps {
 
 export function InputComponent({
     errorMessage = null,
+    mode = 'outlined',
     ...props
 }: InputComponentProps) {
     const { colors } = useTheme<typeof theme>()
@@ -38,7 +39,7 @@ export function InputComponent({
                 }}
                 error={invalid}
                 outlineColor="#BBB"
-                mode="outlined"
+                mode={mode}
                 {...props}
             />
             {invalid ? (
