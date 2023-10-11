@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
-import { useEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { View } from 'react-native'
 import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { FilterComponent } from '../../../components/FilterComponent'
@@ -10,6 +10,7 @@ import { CadastroEvento } from '../../../screens/CadastroEvento'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { IEvent } from '../../../shared/IEvent'
 import EventsListRoutes from './EventsListRoutes'
+import { EventContext } from '../../../contexts/EventsContext'
 
 export type EventsRoutes = {
     eventList: undefined
@@ -24,13 +25,8 @@ const { Navigator, Screen } = createNativeStackNavigator<EventsRoutes>()
 export default function EventsRoutes() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
     const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
-    const [query, setQuery] = useState<string>()
 
-    useEffect(() => {
-        const timer = setTimeout(() => {}, 2000)
-
-        return () => clearTimeout(timer)
-    }, [query])
+    const { searchField, setSearchField } = useContext(EventContext)
 
     return (
         <Navigator
@@ -57,9 +53,9 @@ export default function EventsRoutes() {
                                     },
                                 ]}
                                 searchBarOptions={{
-                                    query,
+                                    query: searchField,
                                     onChangeText: (currentQuery: string) =>
-                                        setQuery(currentQuery),
+                                        setSearchField(currentQuery),
                                 }}
                             />
                             {filterIsOn ? (

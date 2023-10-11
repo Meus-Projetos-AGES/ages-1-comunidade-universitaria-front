@@ -21,7 +21,7 @@ import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
 
 export function SignInScreen() {
-    const { signIn } = useContext(AuthContext)
+    const { signIn, loading } = useContext(AuthContext)
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
     const [checked, setChecked] = useState(false)
@@ -118,6 +118,7 @@ export function SignInScreen() {
                                 const data = getValues()
                                 await signIn(data)
                             })}
+                            isLoading={loading}
                         />
                         <Text
                             style={{
