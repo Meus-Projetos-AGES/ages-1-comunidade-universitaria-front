@@ -1,5 +1,8 @@
 import { Platform } from 'react-native'
-import { MD3LightTheme, MD3Theme, configureFonts } from 'react-native-paper'
+import {
+    MD3LightTheme as DefaultTheme,
+    configureFonts,
+} from 'react-native-paper'
 import { NavigationTheme } from 'react-native-paper/lib/typescript/types'
 
 const fontConfig = {
@@ -11,26 +14,13 @@ const fontConfig = {
     }),
 }
 
-export const customColors = {
-    primary: '#0054f7',
-    secondary: '#fff',
+const customColors = {
     lightBlue: '#d5e3fe',
+    gray200: '#ddd',
     gray400: '#a0aec0',
     gray500: '#585858',
-    background: '#fff',
     gray600: '#606060',
-    error: 'red',
-}
-
-export const theme: MD3Theme = {
-    ...MD3LightTheme,
-    colors: {
-        ...MD3LightTheme.colors,
-        primary: '#0054f7',
-        secondary: '#fff',
-        background: '#fff',
-    },
-    fonts: configureFonts({ config: fontConfig }),
+    background: '#fff',
 }
 
 export const navigationTheme: NavigationTheme = {
@@ -43,4 +33,22 @@ export const navigationTheme: NavigationTheme = {
         border: '#fff',
         notification: '#fff',
     },
+}
+
+export const theme = {
+    ...DefaultTheme,
+    colors: {
+        ...DefaultTheme.colors,
+        ...customColors,
+        primary: '#0054f7',
+        secondary: '#fff',
+        lightBlue: '#d5e3fe',
+        gray400: '#a1a1aa',
+        gray500: '#71717a',
+        gray600: '#52525b',
+        gray700: '#3f3f46',
+        gray800: '#27272a',
+        background: '#fff',
+    },
+    fonts: configureFonts({ config: fontConfig }),
 }

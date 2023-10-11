@@ -7,7 +7,7 @@ export interface IEvent {
     spot: string
     photoURL: string
     creatorId: number
+    users: string[]
     price?: number
-    participants: string[]
     tags: string[]
 }

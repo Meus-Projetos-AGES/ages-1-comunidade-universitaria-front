@@ -17,7 +17,7 @@ import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEventById } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
-import { customColors, theme } from '../../theme'
+import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { styles } from './styles'
 
@@ -26,10 +26,10 @@ const isEventOwner = false
 const isUserSubscribed = false
 
 const EventDetailsScreen = () => {
+    const { colors } = useTheme<typeof theme>()
     const route = useRoute()
     const { eventId } = route.params as EventsRoutes['eventDetails']
 
-    const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AppNavigatorRoutesProps>()
 
     const { data: event, isLoading } = useQuery(
@@ -97,7 +97,7 @@ const EventDetailsScreen = () => {
                             position: 'absolute',
                             top: 50,
                             left: 20,
-                            backgroundColor: customColors.lightBlue,
+                            backgroundColor: colors.lightBlue,
                         }}
                     />
                     <IconButton
@@ -116,7 +116,7 @@ const EventDetailsScreen = () => {
                             position: 'absolute',
                             top: 50,
                             right: 20,
-                            backgroundColor: customColors.lightBlue,
+                            backgroundColor: colors.lightBlue,
                         }}
                     />
                 </View>
@@ -137,7 +137,7 @@ const EventDetailsScreen = () => {
                                     size={20}
                                     iconColor={colors.primary}
                                     style={{
-                                        backgroundColor: customColors.lightBlue,
+                                        backgroundColor: colors.lightBlue,
                                     }}
                                     onPress={() => {
                                         console.log('oi')

@@ -16,18 +16,23 @@ import { InputComponent } from '../../components/InputComponent'
 import { postGroup } from '../../services/groups/groupService'
 import { Queries, queryClient } from '../../services/query'
 import { ICreateGroup } from '../../shared/ICreateGroup'
-import { customColors } from '../../theme'
+import { theme } from '../../theme'
 import { createGroupSchema } from '../../utils/schemas/createGroupSchema'
 import { GroupType } from './components/GroupType'
 import { Tags } from './components/Tags'
 
 export function CreateGroup() {
     const navigation = useNavigation()
+    // const { colors } = useTheme<typeof theme>()
+    // const [selectedTags, setSelectedTags] = useState([])
+    // const [tagErrorVisible, setTagErrorVisible] = useState(false)
+    // const [groupType, setGroupType] = useState('')
+    // const [groupTypeError, setGroupTypeErrorVisible] = useState(false)
+    // const [checked, setBoxChecked] = useState([])
     const maxDescriptionLength = 500
 
     const {
         control,
-        setError,
         handleSubmit,
         getValues,
         trigger,
@@ -46,6 +51,70 @@ export function CreateGroup() {
         resolver: zodResolver(createGroupSchema),
     })
 
+    // const createNewGroup = () => {
+    // const groupData = {
+    //     groupImage: null,
+    //     groupName: data.groupName,
+    //     groupDescription: data.groupDescription,
+    //     groupCommunity: data.groupCommunity,
+    //     groupTags: selectedTags as [string, ...string[]],
+    //     groupType: data.groupType,
+    // }
+    // addGroup(groupData)
+    // console.log(getValues())
+    // }
+
+    //GRUPOS
+    // const groupsTypes = ['Publico', 'Privado', 'Invisivel']
+    // const handleGroupCheck = (group: string) => {
+    //     if (checked.includes(group)) {
+    //         const updatedList = checked.filter((item) => item !== group)
+    //         setBoxChecked(updatedList)
+    //         if (groupType === group) {
+    //             setGroupType('')
+    //             setGroupTypeErrorVisible(true)
+    //         } else {
+    //             setGroupTypeErrorVisible(false)
+    //         }
+    //     } else {
+    //         const updatedList = [...checked, group]
+    //         setBoxChecked(updatedList)
+    //         setGroupType(group)
+    //         setError('groupType', null)
+    //         setGroupTypeErrorVisible(false)
+    //     }
+    //     void trigger('groupType')
+    // }
+
+    // TAGS
+    // const tagTypes = [
+    //     'Comédia',
+    //     'Estudos',
+    //     'Jogos',
+    //     'Exatas',
+    //     'Esportes',
+    //     'Humanas',
+    //     'Artes',
+    //     'Eventos',
+    // ]
+    // const maxSelectedTags = 3
+    // const handleTagCheck = (tag) => {
+    //     const updatedTags = selectedTags.includes(tag)
+    //         ? selectedTags.filter((selectedTag) => selectedTag !== tag)
+    //         : [...selectedTags, tag]
+    //     if (updatedTags.length === 0) {
+    //         setTagErrorVisible(true)
+    //         setSelectedTags(updatedTags)
+    //     } else if (updatedTags.length <= maxSelectedTags) {
+    //         setTagErrorVisible(false)
+    //         const newUpdatedTags = [...updatedTags]
+    //         setSelectedTags(newUpdatedTags)
+    //     } else {
+    //         setTagErrorVisible(true)
+    //     }
+    //     void trigger('groupTags')
+    // }
+
     function dismissKeyboard() {
         Keyboard.dismiss()
     }
@@ -60,7 +129,7 @@ export function CreateGroup() {
                         <View>
                             <View
                                 style={{
-                                    backgroundColor: customColors.lightBlue,
+                                    backgroundColor: theme.colors.lightBlue,
                                     borderRadius: 20,
                                     height: 200,
                                 }}
@@ -104,8 +173,8 @@ export function CreateGroup() {
                                                 color:
                                                     value.length >
                                                     maxDescriptionLength
-                                                        ? customColors.error
-                                                        : customColors.gray500,
+                                                        ? theme.colors.error
+                                                        : theme.colors.gray500,
                                                 fontSize: 14,
                                             }}
                                             style={{
@@ -141,7 +210,7 @@ export function CreateGroup() {
                                                 color:
                                                     value.length >
                                                     maxDescriptionLength
-                                                        ? customColors.error
+                                                        ? theme.colors.error
                                                         : '#B5B5B5',
                                             }}
                                         >

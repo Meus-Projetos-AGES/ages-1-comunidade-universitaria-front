@@ -4,7 +4,6 @@ import { Controller, useForm } from 'react-hook-form'
 import {
     Keyboard,
     KeyboardAvoidingView,
-    Platform,
     ScrollView,
     Text,
     TouchableWithoutFeedback,
@@ -154,19 +153,10 @@ export function CadastroEvento() {
                                 }}
                                 onTouchEnd={() => setChecked(!checked)}
                             >
-                                {Platform.OS === 'android' ? (
-                                    <Checkbox.Android
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                ) : (
-                                    <Checkbox.IOS
-                                        status={
-                                            checked ? 'checked' : 'unchecked'
-                                        }
-                                    />
-                                )}
+                                <Checkbox.Android
+                                    status={checked ? 'checked' : 'unchecked'}
+                                />
+
                                 <Text style={{ fontSize: 14 }}>Grátis</Text>
                             </View>
                             <View style={cadastroEventoField}>

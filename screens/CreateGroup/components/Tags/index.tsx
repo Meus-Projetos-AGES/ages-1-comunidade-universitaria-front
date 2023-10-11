@@ -1,19 +1,19 @@
-import { useState } from 'react'
-import { customColors } from '../../../../theme'
-import { View, Text } from 'react-native'
 import { Feather } from '@expo/vector-icons'
-import { TagComponent } from '../../../../components/TagComponent'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { Text, View } from 'react-native'
+import { TagComponent } from '../../../../components/TagComponent'
 import { ICreateGroup } from '../../../../shared/ICreateGroup'
+import { theme } from '../../../../theme'
 
 export function Tags() {
     const [selectedTags, setSelectedTags] = useState([])
     const [tagErrorVisible, setTagErrorVisible] = useState(false)
     useForm<ICreateGroup>({
-    defaultValues: {
-      groupTags: [],
-    }
-  })
+        defaultValues: {
+            groupTags: [],
+        },
+    })
 
     const tagTypes = [
         'Comédia',
@@ -49,7 +49,7 @@ export function Tags() {
                 style={{
                     fontFamily: 'sora-bold',
                     fontSize: 14,
-                    color: customColors.gray600,
+                    color: theme.colors.gray600,
                     paddingTop: 15,
                 }}
             >
@@ -84,11 +84,11 @@ export function Tags() {
                     <Feather
                         name="alert-circle"
                         size={14}
-                        color={customColors.error}
+                        color={theme.colors.error}
                     />
                     <Text
                         style={{
-                            color: customColors.error,
+                            color: theme.colors.error,
                             fontSize: 14,
                             paddingLeft: 5,
                         }}
