@@ -10,7 +10,7 @@ import { CadastroEvento } from '../../../screens/CadastroEvento'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { IEvent } from '../../../shared/IEvent'
 import EventsListRoutes from './EventsListRoutes'
-import { EventContext } from '../../../contexts/EventsContext'
+import { EventsContext } from '../../../contexts/EventsContext'
 
 export type EventsRoutes = {
     eventList: undefined
@@ -26,7 +26,7 @@ export default function EventsRoutes() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
     const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
 
-    const { searchField, setSearchField } = useContext(EventContext)
+    const { searchField, setSearchField } = useContext(EventsContext)
 
     return (
         <Navigator

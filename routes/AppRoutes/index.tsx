@@ -12,8 +12,9 @@ import { HomeIcon } from '../../assets/HomeIcon'
 import { GroupsIcon } from '../../assets/GroupsIcon'
 import { EventsIcon } from '../../assets/EventsIcon'
 import { AccountIcon } from '../../assets/AccountIcon'
-import { EventProvider } from '../../contexts/EventsContext'
+import { EventsProvider } from '../../contexts/EventsContext'
 import { ProfileRoutes } from './ProfileRoutes'
+import { GroupsProvider } from '../../contexts/GroupsContext'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -64,14 +65,19 @@ export default function AppRoutes() {
             />
             <Screen
                 name="groups"
-                component={GroupsRoutes}
                 options={{
                     headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <GroupsIcon width={32} height={32} color={color} />
                     ),
                 }}
-            />
+            >
+                {() => (
+                    <GroupsProvider>
+                        <GroupsRoutes />
+                    </GroupsProvider>
+                )}
+            </Screen>
             <Screen
                 name="events"
                 options={{
@@ -82,9 +88,9 @@ export default function AppRoutes() {
                 }}
             >
                 {() => (
-                    <EventProvider>
+                    <EventsProvider>
                         <EventsRoutes />
-                    </EventProvider>
+                    </EventsProvider>
                 )}
             </Screen>
             <Screen

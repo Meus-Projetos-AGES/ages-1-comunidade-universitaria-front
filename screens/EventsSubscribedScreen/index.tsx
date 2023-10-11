@@ -6,11 +6,11 @@ import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
-import { EventContext } from '../../contexts/EventsContext'
+import { EventsContext } from '../../contexts/EventsContext'
 
 export function EventsSubscribedListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
-    const { searchField } = useContext(EventContext)
+    const { searchField } = useContext(EventsContext)
 
     const { data: events, isLoading } = useQuery(
         [Queries.GET_EVENTS, 'subscribed', searchField],

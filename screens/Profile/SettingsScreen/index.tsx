@@ -4,13 +4,12 @@ import { useState } from 'react'
 import { theme } from '../../../theme'
 
 export function SettingsScreen() {
-
     const ConfigSwitch = () => {
-        const [isSwitchOn, setIsSwitchOn] = useState(false);
+        const [isSwitchOn, setIsSwitchOn] = useState(false)
 
         return (
             <View
-                style= {{
+                style={{
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -19,23 +18,28 @@ export function SettingsScreen() {
                     paddingHorizontal: 30,
                 }}
             >
-                <Text 
-                    style= {{
+                <Text
+                    style={{
                         fontFamily: 'sora-semibold',
                         fontSize: 14,
-                        textAlign:'center', 
+                        textAlign: 'center',
                     }}
                 >
                     Permitir notificações
                 </Text>
-                <Switch value={isSwitchOn} onValueChange={(v) => setIsSwitchOn(v)} thumbColor={theme.colors.primary} trackColor={{true: theme.colors.lightBlue}} />
+                <Switch
+                    value={isSwitchOn}
+                    onValueChange={(v) => setIsSwitchOn(v)}
+                    thumbColor={theme.colors.primary}
+                    trackColor={{ true: theme.colors.lightBlue }}
+                />
             </View>
         )
     }
 
     return (
         <View>
-            <ConfigSwitch/>
+            <ConfigSwitch />
         </View>
     )
 }
