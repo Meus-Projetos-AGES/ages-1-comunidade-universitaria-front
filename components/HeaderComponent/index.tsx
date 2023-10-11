@@ -23,6 +23,7 @@ export function HeaderComponent({
         <Header
             style={[
                 {
+                    height: 80,
                     paddingHorizontal: 20,
                     paddingTop: Platform.OS === 'ios' ? 0 : 20,
                     backgroundColor: 'white',
@@ -33,7 +34,15 @@ export function HeaderComponent({
             ]}
             mode="small"
         >
-            <View style={{ alignItems: 'center', flexDirection: 'row' }}>
+            <View
+                style={{
+                    alignItems: 'center',
+                    flexDirection: 'row',
+                    justifyContent: 'center',
+                    paddingVertical: 10,
+                    gap: 50,
+                }}
+            >
                 {canGoBack ? (
                     <IconButton
                         mode="contained-tonal"
@@ -47,8 +56,6 @@ export function HeaderComponent({
                 <Text
                     style={{
                         flex: 1,
-                        height: '100%',
-                        textAlign: canGoBack ? 'center' : 'left',
                         color: colors.primary,
                         fontFamily: 'sora-semibold',
                         fontSize: 24,

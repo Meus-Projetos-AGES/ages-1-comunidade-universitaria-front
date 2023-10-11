@@ -5,7 +5,6 @@ import {
 import { useTheme } from 'react-native-paper'
 import { HeaderComponent } from '../../components/HeaderComponent'
 import { HomeScreen } from '../../screens/HomeScreen'
-import { ProfileScreen } from '../../screens/ProfileScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
 import GroupsRoutes from './GroupsRoutes'
@@ -14,6 +13,7 @@ import { GroupsIcon } from '../../assets/GroupsIcon'
 import { EventsIcon } from '../../assets/EventsIcon'
 import { AccountIcon } from '../../assets/AccountIcon'
 import { EventProvider } from '../../contexts/EventsContext'
+import { ProfileRoutes } from './ProfileRoutes'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -89,9 +89,9 @@ export default function AppRoutes() {
             </Screen>
             <Screen
                 name="profile"
-                component={ProfileScreen}
+                component={ProfileRoutes}
                 options={{
-                    header: () => <HeaderComponent title="Perfil" />,
+                    headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <AccountIcon width={32} height={32} color={color} />
                     ),

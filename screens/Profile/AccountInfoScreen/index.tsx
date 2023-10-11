@@ -1,9 +1,7 @@
 import { View } from 'react-native'
-import { ButtonComponent } from '../../components/ButtonComponent'
+import { Text } from 'react-native-paper'
 
-export function ProfileScreen() {
-    async function handleSignOut() {}
-
+export function AccountInfoScreen() {
     return (
         <View
             style={{
@@ -13,7 +11,7 @@ export function ProfileScreen() {
                 paddingHorizontal: 30,
             }}
         >
-            <ButtonComponent content="Sair" onPress={handleSignOut} />
+            <Text>Não há nada para ver aqui, volte depois</Text>
         </View>
     )
 }

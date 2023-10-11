@@ -42,6 +42,13 @@ export const theme = {
         ...customColors,
         primary: '#0054f7',
         secondary: '#fff',
+        lightBlue: '#d5e3fe',
+        gray400: '#a1a1aa',
+        gray500: '#71717a',
+        gray600: '#52525b',
+        gray700: '#3f3f46',
+        gray800: '#27272a',
+        background: '#fff',
     },
     fonts: configureFonts({ config: fontConfig }),
 }

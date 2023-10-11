@@ -91,7 +91,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                         fontFamily: 'sora-bold',
                     }}
                 >
-                    {event.participants?.[0]}
+                    {event.users?.[0]}
                 </Text>
             </View>
             <View
