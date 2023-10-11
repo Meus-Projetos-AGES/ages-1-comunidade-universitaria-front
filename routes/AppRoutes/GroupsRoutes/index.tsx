@@ -5,11 +5,16 @@ import { HeaderComponent } from '../../../components/HeaderComponent'
 import { CreateGroup } from '../../../screens/CreateGroup'
 import { GroupScreen } from '../../../screens/GroupListScreen'
 import { IGroup } from '../../../shared/IGroup'
+import { View } from 'react-native'
+import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
+import { useContext, useState } from 'react'
+import { EventsContext } from '../../../contexts/EventsContext'
+import { FilterComponent } from '../../../components/FilterComponent'
 
 type GroupsRoutes = {
     groupList: undefined
     groupDetails: undefined
-    CreateGroup: IGroup
+    createGroup: IGroup
 }
 
 export type GroupsNavigatorRoutesProps = NativeStackNavigationProp<GroupsRoutes>
@@ -18,6 +23,9 @@ const { Navigator, Screen } = createNativeStackNavigator<GroupsRoutes>()
 
 export default function GroupsRoutes() {
     const navigation = useNavigation<GroupsNavigatorRoutesProps>()
+    const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
+
+    const { searchField, setSearchField } = useContext(EventsContext)
 
     return (
         <Navigator
@@ -29,18 +37,44 @@ export default function GroupsRoutes() {
                 component={GroupScreen}
                 options={{
                     header: () => (
-                        <HeaderComponent
-                            title="Grupos"
-                            rightButton="add"
-                            navigateRightButton={() =>
-                                navigation.navigate('CreateGroup')
-                            }
-                        />
+                        <View style={{ paddingBottom: 20 }}>
+                            <HeaderComponent title="Grupos" />
+                            <ActionsBarComponent
+                                actionsButtons={[
+                                    {
+                                        name: 'filter',
+                                        navigationFunction: () =>
+                                            setFilterIsOn(!filterIsOn),
+                                    },
+                                    {
+                                        name: 'plus',
+                                        navigationFunction: () =>
+                                            navigation.navigate('createGroup'),
+                                    },
+                                ]}
+                                searchBarOptions={{
+                                    query: searchField,
+                                    onChangeText: (currentQuery: string) =>
+                                        setSearchField(currentQuery),
+                                }}
+                            />
+                            {filterIsOn ? (
+                                <FilterComponent
+                                    tags={[
+                                        {
+                                            content: 'Esporte',
+                                            isSelected: true,
+                                            onPress: () => {},
+                                        },
+                                    ]}
+                                />
+                            ) : null}
+                        </View>
                     ),
                 }}
             />
             <Screen
-                name="CreateGroup"
+                name="createGroup"
                 component={CreateGroup}
                 options={{
                     header: () => (

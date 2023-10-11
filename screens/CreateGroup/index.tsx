@@ -23,12 +23,6 @@ import { Tags } from './components/Tags'
 
 export function CreateGroup() {
     const navigation = useNavigation()
-    // const { colors } = useTheme<typeof theme>()
-    // const [selectedTags, setSelectedTags] = useState([])
-    // const [tagErrorVisible, setTagErrorVisible] = useState(false)
-    // const [groupType, setGroupType] = useState('')
-    // const [groupTypeError, setGroupTypeErrorVisible] = useState(false)
-    // const [checked, setBoxChecked] = useState([])
     const maxDescriptionLength = 500
 
     const {
@@ -51,70 +45,6 @@ export function CreateGroup() {
         resolver: zodResolver(createGroupSchema),
     })
 
-    // const createNewGroup = () => {
-    // const groupData = {
-    //     groupImage: null,
-    //     groupName: data.groupName,
-    //     groupDescription: data.groupDescription,
-    //     groupCommunity: data.groupCommunity,
-    //     groupTags: selectedTags as [string, ...string[]],
-    //     groupType: data.groupType,
-    // }
-    // addGroup(groupData)
-    // console.log(getValues())
-    // }
-
-    //GRUPOS
-    // const groupsTypes = ['Publico', 'Privado', 'Invisivel']
-    // const handleGroupCheck = (group: string) => {
-    //     if (checked.includes(group)) {
-    //         const updatedList = checked.filter((item) => item !== group)
-    //         setBoxChecked(updatedList)
-    //         if (groupType === group) {
-    //             setGroupType('')
-    //             setGroupTypeErrorVisible(true)
-    //         } else {
-    //             setGroupTypeErrorVisible(false)
-    //         }
-    //     } else {
-    //         const updatedList = [...checked, group]
-    //         setBoxChecked(updatedList)
-    //         setGroupType(group)
-    //         setError('groupType', null)
-    //         setGroupTypeErrorVisible(false)
-    //     }
-    //     void trigger('groupType')
-    // }
-
-    // TAGS
-    // const tagTypes = [
-    //     'Comédia',
-    //     'Estudos',
-    //     'Jogos',
-    //     'Exatas',
-    //     'Esportes',
-    //     'Humanas',
-    //     'Artes',
-    //     'Eventos',
-    // ]
-    // const maxSelectedTags = 3
-    // const handleTagCheck = (tag) => {
-    //     const updatedTags = selectedTags.includes(tag)
-    //         ? selectedTags.filter((selectedTag) => selectedTag !== tag)
-    //         : [...selectedTags, tag]
-    //     if (updatedTags.length === 0) {
-    //         setTagErrorVisible(true)
-    //         setSelectedTags(updatedTags)
-    //     } else if (updatedTags.length <= maxSelectedTags) {
-    //         setTagErrorVisible(false)
-    //         const newUpdatedTags = [...updatedTags]
-    //         setSelectedTags(newUpdatedTags)
-    //     } else {
-    //         setTagErrorVisible(true)
-    //     }
-    //     void trigger('groupTags')
-    // }
-
     function dismissKeyboard() {
         Keyboard.dismiss()
     }
@@ -122,7 +52,11 @@ export function CreateGroup() {
     return (
         <TouchableWithoutFeedback onPress={dismissKeyboard}>
             <ScrollView
-                style={{ flex: 1, paddingHorizontal: 20, paddingTop: 20 }}
+                style={{
+                    flex: 1,
+                    paddingHorizontal: 20,
+                    paddingTop: 20,
+                }}
             >
                 <KeyboardAvoidingView>
                     <View>
