@@ -44,7 +44,7 @@ export function EventCardComponent({
         }
 
         return null
-    }, [price])
+    }, [colors.primary, price])
 
     return (
         <Card

@@ -1,9 +1,8 @@
-import { useState } from 'react'
-import { Image, TouchableOpacity } from 'react-native'
 import * as ImagePicker from 'expo-image-picker'
+import { useState } from 'react'
+import { Image, Text, TouchableOpacity } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
-import { Text } from 'react-native'
 
 export function ImagePickerComponent({ label }) {
     const [image, setImage] = useState(null)

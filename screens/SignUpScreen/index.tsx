@@ -9,17 +9,18 @@ import {
     TouchableWithoutFeedback,
     View,
 } from 'react-native'
-import { TextInput } from 'react-native-paper'
+import { TextInput, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
 import { ISignUp } from '../../shared/ICadastroUsuario'
-import { customColors } from '../../theme'
+import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 export function SignUpScreen() {
-    const { loading, signUp } = useContext(AuthContext)
+    const { signUp } = useContext(AuthContext)
+    const { colors } = useTheme<typeof theme>()
     const {
         control,
         getValues,
@@ -59,7 +60,7 @@ export function SignUpScreen() {
                             style={{
                                 fontFamily: 'sora-bold',
                                 fontSize: 14,
-                                color: customColors.gray500,
+                                color: colors.gray500,
                                 paddingBottom: 20,
                             }}
                         >
@@ -203,7 +204,6 @@ export function SignUpScreen() {
                             </View>
                             <View style={{ paddingTop: 30 }}>
                                 <ButtonComponent
-                                    isLoading={loading}
                                     content="Avançar"
                                     onPress={handleSubmit(async () => {
                                         const data = getValues()

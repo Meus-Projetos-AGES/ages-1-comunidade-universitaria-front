@@ -1,8 +1,10 @@
 import { Dimensions, StyleSheet } from 'react-native'
-import { customColors } from '../../theme'
+import { theme } from '../../theme'
 
 const windowWidth = Dimensions.get('window').width
 const windowHeight = Dimensions.get('window').height
+
+const { colors } = theme
 
 export const styles = StyleSheet.create({
     eventPriceWrapperFree: {
@@ -33,7 +35,7 @@ export const styles = StyleSheet.create({
         width: '20%',
         height: '25%',
         borderRadius: 50,
-        backgroundColor: customColors.lightBlue,
+        backgroundColor: colors.lightBlue,
         justifyContent: 'center',
         alignItems: 'center',
     },

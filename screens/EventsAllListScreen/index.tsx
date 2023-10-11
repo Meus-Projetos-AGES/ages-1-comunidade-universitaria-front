@@ -1,18 +1,20 @@
 import { useNavigation } from '@react-navigation/native'
-import { useCallback } from 'react'
+import { useCallback, useContext } from 'react'
 import { FlatList, RefreshControl, View } from 'react-native'
 import { useQuery } from 'react-query'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
+import { EventContext } from '../../contexts/EventsContext'
 
-export function EventsListScreen() {
+export function EventsAllListScreen() {
     const navigation = useNavigation<EventsNavigatorRoutesProps>()
+    const { searchField } = useContext(EventContext)
 
     const { data: events, isLoading } = useQuery(
-        Queries.GET_EVENTS,
-        fetchEvents,
+        [Queries.GET_EVENTS, 'all', searchField],
+        () => fetchEvents(searchField),
         {
             refetchOnWindowFocus: true,
             staleTime: 1000 * 60 * 2, // 2 minutes
@@ -25,7 +27,13 @@ export function EventsListScreen() {
     )
 
     return (
-        <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 30 }}>
+        <View
+            style={{
+                flex: 1,
+                paddingHorizontal: 20,
+                paddingTop: 30,
+            }}
+        >
             <FlatList
                 data={events}
                 refreshControl={

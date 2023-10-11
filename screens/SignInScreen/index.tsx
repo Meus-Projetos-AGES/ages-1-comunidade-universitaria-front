@@ -21,9 +21,9 @@ import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
 
 export function SignInScreen() {
+    const { signIn, loading } = useContext(AuthContext)
     const { colors } = useTheme<typeof theme>()
     const navigation = useNavigation<AuthNavigatorRoutesProps>()
-    const { loading, signIn } = useContext(AuthContext)
     const [checked, setChecked] = useState(false)
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
     const { control, handleSubmit, getValues } = useForm<ILoginRequestDTO>({
@@ -113,12 +113,12 @@ export function SignInScreen() {
                             </View>
                         </View>
                         <ButtonComponent
-                            isLoading={loading}
                             content="Entrar"
                             onPress={handleSubmit(async () => {
                                 const data = getValues()
                                 await signIn(data)
                             })}
+                            isLoading={loading}
                         />
                         <Text
                             style={{

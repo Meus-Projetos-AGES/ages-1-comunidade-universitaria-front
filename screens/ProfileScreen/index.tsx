@@ -1,14 +1,8 @@
 import { View } from 'react-native'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { useContext } from 'react'
-import { AuthContext } from '../../contexts/AuthContext'
 
 export function ProfileScreen() {
-    const { loading, signOut } = useContext(AuthContext)
-
-    async function handleSignOut() {
-        await signOut()
-    }
+    async function handleSignOut() {}
 
     return (
         <View
@@ -19,11 +13,7 @@ export function ProfileScreen() {
                 paddingHorizontal: 30,
             }}
         >
-            <ButtonComponent
-                isLoading={loading}
-                content="Sair"
-                onPress={handleSignOut}
-            />
+            <ButtonComponent content="Sair" onPress={handleSignOut} />
         </View>
     )
 }

@@ -1,16 +1,18 @@
 import dayjs from 'dayjs'
+import customParseFormat from 'dayjs/plugin/customParseFormat'
 import { ICadastroEvento } from '../../shared/ICadastroEvento'
 import { IEvent } from '../../shared/IEvent'
 import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
-import customParseFormat from 'dayjs/plugin/customParseFormat'
 dayjs.extend(customParseFormat)
 /**
  * Busca todos os eventos cadastrados
  */
-export const fetchEvents = async (): Promise<IEvent[]> => {
-    const res = await Api.get<IEvent[]>(eventUrl)
+export const fetchEvents = async (title?: string): Promise<IEvent[]> => {
+    const res = await Api.get<IEvent[]>(
+        `${eventUrl}${title ? `?title=${title}` : ''}`,
+    )
     return res.data
 }
 

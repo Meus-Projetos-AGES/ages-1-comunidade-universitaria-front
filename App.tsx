@@ -1,7 +1,6 @@
 import { StatusBar, View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
-// Expo
 import { useFonts } from 'expo-font'
 
 import { NavigationContainer } from '@react-navigation/native'

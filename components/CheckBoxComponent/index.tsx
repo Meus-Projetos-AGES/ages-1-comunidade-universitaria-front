@@ -1,9 +1,13 @@
-import { StyleProp, Text, TouchableOpacity, View } from 'react-native'
-import { customColors, theme } from '../../theme'
-// import { CheckBox } from '@rneui/themed'
 import { Feather } from '@expo/vector-icons'
-import { ViewStyle } from 'react-native'
+import {
+    StyleProp,
+    Text,
+    TouchableOpacity,
+    View,
+    ViewStyle,
+} from 'react-native'
 import { Checkbox, useTheme } from 'react-native-paper'
+import { theme } from '../../theme'
 
 interface CheckBoxComponentProps {
     label: string
@@ -38,7 +42,7 @@ export function CheckBoxComponent({
                 style={[
                     {
                         fontSize: 14,
-                        color: customColors.gray600,
+                        color: theme.colors.gray600,
                         marginLeft: 0,
                     },
                     labelStyle,

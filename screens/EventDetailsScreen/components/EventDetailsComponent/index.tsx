@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { IconButton } from 'react-native-paper'
+import { IconButton, useTheme } from 'react-native-paper'
 import { IEvent } from '../../../../shared/IEvent'
-import { customColors, theme } from '../../../../theme'
+import { theme } from '../../../../theme'
 import { styles } from '../../styles'
 
 const eventsDateAndHourStyle = {
@@ -12,6 +12,7 @@ const eventsDateAndHourStyle = {
 }
 
 export const EventDetailsComponent = (event: IEvent) => {
+    const { colors } = useTheme<typeof theme>()
     const [isExpanded, setIsExpanded] = useState(false)
 
     const toggleDescription = () => {
@@ -103,7 +104,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                 <IconButton
                     size={20}
                     icon="calendar"
-                    style={{ backgroundColor: customColors.lightBlue }}
+                    style={{ backgroundColor: colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>
@@ -112,7 +113,7 @@ export const EventDetailsComponent = (event: IEvent) => {
                 <IconButton
                     size={20}
                     icon="clock"
-                    style={{ backgroundColor: customColors.lightBlue }}
+                    style={{ backgroundColor: colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
                 <Text style={{ ...eventsDateAndHourStyle }}>
@@ -131,17 +132,19 @@ export const EventDetailsComponent = (event: IEvent) => {
                 <IconButton
                     size={20}
                     icon="map-marker"
-                    style={{ backgroundColor: customColors.lightBlue }}
+                    style={{ backgroundColor: colors.lightBlue }}
                     iconColor={theme.colors.primary}
                 />
-                <Text style={{ ...eventsDateAndHourStyle }}>{event.address}</Text>
+                <Text style={{ ...eventsDateAndHourStyle }}>
+                    {event.address}
+                </Text>
             </View>
             {event.price ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <IconButton
                         size={20}
                         icon="currency-usd"
-                        style={{ backgroundColor: customColors.lightBlue }}
+                        style={{ backgroundColor: colors.lightBlue }}
                         iconColor={theme.colors.primary}
                     />
                     <Text style={{ ...eventsDateAndHourStyle }}>
