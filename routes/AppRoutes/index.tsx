@@ -3,16 +3,17 @@ import {
     createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs'
 import { useTheme } from 'react-native-paper'
-import { AccountIcon } from '../../assets/AccountIcon'
-import { EventsIcon } from '../../assets/EventsIcon'
-import { GroupsIcon } from '../../assets/GroupsIcon'
-import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
-import { GroupScreen } from '../../screens/GroupScreen'
 import { HomeScreen } from '../../screens/HomeScreen'
-import { ProfileScreen } from '../../screens/ProfileScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
+import GroupsRoutes from './GroupsRoutes'
+import { HomeIcon } from '../../assets/HomeIcon'
+import { GroupsIcon } from '../../assets/GroupsIcon'
+import { EventsIcon } from '../../assets/EventsIcon'
+import { AccountIcon } from '../../assets/AccountIcon'
+import { EventProvider } from '../../contexts/EventsContext'
+import { ProfileRoutes } from './ProfileRoutes'
 
 type GeneralAppRoutes = {
     home: undefined
@@ -63,9 +64,9 @@ export default function AppRoutes() {
             />
             <Screen
                 name="groups"
-                component={GroupScreen}
+                component={GroupsRoutes}
                 options={{
-                    header: () => <HeaderComponent title="Grupos" />,
+                    headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <GroupsIcon width={32} height={32} color={color} />
                     ),
@@ -73,19 +74,24 @@ export default function AppRoutes() {
             />
             <Screen
                 name="events"
-                component={EventsRoutes}
                 options={{
                     headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <EventsIcon width={32} height={32} color={color} />
                     ),
                 }}
-            />
+            >
+                {() => (
+                    <EventProvider>
+                        <EventsRoutes />
+                    </EventProvider>
+                )}
+            </Screen>
             <Screen
                 name="profile"
-                component={ProfileScreen}
+                component={ProfileRoutes}
                 options={{
-                    header: () => <HeaderComponent title="Perfil" />,
+                    headerShown: false,
                     tabBarIcon: ({ color }) => (
                         <AccountIcon width={32} height={32} color={color} />
                     ),

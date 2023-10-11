@@ -4,7 +4,7 @@ import { theme } from '../../theme'
 
 interface ButtonComponentProps {
     content: string
-    onPress: () => void
+    onPress: () => any
     mode?: 'text' | 'contained' | 'outlined' | 'elevated' | 'contained-tonal'
     customButtonStyles?: StyleProp<ViewStyle>
     customTextStyles?: StyleProp<TextStyle>

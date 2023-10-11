@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
     Keyboard,
@@ -11,16 +12,15 @@ import {
 import { TextInput, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { useAuth } from '../../hooks/useAuth'
-import { ISignUp } from '../../shared/ISignUp'
+import { AuthContext } from '../../contexts/AuthContext'
+import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
+import { ISignUp } from '../../shared/ICadastroUsuario'
 import { theme } from '../../theme'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 export function SignUpScreen() {
-    const {
-        colors: { gray500 },
-    } = useTheme<typeof theme>()
-    const { loading, signUp } = useAuth()
+    const { signUp } = useContext(AuthContext)
+    const { colors } = useTheme<typeof theme>()
     const {
         control,
         getValues,
@@ -40,10 +40,7 @@ export function SignUpScreen() {
         resolver: zodResolver(signUpSchema),
     })
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-
-    async function handleSignUp() {
-        await signUp(getValues())
-    }
+    const navigator = useNavigation<AuthNavigatorRoutesProps>()
 
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -63,7 +60,7 @@ export function SignUpScreen() {
                             style={{
                                 fontFamily: 'sora-bold',
                                 fontSize: 14,
-                                color: gray500,
+                                color: colors.gray500,
                                 paddingBottom: 20,
                             }}
                         >
@@ -134,6 +131,7 @@ export function SignUpScreen() {
                                             onChangeText={onChange}
                                             value={value}
                                             errorMessage={errors.email?.message}
+                                            autoCapitalize="none"
                                         />
                                     )}
                                 />
@@ -206,9 +204,12 @@ export function SignUpScreen() {
                             </View>
                             <View style={{ paddingTop: 30 }}>
                                 <ButtonComponent
-                                    isLoading={loading}
                                     content="Avançar"
-                                    onPress={handleSubmit(handleSignUp)}
+                                    onPress={handleSubmit(async () => {
+                                        const data = getValues()
+                                        await signUp(data)
+                                        navigator.navigate('interests')
+                                    })}
                                 />
                             </View>
                         </View>

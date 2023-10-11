@@ -1,5 +1,5 @@
 export interface IEvent {
-    id: number
+    eventId: number
     title: string
     description: string
     date: string
@@ -7,7 +7,7 @@ export interface IEvent {
     spot: string
     photoURL: string
     creatorId: number
+    users: string[]
     price?: number
-    participants: string[]
     tags: string[]
 }
