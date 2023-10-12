@@ -1,3 +1,20 @@
+export interface IEventUser {
+  userId: number
+  fullName: string
+  email: string
+  dateOfBirth: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ITags {
+  tagId: number
+  label: string
+  createdAt: string
+  updatedAt: string
+}
+
 export interface IEvent {
   eventId: number
   title: string
@@ -7,7 +24,7 @@ export interface IEvent {
   spot: string
   photoURL: string
   creatorId: number
-  users: string[]
+  users: IEventUser[]
   price?: number
-  tags: string[]
+  tags: ITags[]
 }
