@@ -1,7 +1,7 @@
 {
-    "compilerOptions": {
-        "jsx": "react-jsx"
-    },
-    "extends": "expo/tsconfig.base",
-    "exclude": ["__tests__/**/*-test.ts"]
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "extends": "expo/tsconfig.base",
+  "exclude": ["__tests__/**/*-test.ts"]
 }

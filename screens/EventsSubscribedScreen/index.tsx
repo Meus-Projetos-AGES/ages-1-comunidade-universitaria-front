@@ -9,52 +9,47 @@ import { Queries, queryClient } from '../../services/query'
 import { EventsContext } from '../../contexts/EventsContext'
 
 export function EventsSubscribedListScreen() {
-    const navigation = useNavigation<EventsNavigatorRoutesProps>()
-    const { searchField } = useContext(EventsContext)
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const { searchField } = useContext(EventsContext)
 
-    const { data: events, isLoading } = useQuery(
-        [Queries.GET_EVENTS, 'subscribed', searchField],
-        () => fetchEvents(searchField),
-        {
-            refetchOnWindowFocus: true,
-            staleTime: 1000 * 60 * 2, // 2 minutes
-        },
-    )
+  const { data: events, isLoading } = useQuery(
+    [Queries.GET_EVENTS, 'subscribed', searchField],
+    () => fetchEvents(searchField),
+    {
+      refetchOnWindowFocus: true,
+      staleTime: 1000 * 60 * 2, // 2 minutes
+    },
+  )
 
-    const onRefresh = useCallback(
-        () => void queryClient.invalidateQueries(Queries.GET_EVENTS),
-        [],
-    )
+  const onRefresh = useCallback(
+    () => void queryClient.invalidateQueries(Queries.GET_EVENTS),
+    [],
+  )
 
-    return (
-        <View
-            style={{
-                flex: 1,
-                paddingHorizontal: 20,
-                paddingTop: 30,
-            }}
-        >
-            <FlatList
-                data={events}
-                refreshControl={
-                    <RefreshControl
-                        refreshing={isLoading}
-                        onRefresh={onRefresh}
-                    />
-                }
-                renderItem={({ item }) => (
-                    <EventCardComponent
-                        key={item.eventId}
-                        onPress={() =>
-                            navigation.navigate('eventDetails', events[0])
-                        }
-                        {...item}
-                    />
-                )}
-                ItemSeparatorComponent={() => (
-                    <View style={{ marginVertical: 6 }}></View>
-                )}
-            />
-        </View>
-    )
+  return (
+    <View
+      style={{
+        flex: 1,
+        paddingHorizontal: 20,
+        paddingTop: 30,
+      }}
+    >
+      <FlatList
+        data={events}
+        refreshControl={
+          <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
+        }
+        renderItem={({ item }) => (
+          <EventCardComponent
+            key={item.eventId}
+            onPress={() => navigation.navigate('eventDetails', events[0])}
+            {...item}
+          />
+        )}
+        ItemSeparatorComponent={() => (
+          <View style={{ marginVertical: 6 }}></View>
+        )}
+      />
+    </View>
+  )
 }

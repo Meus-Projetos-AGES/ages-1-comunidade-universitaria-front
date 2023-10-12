@@ -4,12 +4,12 @@
 
 ### Extensões do VsCode recomendadas
 
--   ESLint
--   Prettier
+- ESLint
+- Prettier
 
 ### Ferramentas auxiliares
 
--   [Expo Go][1]
+- [Expo Go][1]
 
 ## Executando a aplicação
 

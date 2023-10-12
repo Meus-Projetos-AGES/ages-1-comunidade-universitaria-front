@@ -7,9 +7,9 @@ import { SignUpScreen } from '../../screens/SignUpScreen'
 import InterestScreen from '../../screens/InterestsScreen'
 
 type AuthRoutes = {
-    signIn: undefined
-    signUp: undefined
-    interests: undefined
+  signIn: undefined
+  signUp: undefined
+  interests: undefined
 }
 
 export type AuthNavigatorRoutesProps = NativeStackNavigationProp<AuthRoutes>
@@ -17,32 +17,29 @@ export type AuthNavigatorRoutesProps = NativeStackNavigationProp<AuthRoutes>
 const { Navigator, Screen } = createNativeStackNavigator<AuthRoutes>()
 
 export default function AuthRoutes() {
-    const navigation = useNavigation<AuthNavigatorRoutesProps>()
+  const navigation = useNavigation<AuthNavigatorRoutesProps>()
 
-    return (
-        <Navigator
-            screenOptions={{ headerShown: true }}
-            initialRouteName="signIn"
-        >
-            <Screen
-                name="signIn"
-                component={SignInScreen}
-                options={{ headerShown: false }}
+  return (
+    <Navigator screenOptions={{ headerShown: true }} initialRouteName="signIn">
+      <Screen
+        name="signIn"
+        component={SignInScreen}
+        options={{ headerShown: false }}
+      />
+      <Screen
+        name="signUp"
+        component={SignUpScreen}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Criar conta"
+              goBackFunction={navigation.goBack}
+              canGoBack
             />
-            <Screen
-                name="signUp"
-                component={SignUpScreen}
-                options={{
-                    header: () => (
-                        <HeaderComponent
-                            title="Criar conta"
-                            goBackFunction={navigation.goBack}
-                            canGoBack
-                        />
-                    ),
-                }}
-            />
-            <Screen name="interests" component={InterestScreen} />
-        </Navigator>
-    )
+          ),
+        }}
+      />
+      <Screen name="interests" component={InterestScreen} />
+    </Navigator>
+  )
 }

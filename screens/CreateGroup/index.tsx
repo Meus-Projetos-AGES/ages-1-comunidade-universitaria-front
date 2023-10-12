@@ -2,13 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigation } from '@react-navigation/native'
 import { Controller, useForm } from 'react-hook-form'
 import {
-    Keyboard,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TouchableWithoutFeedback,
-    View,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TouchableWithoutFeedback,
+  View,
 } from 'react-native'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { ImageComponent } from '../../components/ImageComponent'
@@ -22,184 +22,166 @@ import { GroupType } from './components/GroupType'
 import { Tags } from './components/Tags'
 
 export function CreateGroup() {
-    const navigation = useNavigation()
-    const maxDescriptionLength = 500
+  const navigation = useNavigation()
+  const maxDescriptionLength = 500
 
-    const {
-        control,
-        handleSubmit,
-        getValues,
-        trigger,
-        formState: { errors },
-    } = useForm<ICreateGroup>({
-        defaultValues: {
-            groupImage: '',
-            groupName: '',
-            groupDescription: '',
-            groupCommunity: '',
-            groupTags: [],
-            groupType: '',
-        },
-        mode: 'onChange',
-        reValidateMode: 'onChange',
-        resolver: zodResolver(createGroupSchema),
-    })
+  const {
+    control,
+    handleSubmit,
+    getValues,
+    trigger,
+    formState: { errors },
+  } = useForm<ICreateGroup>({
+    defaultValues: {
+      groupImage: '',
+      groupName: '',
+      groupDescription: '',
+      groupCommunity: '',
+      groupTags: [],
+      groupType: '',
+    },
+    mode: 'onChange',
+    reValidateMode: 'onChange',
+    resolver: zodResolver(createGroupSchema),
+  })
 
-    function dismissKeyboard() {
-        Keyboard.dismiss()
-    }
+  function dismissKeyboard() {
+    Keyboard.dismiss()
+  }
 
-    return (
-        <TouchableWithoutFeedback onPress={dismissKeyboard}>
-            <ScrollView
+  return (
+    <TouchableWithoutFeedback onPress={dismissKeyboard}>
+      <ScrollView
+        style={{
+          flex: 1,
+          paddingHorizontal: 20,
+          paddingTop: 20,
+        }}
+      >
+        <KeyboardAvoidingView>
+          <View>
+            <View>
+              <View
                 style={{
-                    flex: 1,
-                    paddingHorizontal: 20,
-                    paddingTop: 20,
+                  backgroundColor: theme.colors.lightBlue,
+                  borderRadius: 20,
+                  height: 200,
                 }}
-            >
-                <KeyboardAvoidingView>
-                    <View>
-                        <View>
-                            <View
-                                style={{
-                                    backgroundColor: theme.colors.lightBlue,
-                                    borderRadius: 20,
-                                    height: 200,
-                                }}
-                            >
-                                <ImageComponent label="Foto do Grupo" />
-                            </View>
-                            <View style={{ paddingTop: 20 }}>
-                                <Controller
-                                    control={control}
-                                    name="groupName"
-                                    render={({
-                                        field: { onChange, value },
-                                    }) => (
-                                        <InputComponent
-                                            placeholder="Nome do grupo"
-                                            onChangeText={onChange}
-                                            value={value}
-                                            errorMessage={
-                                                errors.groupName?.message
-                                            }
-                                            onBlur={() => {
-                                                void trigger('groupName')
-                                            }}
-                                        />
-                                    )}
-                                />
-                            </View>
-                        </View>
-                        <View style={{ paddingTop: 10 }}>
-                            <Controller
-                                control={control}
-                                name="groupDescription"
-                                render={({ field: { onChange, value } }) => (
-                                    <View>
-                                        <InputComponent
-                                            placeholder="Descrição"
-                                            onChangeText={onChange}
-                                            value={value}
-                                            multiline={true}
-                                            contentStyle={{
-                                                color:
-                                                    value.length >
-                                                    maxDescriptionLength
-                                                        ? theme.colors.error
-                                                        : theme.colors.gray500,
-                                                fontSize: 14,
-                                            }}
-                                            style={{
-                                                height: 100,
-                                                fontSize: 14,
-                                                paddingVertical: 4,
-                                                shadowColor:
-                                                    Platform.OS === 'ios'
-                                                        ? '#00000033'
-                                                        : 'transparent',
-                                                shadowOffset: {
-                                                    width: 0,
-                                                    height: 0,
-                                                },
-                                                shadowOpacity:
-                                                    Platform.OS === 'ios'
-                                                        ? 0.6
-                                                        : null,
-                                                shadowRadius: 2,
-                                            }}
-                                            errorMessage={
-                                                errors.groupDescription?.message
-                                            }
-                                            onChange={() => {
-                                                void trigger('groupDescription')
-                                            }}
-                                        />
-                                        <Text
-                                            style={{
-                                                position: 'absolute',
-                                                top: 90,
-                                                right: 5,
-                                                color:
-                                                    value.length >
-                                                    maxDescriptionLength
-                                                        ? theme.colors.error
-                                                        : '#B5B5B5',
-                                            }}
-                                        >
-                                            {value.length}/
-                                            {maxDescriptionLength}
-                                        </Text>
-                                    </View>
-                                )}
-                            />
-                        </View>
-                        <View style={{ paddingTop: 10 }}>
-                            <Controller
-                                control={control}
-                                name="groupCommunity"
-                                render={({ field: { onChange, value } }) => (
-                                    <InputComponent
-                                        placeholder="Comunidade acadêmica"
-                                        onChangeText={onChange}
-                                        value={value}
-                                        onBlur={() => {
-                                            void trigger('groupCommunity')
-                                        }}
-                                        errorMessage={
-                                            errors.groupCommunity?.message
-                                        }
-                                    />
-                                )}
-                            />
-                        </View>
-                        <Controller
-                            control={control}
-                            name="groupType"
-                            render={() => <GroupType />}
-                        />
-                        <Controller
-                            control={control}
-                            name="groupTags"
-                            render={() => <Tags />}
-                        />
-                        <View style={{ paddingTop: 30 }}>
-                            <ButtonComponent
-                                content="Criar grupo"
-                                onPress={handleSubmit(async () => {
-                                    const data = getValues()
-                                    await postGroup(data)
-                                    await queryClient.invalidateQueries(
-                                        Queries.GET_EVENTS,
-                                    )
-                                    navigation.goBack()
-                                })}
-                            />
-                        </View>
-                    </View>
-                </KeyboardAvoidingView>
-            </ScrollView>
-        </TouchableWithoutFeedback>
-    )
+              >
+                <ImageComponent label="Foto do Grupo" />
+              </View>
+              <View style={{ paddingTop: 20 }}>
+                <Controller
+                  control={control}
+                  name="groupName"
+                  render={({ field: { onChange, value } }) => (
+                    <InputComponent
+                      placeholder="Nome do grupo"
+                      onChangeText={onChange}
+                      value={value}
+                      errorMessage={errors.groupName?.message}
+                      onBlur={() => {
+                        void trigger('groupName')
+                      }}
+                    />
+                  )}
+                />
+              </View>
+            </View>
+            <View style={{ paddingTop: 10 }}>
+              <Controller
+                control={control}
+                name="groupDescription"
+                render={({ field: { onChange, value } }) => (
+                  <View>
+                    <InputComponent
+                      placeholder="Descrição"
+                      onChangeText={onChange}
+                      value={value}
+                      multiline={true}
+                      contentStyle={{
+                        color:
+                          value.length > maxDescriptionLength
+                            ? theme.colors.error
+                            : theme.colors.gray500,
+                        fontSize: 14,
+                      }}
+                      style={{
+                        height: 100,
+                        fontSize: 14,
+                        paddingVertical: 4,
+                        shadowColor:
+                          Platform.OS === 'ios' ? '#00000033' : 'transparent',
+                        shadowOffset: {
+                          width: 0,
+                          height: 0,
+                        },
+                        shadowOpacity: Platform.OS === 'ios' ? 0.6 : null,
+                        shadowRadius: 2,
+                      }}
+                      errorMessage={errors.groupDescription?.message}
+                      onChange={() => {
+                        void trigger('groupDescription')
+                      }}
+                    />
+                    <Text
+                      style={{
+                        position: 'absolute',
+                        top: 90,
+                        right: 5,
+                        color:
+                          value.length > maxDescriptionLength
+                            ? theme.colors.error
+                            : '#B5B5B5',
+                      }}
+                    >
+                      {value.length}/{maxDescriptionLength}
+                    </Text>
+                  </View>
+                )}
+              />
+            </View>
+            <View style={{ paddingTop: 10 }}>
+              <Controller
+                control={control}
+                name="groupCommunity"
+                render={({ field: { onChange, value } }) => (
+                  <InputComponent
+                    placeholder="Comunidade acadêmica"
+                    onChangeText={onChange}
+                    value={value}
+                    onBlur={() => {
+                      void trigger('groupCommunity')
+                    }}
+                    errorMessage={errors.groupCommunity?.message}
+                  />
+                )}
+              />
+            </View>
+            <Controller
+              control={control}
+              name="groupType"
+              render={() => <GroupType />}
+            />
+            <Controller
+              control={control}
+              name="groupTags"
+              render={() => <Tags />}
+            />
+            <View style={{ paddingTop: 30 }}>
+              <ButtonComponent
+                content="Criar grupo"
+                onPress={handleSubmit(async () => {
+                  const data = getValues()
+                  await postGroup(data)
+                  await queryClient.invalidateQueries(Queries.GET_EVENTS)
+                  navigation.goBack()
+                })}
+              />
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </ScrollView>
+    </TouchableWithoutFeedback>
+  )
 }

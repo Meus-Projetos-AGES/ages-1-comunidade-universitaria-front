@@ -1,30 +1,30 @@
 {
-    "expo": {
-        "name": "comunidade-universitaria-front",
-        "slug": "comunidade-universitaria",
-        "version": "1.0.0",
-        "orientation": "portrait",
-        "icon": "./assets/logo.png",
-        "userInterfaceStyle": "light",
-        "splash": {
-            "image": "./assets/splash.png",
-            "resizeMode": "contain",
-            "backgroundColor": "#0054F7"
-        },
-        "assetBundlePatterns": ["**/*"],
-        "ios": {
-            "supportsTablet": true
-        },
-        "android": {
-            "adaptiveIcon": {
-                "foregroundImage": "./assets/logo.png",
-                "backgroundColor": "#ffffff"
-            },
-            "package": "com.ages.comunidadeuniversitaria"
-        },
-        "web": {
-            "favicon": "./assets/logo.png",
-            "bundler": "metro"
-        }
+  "expo": {
+    "name": "comunidade-universitaria-front",
+    "slug": "comunidade-universitaria",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0054F7"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.ages.comunidadeuniversitaria"
+    },
+    "web": {
+      "favicon": "./assets/logo.png",
+      "bundler": "metro"
     }
+  }
 }

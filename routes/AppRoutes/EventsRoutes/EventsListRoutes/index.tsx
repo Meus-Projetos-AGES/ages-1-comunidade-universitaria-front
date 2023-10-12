@@ -6,40 +6,40 @@ import { EventsSubscribedListScreen } from '../../../../screens/EventsSubscribed
 import { theme } from '../../../../theme'
 
 type EventsListRoutes = {
-    eventsAll: undefined
-    eventsSubscribed: undefined
+  eventsAll: undefined
+  eventsSubscribed: undefined
 }
 
 export type EventsListNavigatorRoutesProps =
-    NativeStackNavigationProp<EventsListRoutes>
+  NativeStackNavigationProp<EventsListRoutes>
 
 const { Navigator, Screen } = createMaterialTopTabNavigator<EventsListRoutes>()
 
 export default function EventsListRoutes() {
-    const { colors } = useTheme<typeof theme>()
+  const { colors } = useTheme<typeof theme>()
 
-    return (
-        <Navigator
-            screenOptions={{
-                animationEnabled: true,
-                tabBarLabelStyle: {
-                    fontFamily: 'sora-medium',
-                },
-                tabBarActiveTintColor: colors.primary,
-                tabBarInactiveTintColor: colors.gray400,
-            }}
-            initialRouteName="eventsAll"
-        >
-            <Screen
-                name="eventsAll"
-                options={{ tabBarLabel: 'Todos' }}
-                component={EventsAllListScreen}
-            />
-            <Screen
-                name="eventsSubscribed"
-                options={{ tabBarLabel: 'Inscritos' }}
-                component={EventsSubscribedListScreen}
-            />
-        </Navigator>
-    )
+  return (
+    <Navigator
+      screenOptions={{
+        animationEnabled: true,
+        tabBarLabelStyle: {
+          fontFamily: 'sora-medium',
+        },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.gray400,
+      }}
+      initialRouteName="eventsAll"
+    >
+      <Screen
+        name="eventsAll"
+        options={{ tabBarLabel: 'Todos' }}
+        component={EventsAllListScreen}
+      />
+      <Screen
+        name="eventsSubscribed"
+        options={{ tabBarLabel: 'Inscritos' }}
+        component={EventsSubscribedListScreen}
+      />
+    </Navigator>
+  )
 }

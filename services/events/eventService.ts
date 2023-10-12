@@ -10,10 +10,10 @@ dayjs.extend(customParseFormat)
  * Busca todos os eventos cadastrados
  */
 export const fetchEvents = async (title?: string): Promise<IEvent[]> => {
-    const res = await Api.get<IEvent[]>(
-        `${eventUrl}${title ? `?title=${title}` : ''}`,
-    )
-    return res.data
+  const res = await Api.get<IEvent[]>(
+    `${eventUrl}${title ? `?title=${title}` : ''}`,
+  )
+  return res.data
 }
 
 /**
@@ -21,27 +21,27 @@ export const fetchEvents = async (title?: string): Promise<IEvent[]> => {
  * @param id Id do evento
  */
 export const fetchEventById = async (id: number): Promise<IEvent> => {
-    const res = await Api.get<IEvent>(`${eventUrl}/${id}`)
-    return res.data
+  const res = await Api.get<IEvent>(`${eventUrl}/${id}`)
+  return res.data
 }
 
 export const postEvent = async (
-    cadastroEvento: ICadastroEvento,
+  cadastroEvento: ICadastroEvento,
 ): Promise<IEvent> => {
-    const date = dayjs(
-        `${cadastroEvento.date} ${cadastroEvento.time}`,
-        'DD/MM/YYYY HH:mm',
-    )
+  const date = dayjs(
+    `${cadastroEvento.date} ${cadastroEvento.time}`,
+    'DD/MM/YYYY HH:mm',
+  )
 
-    const event: Partial<IEvent> = {
-        title: cadastroEvento.eventName,
-        description: cadastroEvento.description,
-        date: date.format(),
-        address: cadastroEvento.address,
-        spot: cadastroEvento.spot,
-        photoURL: 'https://picsum.photos/700',
-    }
+  const event: Partial<IEvent> = {
+    title: cadastroEvento.eventName,
+    description: cadastroEvento.description,
+    date: date.format(),
+    address: cadastroEvento.address,
+    spot: cadastroEvento.spot,
+    photoURL: 'https://picsum.photos/700',
+  }
 
-    const res = await Api.post<IEvent>(eventUrl, event)
-    return res.data
+  const res = await Api.post<IEvent>(eventUrl, event)
+  return res.data
 }

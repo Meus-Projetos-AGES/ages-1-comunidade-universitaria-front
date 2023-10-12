@@ -4,7 +4,7 @@ import AuthRoutes from './AuthRoutes'
 import { AuthContext } from '../contexts/AuthContext'
 
 export default function Routes() {
-    const { signed } = useContext(AuthContext)
+  const { signed } = useContext(AuthContext)
 
-    return signed ? <AppRoutes /> : <AuthRoutes />
+  return signed ? <AppRoutes /> : <AuthRoutes />
 }
