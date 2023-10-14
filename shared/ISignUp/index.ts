@@ -1,3 +1,6 @@
+import { IEvent } from '../IEvent'
+import { IGroup } from '../IGroup'
+
 export type SignUpRequestDTO = {
   fullName: string
   email: string
@@ -7,12 +10,15 @@ export type SignUpRequestDTO = {
   // events: ['string']
 }
 
-export type IUser = {
-  dateOfBirth: string
-  email: string
-  fullName: string
-  isActive: boolean
+export interface IUser {
   userId: number
+  fullName: string
+  email: string
+  isActive: boolean
+  events: IEvent[]
+  tags: string[]
+  groups: IGroup[]
+  communities: string[]
 }
 
 export interface TokenType extends IUser {

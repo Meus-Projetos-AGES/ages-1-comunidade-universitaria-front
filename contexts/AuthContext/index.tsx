@@ -22,7 +22,7 @@ interface AuthContextProviderProps {
   token?: string
 }
 
-const AuthContext = createContext<AuthContextDataProps>({
+export const AuthContext = createContext<AuthContextDataProps>({
   loading: false,
   signed: false,
   userData: undefined,
@@ -31,7 +31,10 @@ const AuthContext = createContext<AuthContextDataProps>({
   signUp: () => Promise.reject(),
 })
 
-function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
+export function AuthProvider({
+  children,
+  token: tkn,
+}: AuthContextProviderProps) {
   const [loading, setLoading] = useState<boolean>(false)
   const [token, setToken] = useState<string>(tkn)
   const signed = useMemo(() => Boolean(token), [token])
@@ -128,5 +131,3 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
     </AuthContext.Provider>
   )
 }
-
-export { AuthContext, AuthProvider }

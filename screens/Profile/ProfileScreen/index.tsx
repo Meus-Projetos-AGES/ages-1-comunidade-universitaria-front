@@ -13,7 +13,8 @@ import { TabProfileComponent } from './components/TabProfileComponent'
 export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
-  const { signOut } = useContext(AuthContext)
+  const { userData, signOut } = useContext(AuthContext)
+  const { fullName } = userData
 
   return (
     <View
@@ -34,7 +35,7 @@ export function ProfileScreen() {
               lineHeight: 22,
             }}
           >
-            João Dias
+            {fullName}
           </Text>
           <Text
             style={{
@@ -44,7 +45,7 @@ export function ProfileScreen() {
               lineHeight: 22,
             }}
           >
-            @joao.dias
+            {'@' + fullName.toLowerCase().split(' ')?.join('_')}
           </Text>
         </View>
       </View>
