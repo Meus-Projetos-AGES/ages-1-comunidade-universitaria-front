@@ -91,7 +91,6 @@ export const EventDetailsComponent = (event: IEvent) => {
             fontFamily: 'sora-bold',
           }}
         >
-          {event.users?.[0]}
         </Text>
       </View>
       <View
@@ -160,7 +159,6 @@ export const EventDetailsComponent = (event: IEvent) => {
           fontFamily: 'sora-regular',
         }}
       >
-        {event.tags}
       </Text>
       <View>
         <ScrollView
