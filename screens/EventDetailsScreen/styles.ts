@@ -9,6 +9,7 @@ const {
 } = theme
 export const styles = StyleSheet.create({
   eventPriceWrapperFree: {
+    height: windowHeight * 0.05,
     width: '20%',
     alignItems: 'center',
     justifyContent: 'center',
