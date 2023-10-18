@@ -91,6 +91,7 @@ export const EventDetailsComponent = (event: IEvent) => {
             fontFamily: 'sora-bold',
           }}
         >
+          {/* {event.creatorId} */}
         </Text>
       </View>
       <View
@@ -158,8 +159,7 @@ export const EventDetailsComponent = (event: IEvent) => {
           paddingTop: 16,
           fontFamily: 'sora-regular',
         }}
-      >
-      </Text>
+      ></Text>
       <View>
         <ScrollView
           style={{
