@@ -16,6 +16,8 @@ import { postEvent } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { ICadastroEvento } from '../../shared/ICadastroEvento'
 import { styles } from './style'
+import { ImageComponent } from '../../components/ImageComponent'
+import { Image, TouchableOpacity } from 'react-native'
 
 export function CadastroEvento() {
   const navigation = useNavigation()
@@ -27,6 +29,7 @@ export function CadastroEvento() {
     formState: { errors },
   } = useForm<ICadastroEvento>({
     defaultValues: {
+      eventImage: '',
       eventName: '',
       address: '',
       date: '',
@@ -49,6 +52,8 @@ export function CadastroEvento() {
     <TouchableWithoutFeedback onPress={dismissKeyboard}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <KeyboardAvoidingView>
+          <ImageComponent label="Foto do evento" />
+
           <View style={cadastroEventoContainer}>
             <View style={cadastroEventoForm}>
               <View style={cadastroEventoField}>

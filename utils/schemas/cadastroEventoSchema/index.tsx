@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 export const cadastroEventoSchema = z.object({
+  eventImage: z.string().nonempty('Campo obrigatório').trim(),
   eventName: z
     .string()
     .nonempty('Campo obrigatório')
