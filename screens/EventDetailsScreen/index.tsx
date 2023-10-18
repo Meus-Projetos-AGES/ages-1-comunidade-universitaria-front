@@ -19,7 +19,6 @@ import { fetchEventById } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
-import { styles } from './styles'
 
 // TODO: CHANGE THIS
 const isEventOwner = false
@@ -62,7 +61,13 @@ const EventDetailsScreen = () => {
   return (
     <TouchableWithoutFeedback onPress={dismissKeyboard}>
       <ScrollView
-        style={{ backgroundColor: colors.background }}
+        style={{
+          backgroundColor: colors.background,
+        }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: 'space-between',
+        }}
         refreshControl={
           <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
         }
@@ -71,7 +76,7 @@ const EventDetailsScreen = () => {
           <Image
             style={{
               width: '100%',
-              height: Math.max(Dimensions.get('window').height * 0.15, 200),
+              height: Math.max(Dimensions.get('window').height * 0.1, 200),
             }}
             source={event?.photoURL ? { uri: event.photoURL } : undefined}
           />
@@ -109,44 +114,38 @@ const EventDetailsScreen = () => {
         </View>
         <View
           style={{
-            backgroundColor: colors.background,
+            flex: 1,
             paddingHorizontal: 30,
           }}
         >
           <View style={{ paddingTop: 20 }}>
             <EventDetailsComponent {...event} />
           </View>
-          <View style={{ paddingRight: 70 }}>
-            <View style={styles.informationButtonsWrapper}>
-              <View style={styles.circleStyle}>
-                <IconButton
-                  icon={'thumb-up'}
-                  size={20}
-                  iconColor={colors.primary}
-                  style={{
-                    backgroundColor: colors.lightBlue,
-                  }}
-                  onPress={() => {
-                    console.log('oi')
-                  }}
-                />
-              </View>
-              {isEventOwner ? (
-                <ButtonComponent
-                  content="Editar Informações"
-                  onPress={editEventScreen}
-                  mode={'contained'}
-                />
-              ) : (
-                <ButtonComponent
-                  content={isUserSubscribed ? 'Inscrito' : 'Inscrever-se'}
-                  onPress={() => {
-                    console.log('TODO')
-                  }}
-                  mode={'contained'}
-                />
-              )}
-            </View>
+        </View>
+        <View>
+          <View
+            style={{
+              flex: 1,
+              flexDirection: 'row',
+              paddingHorizontal: 20,
+              alignItems: 'flex-end',
+            }}
+          >
+            {isEventOwner ? (
+              <ButtonComponent
+                content="Editar Informações"
+                onPress={editEventScreen}
+                mode={'contained'}
+              />
+            ) : (
+              <ButtonComponent
+                content={isUserSubscribed ? 'Inscrito' : 'Inscrever-se'}
+                onPress={() => {
+                  console.log('TODO')
+                }}
+                mode={'contained'}
+              />
+            )}
           </View>
         </View>
       </ScrollView>
