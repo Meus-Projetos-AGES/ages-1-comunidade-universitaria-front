@@ -98,6 +98,7 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
 
   useEffect(() => {
     Api.interceptors.request.use((config) => {
+      if (!token) return config
       config.headers.Authorization = `Bearer ${token}`
       return config
     })
