@@ -14,18 +14,25 @@ export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { userData, signOut } = useContext(AuthContext)
-  const { firstName, lastName } = userData
+  const { firstName, lastName, photoURL } = userData
+  const noProfilePicture = '../../../assets/no-profile-picture.png'
 
   return (
     <View
       style={{
         flex: 1,
         paddingHorizontal: 20,
-        paddingTop: 30,
+        paddingTop: 10,
       }}
     >
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Avatar.Image size={64} source={require('../../../assets/logo.png')} />
+        <Avatar.Image
+          size={80}
+          style={{ backgroundColor: 'transparent' }}
+          source={
+            photoURL !== null ? { uri: photoURL } : require(noProfilePicture)
+          }
+        />
         <View style={{ justifyContent: 'center', alignItems: 'center' }}>
           <Text
             style={{

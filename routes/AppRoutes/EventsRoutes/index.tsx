@@ -6,11 +6,11 @@ import { View } from 'react-native'
 import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { FilterComponent } from '../../../components/FilterComponent'
 import { HeaderComponent } from '../../../components/HeaderComponent'
+import { EventsContext } from '../../../contexts/EventsContext'
 import { CadastroEvento } from '../../../screens/CadastroEvento'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { IEvent } from '../../../shared/IEvent'
 import EventsListRoutes from './EventsListRoutes'
-import { EventsContext } from '../../../contexts/EventsContext'
 
 export type EventsRoutes = {
   eventList: undefined
@@ -25,7 +25,6 @@ const { Navigator, Screen } = createNativeStackNavigator<EventsRoutes>()
 export default function EventsRoutes() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
-
   const { searchField, setSearchField } = useContext(EventsContext)
 
   return (
