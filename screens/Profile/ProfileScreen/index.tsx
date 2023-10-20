@@ -14,7 +14,7 @@ export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { userData, signOut } = useContext(AuthContext)
-  const { fullName } = userData
+  const { firstName, lastName } = userData
 
   return (
     <View
@@ -35,7 +35,7 @@ export function ProfileScreen() {
               lineHeight: 22,
             }}
           >
-            {fullName}
+            {firstName + ' ' + lastName}
           </Text>
           <Text
             style={{
@@ -45,7 +45,7 @@ export function ProfileScreen() {
               lineHeight: 22,
             }}
           >
-            {'@' + fullName.toLowerCase().split(' ')?.join('_')}
+            {'@' + firstName.toLowerCase() + '.' + lastName.toLowerCase()}
           </Text>
         </View>
       </View>

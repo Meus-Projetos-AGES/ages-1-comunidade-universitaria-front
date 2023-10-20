@@ -12,9 +12,12 @@ export type SignUpRequestDTO = {
 
 export interface IUser {
   userId: number
-  fullName: string
+  firstName: string
+  lastName: string
+  userName: string
   email: string
   isActive: boolean
+  photoURL: string | null
   events: IEvent[]
   tags: string[]
   groups: IGroup[]

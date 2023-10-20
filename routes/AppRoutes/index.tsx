@@ -32,7 +32,7 @@ const { Navigator, Screen } = createBottomTabNavigator<GeneralAppRoutes>()
 export default function AppRoutes() {
   const { colors } = useTheme<typeof theme>()
   const { userData } = useContext(AuthContext)
-  const { fullName } = userData
+  const { firstName } = userData
 
   return (
     <Navigator
@@ -59,7 +59,7 @@ export default function AppRoutes() {
         name="home"
         component={HomeScreen}
         options={{
-          header: () => <HeaderComponent title={'Olá, ' + fullName} />,
+          header: () => <HeaderComponent title={'Olá, ' + firstName} />,
           tabBarIcon: ({ color }) => (
             <HomeIcon width={32} height={32} color={color} />
           ),
