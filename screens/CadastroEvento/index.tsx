@@ -41,6 +41,8 @@ export function CadastroEvento() {
   const { cadastroEventoContainer, cadastroEventoForm, cadastroEventoField } =
     styles
 
+  const [loading, setLoading] = useState(false)
+
   function dismissKeyboard() {
     Keyboard.dismiss()
   }
@@ -184,11 +186,14 @@ export function CadastroEvento() {
               <ButtonComponent
                 content="Concluir"
                 onPress={handleSubmit(async () => {
+                  setLoading(true)
                   const data = getValues()
                   await postEvent(data)
                   await queryClient.invalidateQueries(Queries.GET_EVENTS)
                   navigation.goBack()
+                  setLoading(false)
                 })}
+                isLoading={loading}
               />
             </View>
           </View>
