@@ -190,8 +190,8 @@ export function CadastroEvento() {
                   const data = getValues()
                   await postEvent(data)
                   await queryClient.invalidateQueries(Queries.GET_EVENTS)
-                  navigation.goBack()
                   setLoading(false)
+                  navigation.goBack()
                 })}
                 isLoading={loading}
               />
