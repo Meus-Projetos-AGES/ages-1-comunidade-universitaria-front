@@ -186,12 +186,18 @@ export function CadastroEvento() {
               <ButtonComponent
                 content="Concluir"
                 onPress={handleSubmit(async () => {
-                  setLoading(true)
-                  const data = getValues()
-                  await postEvent(data)
-                  await queryClient.invalidateQueries(Queries.GET_EVENTS)
-                  setLoading(false)
-                  navigation.goBack()
+                  try {
+                    setLoading(true)
+                    const data = getValues()
+                    await postEvent(data)
+                    await queryClient.invalidateQueries(Queries.GET_EVENTS)
+                    navigation.goBack()
+                  } catch (error) {
+                    console.log(error)
+                    throw error
+                  } finally {
+                    setLoading(false)
+                  }
                 })}
                 isLoading={loading}
               />
