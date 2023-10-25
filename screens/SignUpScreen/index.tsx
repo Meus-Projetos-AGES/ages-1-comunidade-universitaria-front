@@ -5,7 +5,6 @@ import { Controller, useForm } from 'react-hook-form'
 import {
   Keyboard,
   ScrollView,
-  Text,
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
@@ -53,19 +52,9 @@ export function SignUpScreen() {
             style={{
               flex: 1,
               paddingHorizontal: 30,
-              paddingTop: 50,
+              paddingTop: 20,
             }}
           >
-            <Text
-              style={{
-                fontFamily: 'sora-bold',
-                fontSize: 14,
-                color: colors.gray500,
-                paddingBottom: 20,
-              }}
-            >
-              Dados Pessoais
-            </Text>
             <View style={{ flex: 1, gap: 6 }}>
               <View style={{ width: '100%' }}>
                 <Controller
