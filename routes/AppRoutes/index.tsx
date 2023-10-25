@@ -18,6 +18,7 @@ import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
 import GroupsRoutes from './GroupsRoutes'
 import { ProfileRoutes } from './ProfileRoutes'
+import { ModalSubscribeComponent } from '../../screens/EventDetailsScreen/components/ModalSubscribeComponent' //Adicionado para facilitar o desenvolvimento
 
 type GeneralAppRoutes = {
   home: undefined
@@ -58,7 +59,7 @@ export default function AppRoutes() {
     >
       <Screen
         name="home"
-        component={HomeScreen}
+        component={ModalSubscribeComponent} //Adicionado para facilitar o desenvolviemnto do modal 
         options={{
           header: () => <HeaderComponent title={'Olá, ' + firstName} />,
           tabBarIcon: ({ color }) => (

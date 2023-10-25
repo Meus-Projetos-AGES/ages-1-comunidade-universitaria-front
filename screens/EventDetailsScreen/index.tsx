@@ -19,6 +19,7 @@ import { fetchEventById } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
+import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 
 // TODO: CHANGE THIS
 const isEventOwner = false
@@ -132,7 +133,8 @@ const EventDetailsScreen = () => {
               alignItems: 'flex-end',
             }}
           >
-            {isEventOwner ? (
+            <ModalSubscribeComponent/>
+            {/* {isEventOwner ? (
               <ButtonComponent
                 content="Editar Informações"
                 onPress={editEventScreen}
@@ -146,7 +148,7 @@ const EventDetailsScreen = () => {
                 }}
                 mode={'contained'}
               />
-            )}
+            )} */}
           </View>
         </View>
       </ScrollView>
