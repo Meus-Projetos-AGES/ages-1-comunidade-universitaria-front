@@ -14,7 +14,7 @@ export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { userData, signOut } = useContext(AuthContext)
-  const { firstName, lastName, photoURL } = userData
+  const { firstName, lastName, photoURL, userName } = userData
   const noProfilePicture = '../../../assets/no-profile-picture.png'
 
   return (
@@ -52,7 +52,7 @@ export function ProfileScreen() {
               lineHeight: 22,
             }}
           >
-            {'@' + firstName.toLowerCase() + '.' + lastName.toLowerCase()}
+            {'@' + userName}
           </Text>
         </View>
       </View>
