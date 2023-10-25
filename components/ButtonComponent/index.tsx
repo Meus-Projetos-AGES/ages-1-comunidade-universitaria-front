@@ -9,6 +9,7 @@ interface ButtonComponentProps {
   customButtonStyles?: StyleProp<ViewStyle>
   customTextStyles?: StyleProp<TextStyle>
   isLoading?: boolean
+  disabled?: boolean
 }
 
 export function ButtonComponent({
@@ -18,6 +19,7 @@ export function ButtonComponent({
   customButtonStyles,
   customTextStyles,
   isLoading = false,
+  disabled = false,
 }: ButtonComponentProps) {
   const { colors } = useTheme<typeof theme>()
 
@@ -35,6 +37,7 @@ export function ButtonComponent({
       mode={mode}
       onPress={onPress}
       loading={isLoading}
+      disabled={disabled}
     >
       <Text
         style={[
