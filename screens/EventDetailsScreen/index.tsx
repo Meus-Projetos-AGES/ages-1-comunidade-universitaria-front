@@ -1,5 +1,5 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import {
   Dimensions,
   Image,
@@ -10,7 +10,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
-import { IconButton, useTheme } from 'react-native-paper'
+import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
@@ -26,6 +26,9 @@ const isEventOwner = false
 const isUserSubscribed = false
 
 const EventDetailsScreen = () => {
+  const [visible, setVisible] = useState(false);
+  const showModal = () => setVisible(true);
+  const hideModal = () => setVisible(false);
   const { colors } = useTheme<typeof theme>()
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
@@ -74,6 +77,9 @@ const EventDetailsScreen = () => {
           <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
         }
       >
+        <Portal>
+          <ModalSubscribeComponent visible={visible} hideModal={hideModal} />
+        </Portal>
         <View>
           <Image
             style={{
@@ -117,14 +123,12 @@ const EventDetailsScreen = () => {
         <View
           style={{
             flex: 1,
+            paddingTop: 20,
             paddingHorizontal: 30,
           }}
         >
-          <View style={{ paddingTop: 20 }}>
-            <EventDetailsComponent {...event} />
-          </View>
+          <EventDetailsComponent {...event} />
         </View>
-        <View>
           <View
             style={{
               flex: 1,
@@ -133,8 +137,7 @@ const EventDetailsScreen = () => {
               alignItems: 'flex-end',
             }}
           >
-            <ModalSubscribeComponent/>
-            {/* {isEventOwner ? (
+            {isEventOwner ? (
               <ButtonComponent
                 content="Editar Informações"
                 onPress={editEventScreen}
@@ -143,14 +146,11 @@ const EventDetailsScreen = () => {
             ) : (
               <ButtonComponent
                 content={isUserSubscribed ? 'Inscrito' : 'Inscrever-se'}
-                onPress={() => {
-                  console.log('TODO')
-                }}
+                onPress={showModal}
                 mode={'contained'}
               />
-            )} */}
+            )}
           </View>
-        </View>
       </ScrollView>
     </TouchableWithoutFeedback>
   )
