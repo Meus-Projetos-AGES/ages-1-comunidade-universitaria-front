@@ -1,6 +1,5 @@
-import { ISignUp } from '../../shared/ICadastroUsuario'
 import { ILoginRequestDTO, ILoginResponseDTO } from '../../shared/ILogin'
-import { SignUpRequestDTO } from '../../shared/ISignUp'
+import { ISignUpRequestDTO } from '../../shared/ISignUp'
 import Api from '../api'
 
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
@@ -30,15 +29,10 @@ export const postLogin = async (email: string, password: string) => {
   return response.data
 }
 
-export const postUser = async (newUser: ISignUp) => {
-  const user: Partial<SignUpRequestDTO> = {
-    fullName: `${newUser.name.trim()} ${newUser.lastName.trim()}`,
-    // college: newUser.college,
-    email: newUser.email,
-    password: newUser.password,
-    // TODO: Remover quando o MR do Rafael for aprovado
-    dateOfBirth: new Date().toISOString(),
+export const postUser = async (newUser: ISignUpRequestDTO) => {
+  const user: Partial<ISignUpRequestDTO> = {
+    ...newUser,
   }
-  const response = await Api.post<ISignUp>(usersUrl, user)
+  const response = await Api.post<ISignUpRequestDTO>(usersUrl, user)
   return response.data
 }

@@ -1,19 +1,20 @@
 import { ReactNode, createContext, useEffect, useMemo, useState } from 'react'
 import Api from '../../services/api'
 import { postLogin, postUser } from '../../services/users/userService'
-import { ISignUp } from '../../shared/ICadastroUsuario'
 import { ILoginRequestDTO } from '../../shared/ILogin'
+import { IUser } from '../../shared/IUser'
 import { parseJwt } from '../../utils/token'
 // Storage
 // import AsyncStorage from '@react-native-async-storage/async-storage'
-import { TokenType } from '../../shared/ISignUp'
+import { ISignUpRequestDTO } from '../../shared/ISignUp'
+import { TokenType } from '../../shared/IUser'
 
 interface AuthContextDataProps {
   loading: boolean
   signed: boolean
   userData?: TokenType
   signIn: ({ email, password }: ILoginRequestDTO) => Promise<any> // TODO:
-  signUp: (user: Partial<ISignUp>) => Promise<any> // TODO:
+  signUp: (user: Partial<IUser>) => Promise<ISignUpRequestDTO>
   signOut: () => void | Promise<void>
 }
 
@@ -37,6 +38,7 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
   const signed = useMemo(() => Boolean(token), [token])
 
   const userData = useMemo(() => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return parseJwt(token)
   }, [token])
 
@@ -59,22 +61,30 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
   }
 
   async function signUp({
-    name,
+    firstName,
     lastName,
-    college,
     email,
-    password,
-    confirmPassword,
-  }: ISignUp) {
+    isActive = true,
+    userName,
+    communities,
+    description,
+    groups = [],
+    tags,
+    photoURL = null,
+  }: ISignUpRequestDTO) {
     try {
       setLoading(true)
       const resp = await postUser({
-        name,
+        firstName,
         lastName,
-        college,
         email,
-        password,
-        confirmPassword,
+        userName,
+        isActive,
+        description,
+        photoURL,
+        communities,
+        groups,
+        tags,
       })
       // await signIn({ email, password })
       // TODO: Toast "Usuario criado com sucesso"
@@ -111,7 +121,6 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
 
       return response
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token])
 
   return (
@@ -131,3 +140,4 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
 }
 
 export { AuthContext, AuthProvider }
+
