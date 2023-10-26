@@ -14,7 +14,7 @@ export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { userData, signOut } = useContext(AuthContext)
-  const { firstName, lastName, photoURL, userName } = userData
+  const { firstName, lastName, photoURL, userName, description } = userData
   const noProfilePicture = '../../../assets/no-profile-picture.png'
 
   return (
@@ -56,7 +56,7 @@ export function ProfileScreen() {
           </Text>
         </View>
       </View>
-      <View style={{ paddingVertical: 30 }}>
+      <View style={{ paddingVertical: description ? 30 : 10 }}>
         <Text
           style={{
             fontFamily: 'sora-semibold',
@@ -64,8 +64,7 @@ export function ProfileScreen() {
             color: colors.gray700,
           }}
         >
-          It is a long established fact that a reader will be distracted by the
-          readable content of a page when looking at its layout.
+          {description}
         </Text>
       </View>
       <View style={{ flexDirection: 'row', paddingVertical: 10 }}>

@@ -16,8 +16,9 @@ export interface IUser {
   lastName: string
   userName: string
   email: string
+  description?: string
   isActive: boolean
-  photoURL: string | null
+  photoURL?: string
   events: IEvent[]
   tags: string[]
   groups: IGroup[]
