@@ -1,4 +1,4 @@
-import { StatusBar, View } from 'react-native'
+import { View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
 import { useFonts } from 'expo-font'
@@ -10,6 +10,7 @@ import { navigationTheme, theme } from './theme'
 
 // React Query
 import { QueryClientProvider } from 'react-query'
+import { TagsProvider } from './contexts/TagsContext'
 import { queryClient } from './services/query'
 
 export default function App() {
@@ -27,12 +28,13 @@ export default function App() {
   return (
     <NavigationContainer theme={navigationTheme}>
       <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <PaperProvider theme={theme}>
-            <StatusBar barStyle="dark-content" backgroundColor="transparent" />
-            <Routes />
-          </PaperProvider>
-        </AuthProvider>
+        <TagsProvider>
+          <AuthProvider>
+            <PaperProvider theme={theme}>
+              <Routes />
+            </PaperProvider>
+          </AuthProvider>
+        </TagsProvider>
       </QueryClientProvider>
     </NavigationContainer>
   )

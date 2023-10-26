@@ -1,5 +1,6 @@
 import { IEvent } from '../IEvent'
 import { IGroup } from '../IGroup'
+import { ITag } from '../ITag'
 
 export interface IUser {
   userId: number
@@ -7,13 +8,13 @@ export interface IUser {
   lastName: string
   email: string
   userName: string
+  communities: string[]
   description?: string
   isActive: boolean
   photoURL?: string
   events: IEvent[]
-  tags: string[]
+  tags: ITag[]
   groups: IGroup[]
-  communities: string[]
 }
 
 export interface TokenType extends IUser {

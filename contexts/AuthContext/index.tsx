@@ -14,7 +14,7 @@ interface AuthContextDataProps {
   signed: boolean
   userData?: TokenType
   signIn: ({ email, password }: ILoginRequestDTO) => Promise<any> // TODO:
-  signUp: (user: Partial<IUser>) => Promise<ISignUpRequestDTO>
+  signUp: (user: IUser) => Promise<ISignUpRequestDTO>
   signOut: () => void | Promise<void>
 }
 
@@ -68,8 +68,6 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
     userName,
     communities,
     description,
-    groups = [],
-    tags,
     photoURL = null,
   }: ISignUpRequestDTO) {
     try {
@@ -83,10 +81,8 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
         description,
         photoURL,
         communities,
-        groups,
-        tags,
       })
-      // await signIn({ email, password })
+      await signIn({ email, password: '' })
       // TODO: Toast "Usuario criado com sucesso"
 
       return resp
@@ -140,3 +136,4 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
 }
 
 export { AuthContext, AuthProvider }
+

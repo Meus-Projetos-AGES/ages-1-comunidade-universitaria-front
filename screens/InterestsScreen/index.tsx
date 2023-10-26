@@ -1,30 +1,38 @@
+import { useContext } from 'react'
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 import { Text, View } from 'react-native'
 import { useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { TagComponent } from '../../components/TagComponent'
+import { TagsContext } from '../../contexts/TagsContext'
 import { IInterests } from '../../shared/IInterests'
 import { theme } from '../../theme'
 
 export default function InterestScreen() {
   const { colors } = useTheme<typeof theme>()
-  // const { tags } = useContext(TagsContext)
-  const { control, watch } = useFormContext<IInterests>()
+  const { tags } = useContext(TagsContext)
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useFormContext<IInterests>()
   const { fields, append, remove } = useFieldArray<IInterests>({
     control,
     name: 'tags',
   })
 
-  // console.log(watch('tags'))
-
   return (
-    <View style={{ width: '100%', height: '100%', backgroundColor: 'white' }}>
+    <View
+      style={{
+        flex: 1,
+        paddingVertical: 40,
+      }}
+    >
       <View style={{ flex: 1, paddingHorizontal: 30 }}>
         <Text
           style={{
             fontFamily: 'sora-bold',
             fontSize: 28,
-            paddingTop: 48,
             paddingBottom: 20,
             color: colors.primary,
           }}
@@ -35,11 +43,19 @@ export default function InterestScreen() {
           style={{
             fontFamily: 'sora-regular',
             fontSize: 16,
-            paddingBottom: 40,
             color: '#808080',
           }}
         >
           Obtenha recomendações mais interessantes
+        </Text>
+        <Text
+          style={{
+            paddingVertical: 30,
+            color: colors.error,
+            fontFamily: 'sora-medium',
+          }}
+        >
+          {errors.tags?.message}
         </Text>
         <View
           style={{
@@ -48,27 +64,41 @@ export default function InterestScreen() {
             gap: 10,
           }}
         >
-          {/* {tags.map(({ label, tagId }, index) => (
-            <Controller
-              key={tagId}
-              control={control}
-              name={`tags.${index}`}
-              render={({ field: { value } }) => (
-                <TagComponent content={label} isSelected onPress={() => {}} />
-              )}
-            />
-          ))} */}
           <Controller
             control={control}
-            name={`tags.0`}
-            render={({ field: { value } }) => (
-              <TagComponent content="Comédia" isSelected onPress={() => {}} />
+            name="tags"
+            render={() => (
+              <>
+                {tags?.map(({ tagId, label }) => (
+                  <TagComponent
+                    key={tagId}
+                    content={label}
+                    onPress={
+                      // eslint-disable-next-line no-extra-boolean-cast
+                      !!fields.find((tagAux) => tagAux?.tagId === tagId)
+                        ? () =>
+                            remove(
+                              fields.findIndex(
+                                (tagAux) => tagAux.tagId === tagId,
+                              ),
+                            )
+                        : () => append({ tagId, label })
+                    }
+                    isSelected={
+                      !!fields.find((tagAux) => tagAux?.tagId === tagId)
+                    }
+                  />
+                ))}
+              </>
             )}
           />
         </View>
       </View>
-      <View style={{ paddingBottom: 40, paddingHorizontal: 30 }}>
-        <ButtonComponent content="Começar" onPress={() => {}} />
+      <View style={{ paddingHorizontal: 30 }}>
+        <ButtonComponent
+          content="Começar"
+          onPress={handleSubmit(() => console.log('ola'))}
+        />
       </View>
     </View>
   )

@@ -3,18 +3,18 @@ import {
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs'
 import { useTheme } from 'react-native-paper'
+import { AccountIcon } from '../../assets/AccountIcon'
+import { EventsIcon } from '../../assets/EventsIcon'
+import { GroupsIcon } from '../../assets/GroupsIcon'
+import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
+import { EventsProvider } from '../../contexts/EventsContext'
+import { GroupsProvider } from '../../contexts/GroupsContext'
 import { HomeScreen } from '../../screens/HomeScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
 import GroupsRoutes from './GroupsRoutes'
-import { HomeIcon } from '../../assets/HomeIcon'
-import { GroupsIcon } from '../../assets/GroupsIcon'
-import { EventsIcon } from '../../assets/EventsIcon'
-import { AccountIcon } from '../../assets/AccountIcon'
-import { EventsProvider } from '../../contexts/EventsContext'
 import { ProfileRoutes } from './ProfileRoutes'
-import { GroupsProvider } from '../../contexts/GroupsContext'
 
 type GeneralAppRoutes = {
   home: undefined

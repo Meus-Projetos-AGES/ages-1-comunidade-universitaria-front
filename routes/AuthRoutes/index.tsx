@@ -4,17 +4,15 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { FormProvider, useForm } from 'react-hook-form'
 import { HeaderComponent } from '../../components/HeaderComponent'
-import InterestScreen from '../../screens/InterestsScreen'
 import { SignInScreen } from '../../screens/SignInScreen'
 import { SignUpScreen } from '../../screens/SignUpScreen'
+import { IInterests } from '../../shared/IInterests'
 import { ISignUp } from '../../shared/ISignUp'
-import { interestsSchema } from '../../utils/schemas/interestsSchema'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 type AuthRoutes = {
   signIn: undefined
   signUp: undefined
-  interests: undefined
 }
 
 export type AuthNavigatorRoutesProps = NativeStackNavigationProp<AuthRoutes>
@@ -23,15 +21,11 @@ const { Navigator, Screen } = createNativeStackNavigator<AuthRoutes>()
 
 export default function AuthRoutes() {
   const navigation = useNavigation<AuthNavigatorRoutesProps>()
-  const methods = useForm<ISignUp>({
+  const methods = useForm<ISignUp & IInterests>({
     mode: 'onBlur',
     reValidateMode: 'onChange',
-    resolver: zodResolver(
-      navigation.getState()?.index === 1 ? signUpSchema : interestsSchema,
-    ),
+    resolver: zodResolver(signUpSchema),
   })
-
-  console.log(methods.watch())
 
   return (
     <FormProvider {...methods}>
@@ -57,7 +51,6 @@ export default function AuthRoutes() {
             ),
           }}
         />
-        <Screen name="interests" component={InterestScreen} />
       </Navigator>
     </FormProvider>
   )
