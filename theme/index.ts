@@ -1,9 +1,12 @@
+import {
+  DefaultTheme as defaultNavigationTheme,
+  Theme,
+} from '@react-navigation/native'
 import { Platform } from 'react-native'
 import {
-  MD3LightTheme as DefaultTheme,
   configureFonts,
+  MD3LightTheme as DefaultTheme,
 } from 'react-native-paper'
-import { NavigationTheme } from 'react-native-paper/lib/typescript/types'
 
 const fontConfig = {
   fontFamily: Platform.select({
@@ -23,15 +26,12 @@ const customColors = {
   background: '#fff',
 }
 
-export const navigationTheme: NavigationTheme = {
-  dark: false,
+export const navigationTheme: Theme = {
+  ...defaultNavigationTheme,
   colors: {
-    primary: '#0054f7',
+    ...defaultNavigationTheme.colors,
     background: '#fff',
-    card: '#fff',
-    text: '#000',
     border: '#fff',
-    notification: '#fff',
   },
 }
 

@@ -17,7 +17,6 @@ export const signUpSchema = z
       .string({ required_error: 'Campo obrigatório' })
       .min(6, 'Sua senha deve ter pelo menos 6 caracteres'),
     confirmPassword: z.string({ required_error: 'Campo obrigatório' }),
-    tags: z.string({ required_error: 'Campo obrigatório' }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'As senha não conferem',

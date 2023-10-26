@@ -1,13 +1,21 @@
-import React, { useState } from 'react'
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 import { Text, View } from 'react-native'
+import { useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { TagComponent } from '../../components/TagComponent'
+import { IInterests } from '../../shared/IInterests'
 import { theme } from '../../theme'
 
 export default function InterestScreen() {
-  const { colors } = theme
+  const { colors } = useTheme<typeof theme>()
+  // const { tags } = useContext(TagsContext)
+  const { control, watch } = useFormContext<IInterests>()
+  const { fields, append, remove } = useFieldArray<IInterests>({
+    control,
+    name: 'tags',
+  })
 
-  const [isSelected, setIsSelected] = useState<boolean>(false)
+  // console.log(watch('tags'))
 
   return (
     <View style={{ width: '100%', height: '100%', backgroundColor: 'white' }}>
@@ -40,45 +48,22 @@ export default function InterestScreen() {
             gap: 10,
           }}
         >
-          <TagComponent
-            content="Comédia"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Estudos"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Jogos"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Exatas"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Esportes"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Artes"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Eventos"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
-          />
-          <TagComponent
-            content="Humanas"
-            isSelected={isSelected}
-            onPress={() => setIsSelected(!isSelected)}
+          {/* {tags.map(({ label, tagId }, index) => (
+            <Controller
+              key={tagId}
+              control={control}
+              name={`tags.${index}`}
+              render={({ field: { value } }) => (
+                <TagComponent content={label} isSelected onPress={() => {}} />
+              )}
+            />
+          ))} */}
+          <Controller
+            control={control}
+            name={`tags.0`}
+            render={({ field: { value } }) => (
+              <TagComponent content="Comédia" isSelected onPress={() => {}} />
+            )}
           />
         </View>
       </View>

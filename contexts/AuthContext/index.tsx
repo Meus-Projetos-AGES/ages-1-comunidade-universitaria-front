@@ -140,4 +140,3 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
 }
 
 export { AuthContext, AuthProvider }
-

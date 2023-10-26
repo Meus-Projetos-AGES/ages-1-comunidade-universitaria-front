@@ -8,6 +8,7 @@ import InterestScreen from '../../screens/InterestsScreen'
 import { SignInScreen } from '../../screens/SignInScreen'
 import { SignUpScreen } from '../../screens/SignUpScreen'
 import { ISignUp } from '../../shared/ISignUp'
+import { interestsSchema } from '../../utils/schemas/interestsSchema'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
 type AuthRoutes = {
@@ -25,7 +26,9 @@ export default function AuthRoutes() {
   const methods = useForm<ISignUp>({
     mode: 'onBlur',
     reValidateMode: 'onChange',
-    resolver: zodResolver(signUpSchema),
+    resolver: zodResolver(
+      navigation.getState()?.index === 1 ? signUpSchema : interestsSchema,
+    ),
   })
 
   console.log(methods.watch())

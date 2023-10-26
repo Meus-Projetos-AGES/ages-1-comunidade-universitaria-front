@@ -74,7 +74,7 @@ export function SignUpScreen() {
                       placeholder="Nome de usuário"
                       onChangeText={onChange}
                       value={value}
-                      errorMessage={errors.lastName?.message}
+                      errorMessage={errors.userName?.message}
                     />
                   )}
                 />

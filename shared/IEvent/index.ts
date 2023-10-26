@@ -1,16 +1,11 @@
+import { ITag } from '../ITag'
+
 export interface IEventUser {
   userId: number
   fullName: string
   email: string
   dateOfBirth: string
   isActive: boolean
-  createdAt: string
-  updatedAt: string
-}
-
-export interface ITags {
-  tagId: number
-  label: string
   createdAt: string
   updatedAt: string
 }
@@ -26,5 +21,5 @@ export interface IEvent {
   creatorId: number
   users: IEventUser[]
   price?: number
-  tags: ITags[]
+  tags: ITag[]
 }
