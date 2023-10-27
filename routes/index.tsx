@@ -10,7 +10,11 @@ export default function Routes() {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <StatusBar animated={true} barStyle="dark-content" />
+      <StatusBar
+        animated={true}
+        barStyle="dark-content"
+        backgroundColor="transparent"
+      />
       {signed && userData.tags?.length === 0 ? (
         <SignUpRoutes />
       ) : signed && userData.tags?.length > 0 ? (

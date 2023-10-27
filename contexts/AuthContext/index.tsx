@@ -1,21 +1,25 @@
 import { ReactNode, createContext, useEffect, useMemo, useState } from 'react'
 import Api from '../../services/api'
-import { postLogin, postUser } from '../../services/users/userService'
+import {
+  postLogin,
+  postUser,
+  putUserTags,
+} from '../../services/users/userService'
 import { ILoginRequestDTO } from '../../shared/ILogin'
-import { IUser } from '../../shared/IUser'
-import { parseJwt } from '../../utils/token'
 // Storage
 // import AsyncStorage from '@react-native-async-storage/async-storage'
 import { ISignUpRequestDTO } from '../../shared/ISignUp'
 import { TokenType } from '../../shared/IUser'
+import { parseJwt } from '../../utils/token'
 
 interface AuthContextDataProps {
   loading: boolean
   signed: boolean
   userData?: TokenType
   signIn: ({ email, password }: ILoginRequestDTO) => Promise<any> // TODO:
-  signUp: (user: IUser) => Promise<ISignUpRequestDTO>
+  signUp: (user: ISignUpRequestDTO) => Promise<ISignUpRequestDTO>
   signOut: () => void | Promise<void>
+  updateUserTags: (userId: number, tagsId: number[]) => Promise<number[]>
 }
 
 interface AuthContextProviderProps {
@@ -30,6 +34,7 @@ const AuthContext = createContext<AuthContextDataProps>({
   signIn: () => Promise.reject(),
   signOut: () => Promise.reject(),
   signUp: () => Promise.reject(),
+  updateUserTags: () => Promise.reject(),
 })
 
 function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
@@ -64,11 +69,10 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
     firstName,
     lastName,
     email,
-    isActive = true,
+    isActive,
     userName,
     communities,
     description,
-    photoURL = null,
   }: ISignUpRequestDTO) {
     try {
       setLoading(true)
@@ -79,7 +83,6 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
         userName,
         isActive,
         description,
-        photoURL,
         communities,
       })
       await signIn({ email, password: '' })
@@ -100,6 +103,19 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
   function signOut() {
     // await AsyncStorage.removeItem('token')
     setToken(undefined)
+  }
+
+  async function updateUserTags(userId: number, tagsId: number[]) {
+    try {
+      setLoading(true)
+      const resp = await putUserTags(userId, tagsId)
+
+      return resp
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
@@ -128,6 +144,7 @@ function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
         signOut,
         signUp,
         userData,
+        updateUserTags,
       }}
     >
       {children}

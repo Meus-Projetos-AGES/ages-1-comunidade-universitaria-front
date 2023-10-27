@@ -5,6 +5,7 @@ import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const usersUrl = `${BASE_URL}/user`
 const loginUrl = `${BASE_URL}/login`
+const userTagsUrl = `${BASE_URL}/userTags`
 
 export const fetchUsers = async () => {
   const response = await Api.get<ILoginRequestDTO[]>(usersUrl)
@@ -34,5 +35,12 @@ export const postUser = async (newUser: ISignUpRequestDTO) => {
     ...newUser,
   }
   const response = await Api.post<ISignUpRequestDTO>(usersUrl, user)
+  return response.data
+}
+
+export const putUserTags = async (userId: number, tagsId: number[]) => {
+  const response = await Api.put<number[]>(`${userTagsUrl}/${userId}`, {
+    tagsId,
+  })
   return response.data
 }

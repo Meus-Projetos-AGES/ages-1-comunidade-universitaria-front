@@ -1,8 +1,8 @@
-import { Platform, StyleProp, View, ViewStyle } from 'react-native'
-import { Appbar, IconButton, Text, useTheme } from 'react-native-paper'
+import { StyleProp, ViewStyle } from 'react-native'
+import { Appbar, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
-const { Header } = Appbar
+const { Header, BackAction, Content } = Appbar
 
 interface HeaderComponentProps {
   title: string
@@ -23,47 +23,31 @@ export function HeaderComponent({
     <Header
       style={[
         {
-          height: 80,
           paddingHorizontal: 20,
-          paddingTop: Platform.OS === 'ios' ? 0 : 20,
           backgroundColor: 'white',
-          flexDirection: 'column',
-          gap: 30,
+          gap: 20,
         },
         customHeaderStyles,
       ]}
-      mode="small"
+      statusBarHeight={0}
+      mode={canGoBack ? 'center-aligned' : 'small'}
     >
-      <View
-        style={{
-          alignItems: 'center',
-          flexDirection: 'row',
-          justifyContent: 'center',
-          paddingVertical: 10,
-          gap: 50,
+      {canGoBack ? (
+        <BackAction
+          style={{ backgroundColor: colors.lightBlue }}
+          iconColor={colors.primary}
+          size={18}
+          onPress={goBackFunction}
+        />
+      ) : null}
+      <Content
+        title={title}
+        titleStyle={{
+          color: colors.primary,
+          fontFamily: 'sora-semibold',
+          fontSize: 24,
         }}
-      >
-        {canGoBack ? (
-          <IconButton
-            mode="contained-tonal"
-            icon="arrow-left"
-            size={18}
-            iconColor={colors.primary}
-            containerColor={colors.lightBlue}
-            onPress={goBackFunction}
-          />
-        ) : null}
-        <Text
-          style={{
-            flex: 1,
-            color: colors.primary,
-            fontFamily: 'sora-semibold',
-            fontSize: 24,
-          }}
-        >
-          {title}
-        </Text>
-      </View>
+      />
     </Header>
   )
 }

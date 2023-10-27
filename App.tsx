@@ -10,7 +10,6 @@ import { navigationTheme, theme } from './theme'
 
 // React Query
 import { QueryClientProvider } from 'react-query'
-import { TagsProvider } from './contexts/TagsContext'
 import { queryClient } from './services/query'
 
 export default function App() {
@@ -26,16 +25,14 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer theme={navigationTheme}>
-      <QueryClientProvider client={queryClient}>
-        <TagsProvider>
-          <AuthProvider>
-            <PaperProvider theme={theme}>
-              <Routes />
-            </PaperProvider>
-          </AuthProvider>
-        </TagsProvider>
-      </QueryClientProvider>
-    </NavigationContainer>
+    <QueryClientProvider client={queryClient}>
+      <NavigationContainer theme={navigationTheme}>
+        <AuthProvider>
+          <PaperProvider theme={theme}>
+            <Routes />
+          </PaperProvider>
+        </AuthProvider>
+      </NavigationContainer>
+    </QueryClientProvider>
   )
 }

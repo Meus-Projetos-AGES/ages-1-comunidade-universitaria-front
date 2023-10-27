@@ -1,5 +1,4 @@
-import { useNavigation } from '@react-navigation/native'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import {
   Keyboard,
@@ -10,17 +9,20 @@ import {
 import { TextInput } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
-import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
+import { AuthContext } from '../../contexts/AuthContext'
 import { ISignUp } from '../../shared/ISignUp'
 
 export function SignUpScreen() {
+  const { signUp } = useContext(AuthContext)
   const {
     control,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useFormContext<ISignUp>()
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-  const navigation = useNavigation<AuthNavigatorRoutesProps>()
+  const { firstName, lastName, email, userName } = watch()
+  console.log(watch())
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -153,7 +155,17 @@ export function SignUpScreen() {
               <View style={{ paddingTop: 30 }}>
                 <ButtonComponent
                   content="Avançar"
-                  onPress={handleSubmit(() => navigation.navigate('interests'))}
+                  onPress={handleSubmit(() =>
+                    signUp({
+                      firstName,
+                      lastName,
+                      email,
+                      userName,
+                      description: '',
+                      communities: [],
+                      isActive: true,
+                    }),
+                  )}
                 />
               </View>
             </View>

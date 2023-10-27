@@ -1,25 +1,30 @@
 import { useContext } from 'react'
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 import { Text, View } from 'react-native'
-import { useTheme } from 'react-native-paper'
+import { ActivityIndicator, useTheme } from 'react-native-paper'
+import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { TagComponent } from '../../components/TagComponent'
-import { TagsContext } from '../../contexts/TagsContext'
+import { AuthContext } from '../../contexts/AuthContext'
+import { Queries } from '../../services/query'
+import { fetchTags } from '../../services/tags/tagService'
 import { IInterests } from '../../shared/IInterests'
 import { theme } from '../../theme'
 
 export default function InterestScreen() {
   const { colors } = useTheme<typeof theme>()
-  const { tags } = useContext(TagsContext)
+  const { loading, userData, updateUserTags } = useContext(AuthContext)
   const {
     control,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useFormContext<IInterests>()
   const { fields, append, remove } = useFieldArray<IInterests>({
     control,
     name: 'tags',
   })
+  const { data: tags, isLoading } = useQuery([Queries.GET_TAGS], fetchTags, {})
 
   return (
     <View
@@ -68,36 +73,54 @@ export default function InterestScreen() {
             control={control}
             name="tags"
             render={() => (
-              <>
-                {tags?.map(({ tagId, label }) => (
-                  <TagComponent
-                    key={tagId}
-                    content={label}
-                    onPress={
-                      // eslint-disable-next-line no-extra-boolean-cast
-                      !!fields.find((tagAux) => tagAux?.tagId === tagId)
-                        ? () =>
-                            remove(
-                              fields.findIndex(
-                                (tagAux) => tagAux.tagId === tagId,
-                              ),
-                            )
-                        : () => append({ tagId, label })
-                    }
-                    isSelected={
-                      !!fields.find((tagAux) => tagAux?.tagId === tagId)
-                    }
-                  />
-                ))}
-              </>
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  gap: 10,
+                  flexWrap: 'wrap',
+                  justifyContent: isLoading ? 'center' : 'flex-start',
+                }}
+              >
+                {isLoading ? (
+                  <ActivityIndicator animating />
+                ) : (
+                  tags?.map(({ tagId, label }) => (
+                    <TagComponent
+                      key={tagId}
+                      content={label}
+                      onPress={
+                        // eslint-disable-next-line no-extra-boolean-cast
+                        !!fields.find((tagAux) => tagAux?.tagId === tagId)
+                          ? () =>
+                              remove(
+                                fields.findIndex(
+                                  (tagAux) => tagAux.tagId === tagId,
+                                ),
+                              )
+                          : () => append({ tagId, label })
+                      }
+                      isSelected={
+                        !!fields.find((tagAux) => tagAux?.tagId === tagId)
+                      }
+                    />
+                  ))
+                )}
+              </View>
             )}
           />
         </View>
       </View>
       <View style={{ paddingHorizontal: 30 }}>
         <ButtonComponent
+          isLoading={loading}
           content="Começar"
-          onPress={handleSubmit(() => console.log('ola'))}
+          onPress={handleSubmit(() =>
+            updateUserTags(
+              userData.userId,
+              watch('tags').map(({ tagId }) => tagId),
+            ),
+          )}
         />
       </View>
     </View>

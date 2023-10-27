@@ -13,7 +13,7 @@ import {
 import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { CheckBoxComponent } from '../../components/CheckBoxComponent'
+import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
@@ -82,17 +82,10 @@ export function SignInScreen() {
                     />
                   )}
                 />
-                <CheckBoxComponent
-                  label={'Lembrar minha senha'}
-                  onPress={() => {
-                    setChecked(!checked)
-                  }}
+                <CheckboxComponent
+                  label="Lembrar minha senha"
+                  onPress={() => setChecked(!checked)}
                   checked={checked}
-                  customCheckBoxStyles={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'flex-start',
-                  }}
                 />
               </View>
             </View>
@@ -131,7 +124,7 @@ export function SignInScreen() {
                 gap: 20,
               }}
             >
-              {<Image source={require('../../assets/microsoftLogo.png')} />}
+              <Image source={require('../../assets/microsoftLogo.png')} />
               <Text
                 style={{
                   fontSize: 13,

@@ -11,5 +11,4 @@ export interface ISignUpRequestDTO {
   userName: string
   description?: string
   isActive: boolean
-  photoURL?: string
 }
