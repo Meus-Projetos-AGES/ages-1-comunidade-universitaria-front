@@ -1,120 +1,169 @@
-import { View } from "react-native"
-import { Text, Modal } from "react-native-paper"
-import { ButtonComponent } from "../../../../components/ButtonComponent"
-import { theme } from "../../../../theme"
+import { View } from 'react-native'
+import { Text, Modal, IconButton, useTheme } from 'react-native-paper'
+import { ButtonComponent } from '../../../../components/ButtonComponent'
+import { theme } from '../../../../theme'
 
-interface ModalSubscribeComponentProps {
-    visible: boolean
-    hideModal: () => void
+interface EventDetails {
+  spot: string
+  address: string
+  date: string
 }
 
-export function ModalSubscribeComponent({ hideModal, visible }: ModalSubscribeComponentProps) {
-    return (
-        <Modal visible={visible} onDismiss={hideModal} contentContainerStyle={{
-            backgroundColor: 'white',
-            paddingHorizontal: 10,
-            paddingVertical: 5,
-            borderRadius: 15,
-            marginHorizontal: 15,
-            // flex: 1
-        }} dismissable>
-            {/* <View style={{flex: 1}}> */}
-                <Text
-                    style={{
-                        textAlign: 'left',
-                        fontFamily: 'sora-regular',
-                        marginBottom: 10,
-                        fontSize: 16
-                    }}
-                >
-                    Você tem certeza que deseja
-                    <Text 
-                        style={{
-                            color: '#0054f7'
-                        }} children={" se inscrever"}></Text>
-                    <Text children={" no seguinte evento:"}></Text>
-                </Text>
-                <Text
-                    style={{
-                        textAlign: 'left',
-                        fontFamily: 'sora-bold',
-                        fontSize: 16,
-                        marginBottom: 5,
-                    }}
-                >
-                    Nome:
-                </Text>
-                <Text
-                    style={{
-                        textAlign: 'left',
-                        fontFamily: 'sora-bold',
-                        fontSize: 16,
-                        marginBottom: 5,
-                    }}
-                >
-                    Local:
-                </Text>
-                <Text
-                    style={{
-                        textAlign: 'left',
-                        fontFamily: 'sora-bold',
-                        fontSize: 16,
-                        marginBottom: 5,
-                    }}
-                >
-                    Data:
-                </Text>
-                <Text
-                    style={{
-                        textAlign: 'left',
-                        fontFamily: 'sora-bold',
-                        fontSize: 16,
-                        marginBottom: 5,
-                    }}
-                >
-                    Hora:
-                </Text>
-                <Text
-                    style={{
-                        textAlign: 'left',
-                        fontFamily: 'sora-bold',
-                        fontSize: 16,
-                        marginBottom: 5,
-                    }}
-                >
-                    Valor:
-                </Text>
-                <View
-                    style={{
-                        marginTop: 10,
-                        flexDirection: 'row',
-                        justifyContent: 'space-between',
-                        gap: 10
-                    }}
-                >
-                    <ButtonComponent
-                        content='Sim'
-                        onPress={() => { }}
-                        mode="contained"
-                        customButtonStyles={{
-                            flex: 1
-                        }}
-                    />
-                    <ButtonComponent
-                        content='Não'
-                        onPress={hideModal}
-                        mode="contained"
-                        customButtonStyles={{
-                            flex: 1,
-                            backgroundColor: theme.colors.lightBlue,
-                            borderColor: theme.colors.lightBlue
-                        }}
-                        customTextStyles={{
-                            color: theme.colors.primary
-                        }}
-                    />
-                </View>
-            {/* </View> */}
-        </Modal>
-    )
+interface ModalSubscribeComponentProps {
+  isUserSubscribed: boolean
+  visible: boolean
+  onDismiss: () => void
+  onEngage: () => void
+  eventDetails: EventDetails
+}
+
+export function ModalSubscribeComponent({
+  onEngage,
+  onDismiss,
+  visible,
+  eventDetails,
+  isUserSubscribed,
+}: ModalSubscribeComponentProps) {
+  const { colors } = useTheme<typeof theme>()
+
+  console.log('foo', isUserSubscribed)
+  return (
+    <Modal
+      visible={visible}
+      onDismiss={onDismiss}
+      contentContainerStyle={{
+        backgroundColor: 'white',
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        borderRadius: 15,
+        marginHorizontal: 15,
+        // flex: 1
+      }}
+      dismissable
+    >
+      {/* <View style={{flex: 1}}> */}
+      <Text
+        style={{
+          textAlign: 'left',
+          fontFamily: 'sora-regular',
+          marginBottom: 10,
+          fontSize: 16,
+        }}
+      >
+        Você tem certeza que deseja
+        {isUserSubscribed ? (
+          <Text
+            style={{
+              color: '#d50000',
+            }}
+          >
+            {' '}
+            se desinscrever
+          </Text>
+        ) : (
+          <Text
+            style={{
+              color: '#0054f7',
+            }}
+          >
+            {' '}
+            se inscrever
+          </Text>
+        )}
+        <Text> no seguinte evento:</Text>
+      </Text>
+      <Text
+        style={{
+          textAlign: 'left',
+          fontFamily: 'sora-bold',
+          fontSize: 16,
+          marginBottom: 5,
+        }}
+      >
+        {eventDetails.address}
+      </Text>
+      <View
+        style={{
+          alignItems: 'center',
+          flexDirection: 'row',
+        }}
+      >
+        <IconButton
+          size={20}
+          icon="map-marker"
+          style={{ backgroundColor: colors.lightBlue }}
+          iconColor={theme.colors.primary}
+        />
+        <Text>{eventDetails.address}</Text>
+      </View>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          paddingTop: 20,
+        }}
+      >
+        <IconButton
+          size={20}
+          icon="calendar"
+          style={{ backgroundColor: colors.lightBlue }}
+          iconColor={theme.colors.primary}
+        />
+        <Text>{new Date(eventDetails.date).toLocaleDateString('pt-br')}</Text>
+        <IconButton
+          size={20}
+          icon="clock"
+          style={{ backgroundColor: colors.lightBlue }}
+          iconColor={theme.colors.primary}
+        />
+        <Text>
+          {new Date(eventDetails.date).toLocaleTimeString('pt-br', {
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
+        </Text>
+      </View>
+      <Text
+        style={{
+          textAlign: 'left',
+          fontFamily: 'sora-bold',
+          fontSize: 16,
+          marginBottom: 5,
+        }}
+      >
+        Valor:
+      </Text>
+      <View
+        style={{
+          marginTop: 10,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          gap: 10,
+        }}
+      >
+        <ButtonComponent
+          content="Sim"
+          onPress={onEngage}
+          mode="contained"
+          customButtonStyles={{
+            flex: 1,
+          }}
+        />
+        <ButtonComponent
+          content="Não"
+          onPress={onDismiss}
+          mode="contained"
+          customButtonStyles={{
+            flex: 1,
+            backgroundColor: theme.colors.lightBlue,
+            borderColor: theme.colors.lightBlue,
+          }}
+          customTextStyles={{
+            color: theme.colors.primary,
+          }}
+        />
+      </View>
+      {/* </View> */}
+    </Modal>
+  )
 }
