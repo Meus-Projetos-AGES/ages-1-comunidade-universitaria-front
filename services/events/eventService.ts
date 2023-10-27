@@ -7,13 +7,18 @@ import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
 dayjs.extend(customParseFormat)
+
+interface SearchEventQuery {
+  search?: string
+  user?: number
+}
 /**
  * Busca todos os eventos cadastrados
  */
-export const fetchEvents = async (title?: string): Promise<IEvent[]> => {
-  const res = await Api.get<IEvent[]>(
-    `${eventUrl}${title ? `?search=${title}` : ''}`,
-  )
+export const fetchEvents = async (
+  eventQuery: SearchEventQuery,
+): Promise<IEvent[]> => {
+  const res = await Api.get<IEvent[]>(`${eventUrl}`, { params: eventQuery })
   return res.data
 }
 

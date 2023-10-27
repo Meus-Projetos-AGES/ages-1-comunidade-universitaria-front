@@ -11,18 +11,24 @@ import { Queries, queryClient } from '../../services/query'
 import { TagsContext } from '../../contexts/TagsContext'
 import { IEvent } from '../../shared/IEvent'
 import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
+import { AuthContext } from '../../contexts/AuthContext'
 
 export function EventsSubscribedListScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { searchField } = useContext(EventsContext)
   const { selectedTags } = useContext(TagsContext)
   const [eventsFiltered, setEventsFiltered] = useState<IEvent[] | null>(null)
+  const { userData } = useContext(AuthContext)
 
   const debounceSearchField = useDebounce(searchField)
 
   const { data: events, isLoading } = useQuery(
     [Queries.GET_EVENTS, 'subscribed', debounceSearchField],
-    () => fetchEvents(debounceSearchField),
+    () =>
+      fetchEvents({
+        search: debounceSearchField,
+        user: userData.userId,
+      }),
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
