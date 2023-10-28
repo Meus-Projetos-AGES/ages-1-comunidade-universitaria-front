@@ -25,20 +25,16 @@ export function TagComponent({
     <Button
       style={[
         {
-          borderWidth: Platform.OS === 'ios' ? 0 : 0.25,
-          borderColor: isSelected ? colors.primary : colors.gray600,
+          backgroundColor: isSelected ? colors.primary : 'white',
+          borderWidth: Platform.OS === 'ios' ? 0 : 0.5,
+          borderColor: isSelected ? colors.primary : colors.gray300,
           shadowColor:
-            Platform.OS === 'android' && isSelected
-              ? 'transparent'
-              : colors.gray600,
+            Platform.OS === 'android' && isSelected ? 'auto' : colors.gray600,
           shadowRadius: Platform.OS === 'ios' ? 2 : 0,
           shadowOpacity: Platform.OS === 'ios' ? 0.35 : 0,
         },
         customTagStyles,
       ]}
-      contentStyle={{
-        backgroundColor: isSelected ? colors.primary : 'white',
-      }}
       mode={mode}
       onPress={onPress}
     >
@@ -47,7 +43,7 @@ export function TagComponent({
           {
             fontSize: 14,
             fontFamily: 'sora-semibold',
-            color: isSelected ? 'white' : '#808080',
+            color: isSelected ? 'white' : colors.gray500,
           },
           customTagTextStyles,
         ]}

@@ -15,6 +15,7 @@ import { AccountIcon } from '../../assets/AccountIcon'
 import { EventsProvider } from '../../contexts/EventsContext'
 import { ProfileRoutes } from './ProfileRoutes'
 import { GroupsProvider } from '../../contexts/GroupsContext'
+import { TagsProvider } from '../../contexts/TagsContext'
 
 type GeneralAppRoutes = {
   home: undefined
@@ -87,7 +88,9 @@ export default function AppRoutes() {
       >
         {() => (
           <EventsProvider>
-            <EventsRoutes />
+            <TagsProvider>
+              <EventsRoutes />
+            </TagsProvider>
           </EventsProvider>
         )}
       </Screen>

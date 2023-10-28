@@ -1,16 +1,11 @@
+import { ITags } from '../ITags'
+
 export interface IEventUser {
   userId: number
   fullName: string
   email: string
   dateOfBirth: string
   isActive: boolean
-  createdAt: string
-  updatedAt: string
-}
-
-export interface ITags {
-  tagId: number
-  label: string
   createdAt: string
   updatedAt: string
 }
