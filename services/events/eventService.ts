@@ -2,6 +2,7 @@ import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import { ICadastroEvento } from '../../shared/ICadastroEvento'
 import { IEvent } from '../../shared/IEvent'
+import { ITags } from '../../shared/ITags'
 import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
@@ -11,7 +12,7 @@ dayjs.extend(customParseFormat)
  */
 export const fetchEvents = async (title?: string): Promise<IEvent[]> => {
   const res = await Api.get<IEvent[]>(
-    `${eventUrl}${title ? `?title=${title}` : ''}`,
+    `${eventUrl}${title ? `?search=${title}` : ''}`,
   )
   return res.data
 }
@@ -43,5 +44,10 @@ export const postEvent = async (
   }
 
   const res = await Api.post<IEvent>(eventUrl, event)
+  return res.data
+}
+
+export const fetchEventByTags = async (tags: ITags[]): Promise<IEvent[]> => {
+  const res = await Api.get<IEvent[]>(`${eventUrl}?tags=${tags.join(',')}`)
   return res.data
 }
