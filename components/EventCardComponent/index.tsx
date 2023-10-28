@@ -6,6 +6,7 @@ import { theme } from '../../theme'
 
 interface EventCardComponentProps extends IEvent {
   onPress: () => void
+  firstEventOfMonth: boolean
 }
 
 export function EventCardComponent({
@@ -14,9 +15,11 @@ export function EventCardComponent({
   spot,
   photoURL,
   price,
+  firstEventOfMonth,
   onPress,
 }: EventCardComponentProps) {
   const { colors } = useTheme<typeof theme>()
+
   const tag = useMemo(() => {
     if (!price) {
       return (
@@ -47,56 +50,74 @@ export function EventCardComponent({
   }, [colors.primary, price])
 
   return (
-    <Card
-      style={{
-        flex: 1,
-        height: 150,
-        backgroundColor: 'transparent',
-        borderColor: '#ccc',
-        overflow: 'hidden',
-      }}
-      mode="outlined"
-      onPress={onPress}
-    >
-      {tag}
-      <View style={{ flexDirection: 'row' }}>
-        <Card.Cover
-          source={{ uri: photoURL }}
+    <>
+      {firstEventOfMonth && (
+        <Text
           style={{
-            flex: 1,
-            height: '100%',
-            borderTopRightRadius: 0,
-            borderBottomRightRadius: 0,
+            fontFamily: 'sora-bold',
+            fontSize: 18,
+            color: colors.primary,
+            paddingVertical: 5,
           }}
-        />
-        <View style={{ flex: 1, height: '100%', paddingVertical: 20 }}>
-          <Card.Content
+        >
+          {new Date(date)
+            .toLocaleDateString('pt-br', {
+              month: 'long',
+            })
+            .toUpperCase()}
+        </Text>
+      )}
+      <Card
+        style={{
+          flex: 1,
+          height: 150,
+          backgroundColor: 'transparent',
+          borderColor: '#ccc',
+          overflow: 'hidden',
+        }}
+        mode="outlined"
+        onPress={onPress}
+      >
+        {tag}
+        <View style={{ flexDirection: 'row' }}>
+          <Card.Cover
+            source={{ uri: photoURL }}
             style={{
+              flex: 1,
               height: '100%',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 10,
+              borderTopRightRadius: 0,
+              borderBottomRightRadius: 0,
             }}
-          >
-            <Text style={{ fontSize: 14 }}>
-              {new Date(date).toLocaleDateString('pt-br')}
-            </Text>
-            <Text
+          />
+          <View style={{ flex: 1, height: '100%', paddingVertical: 20 }}>
+            <Card.Content
               style={{
-                fontFamily: 'sora-bold',
-                fontSize: 18,
-                textAlign: 'center',
+                height: '100%',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 10,
               }}
-              numberOfLines={2}
             >
-              {title}
-            </Text>
-            <Text style={{ fontFamily: 'sora-medium', fontSize: 14 }}>
-              {spot}
-            </Text>
-          </Card.Content>
+              <Text style={{ fontSize: 14 }}>
+                {new Date(date).toLocaleDateString('pt-br')}
+              </Text>
+              <Text
+                style={{
+                  fontFamily: 'sora-bold',
+                  fontSize: 18,
+                  textAlign: 'center',
+                }}
+                numberOfLines={2}
+              >
+                {title}
+              </Text>
+              <Text style={{ fontFamily: 'sora-medium', fontSize: 14 }}>
+                {spot}
+              </Text>
+            </Card.Content>
+          </View>
         </View>
-      </View>
-    </Card>
+      </Card>
+    </>
   )
 }

@@ -10,6 +10,7 @@ import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { TagsContext } from '../../contexts/TagsContext'
 import { IEvent } from '../../shared/IEvent'
+import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
 
 export function EventsSubscribedListScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
@@ -56,6 +57,8 @@ export function EventsSubscribedListScreen() {
     [],
   )
 
+  const firstEventsOfMonth = useFirstEventsOfMonth(events)
+
   return (
     <View
       style={{
@@ -72,7 +75,12 @@ export function EventsSubscribedListScreen() {
         renderItem={({ item }) => (
           <EventCardComponent
             key={item.eventId}
-            onPress={() => navigation.navigate('eventDetails', events[0])}
+            onPress={() =>
+              navigation.navigate('eventDetails', {
+                eventId: item.eventId,
+              })
+            }
+            firstEventOfMonth={firstEventsOfMonth.includes(item.eventId)}
             {...item}
           />
         )}

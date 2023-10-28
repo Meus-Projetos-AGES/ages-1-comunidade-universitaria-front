@@ -10,6 +10,7 @@ import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { IEvent } from '../../shared/IEvent'
 import { TagsContext } from '../../contexts/TagsContext'
+import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
 
 export function EventsAllListScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
@@ -55,6 +56,8 @@ export function EventsAllListScreen() {
     [],
   )
 
+  const firstEventsOfMonth = useFirstEventsOfMonth(events)
+
   return (
     <View
       style={{
@@ -77,6 +80,7 @@ export function EventsAllListScreen() {
                 eventId: item.eventId,
               })
             }
+            firstEventOfMonth={firstEventsOfMonth.includes(item.eventId)}
             {...item}
           />
         )}
