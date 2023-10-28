@@ -30,7 +30,7 @@ export function ButtonComponent({
           width: '100%',
           borderRadius: 50,
           borderWidth: 1,
-          //borderColor: mode === 'outlined' ? colors.gray400 : colors.primary,
+          borderColor: mode === 'outlined' ? colors.gray400 : colors.primary,
           backgroundColor: disabled ? '#0054f7' : colors.primary,
         },
         customButtonStyles,
