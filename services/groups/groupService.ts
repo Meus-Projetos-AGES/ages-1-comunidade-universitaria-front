@@ -3,15 +3,15 @@ import { IGroup } from '../../shared/IGroup'
 import { ICreateGroup } from '../../shared/ICreateGroup'
 
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
-const groupsUrl = `${BASE_URL}/groups`
+const groupUrl = `${BASE_URL}/group`
 
 export const fetchGroups = async (): Promise<IGroup[]> => {
-  const response = await Api.get<IGroup[]>(groupsUrl)
+  const response = await Api.get<IGroup[]>(groupUrl)
   return response.data
 }
 
 export const fetchGroupsById = async (id: string): Promise<IGroup> => {
-  const response = await Api.get<IGroup>(`${groupsUrl}/${id}`)
+  const response = await Api.get<IGroup>(`${groupUrl}/${id}`)
   return response.data
 }
 
@@ -25,6 +25,6 @@ export const postGroup = async (
     groupPhotoUrl: createdGroup.groupImage,
     groupType: createdGroup.groupType,
   }
-  const response = await Api.post<IGroup>(groupsUrl, group)
+  const response = await Api.post<IGroup>(groupUrl, group)
   return response.data
 }

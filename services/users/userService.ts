@@ -1,6 +1,7 @@
 import { ISignUp } from '../../shared/ICadastroUsuario'
 import { ILoginRequestDTO, ILoginResponseDTO } from '../../shared/ILogin'
 import { SignUpRequestDTO } from '../../shared/ISignUp'
+import { ITags } from '../../shared/ITags'
 import Api from '../api'
 
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
@@ -40,5 +41,11 @@ export const postUser = async (newUser: ISignUp) => {
     dateOfBirth: new Date().toISOString(),
   }
   const response = await Api.post<ISignUp>(usersUrl, user)
+  return response.data
+}
+
+// Nao tem como usar pq os Users nao tem tags
+export const fetchUserTags = async (id: string) => {
+  const response = await Api.get<ITags[]>(`${usersUrl}/${id}/tags`)
   return response.data
 }

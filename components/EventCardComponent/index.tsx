@@ -88,15 +88,17 @@ export function EventCardComponent({
               borderTopRightRadius: 0,
               borderBottomRightRadius: 0,
             }}
-          />
-          <View style={{ flex: 1, height: '100%', paddingVertical: 20 }}>
-            <Card.Content
+          >
+            <Text style={{ fontSize: 14 }}>
+              {new Date(date).toLocaleDateString('pt-br')}
+            </Text>
+            <Text
               style={{
-                height: '100%',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 10,
+                fontFamily: 'sora-bold',
+                fontSize: 18,
+                textAlign: 'center',
               }}
+              numberOfLines={2}
             >
               <Text style={{ fontSize: 14 }}>
                 {new Date(date).toLocaleDateString('pt-br')}

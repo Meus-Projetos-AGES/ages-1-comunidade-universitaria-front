@@ -1,15 +1,14 @@
 import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
+import { useContext, useState } from 'react'
+import { View } from 'react-native'
+import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { HeaderComponent } from '../../../components/HeaderComponent'
+import { EventsContext } from '../../../contexts/EventsContext'
 import { CreateGroup } from '../../../screens/CreateGroup'
 import { GroupScreen } from '../../../screens/GroupListScreen'
 import { IGroup } from '../../../shared/IGroup'
-import { View } from 'react-native'
-import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
-import { useContext, useState } from 'react'
-import { EventsContext } from '../../../contexts/EventsContext'
-import { FilterComponent } from '../../../components/FilterComponent'
 
 type GroupsRoutes = {
   groupList: undefined
@@ -57,17 +56,6 @@ export default function GroupsRoutes() {
                     setSearchField(currentQuery),
                 }}
               />
-              {filterIsOn ? (
-                <FilterComponent
-                  tags={[
-                    {
-                      content: 'Esporte',
-                      isSelected: true,
-                      onPress: () => {},
-                    },
-                  ]}
-                />
-              ) : null}
             </View>
           ),
         }}
