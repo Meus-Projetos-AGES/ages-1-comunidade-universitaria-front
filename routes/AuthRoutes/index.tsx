@@ -6,7 +6,6 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { HeaderComponent } from '../../components/HeaderComponent'
 import { SignInScreen } from '../../screens/SignInScreen'
 import { SignUpScreen } from '../../screens/SignUpScreen'
-import { IInterests } from '../../shared/IInterests'
 import { ISignUp } from '../../shared/ISignUp'
 import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
@@ -21,7 +20,7 @@ const { Navigator, Screen } = createNativeStackNavigator<AuthRoutes>()
 
 export default function AuthRoutes() {
   const navigation = useNavigation<AuthNavigatorRoutesProps>()
-  const methods = useForm<ISignUp & IInterests>({
+  const methods = useForm<ISignUp>({
     mode: 'onBlur',
     reValidateMode: 'onChange',
     resolver: zodResolver(signUpSchema),

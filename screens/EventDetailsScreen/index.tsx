@@ -37,6 +37,7 @@ const EventDetailsScreen = () => {
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
+      cacheTime: 1000 * 60 * 60 * 48, // 48 hours
       onError: () => {
         alert('Erro ao carregar evento!')
         navigation.goBack()

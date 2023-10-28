@@ -20,9 +20,11 @@ const fontConfig = {
 const customColors = {
   lightBlue: '#d5e3fe',
   gray200: '#ddd',
-  gray400: '#a0aec0',
-  gray500: '#585858',
-  gray600: '#606060',
+  gray400: '#a1a1aa',
+  gray500: '#71717a',
+  gray600: '#52525b',
+  gray700: '#3f3f46',
+  gray800: '#27272a',
   background: '#fff',
 }
 
@@ -42,13 +44,6 @@ export const theme = {
     ...customColors,
     primary: '#0054f7',
     secondary: '#fff',
-    lightBlue: '#d5e3fe',
-    gray400: '#a1a1aa',
-    gray500: '#71717a',
-    gray600: '#52525b',
-    gray700: '#3f3f46',
-    gray800: '#27272a',
-    background: '#fff',
   },
   fonts: configureFonts({ config: fontConfig }),
 }

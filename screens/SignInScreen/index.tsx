@@ -2,9 +2,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useContext, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
-  Image,
   Keyboard,
-  Platform,
   ScrollView,
   Text,
   TouchableWithoutFeedback,
@@ -48,7 +46,7 @@ export function SignInScreen() {
             <Logo width="100%" height="60" style={{ maxHeight: 100 }} />
           </View>
           <View style={{ flex: 1, gap: 20 }}>
-            <View style={{ gap: 2 }}>
+            <View style={{ gap: 6 }}>
               <View style={{ width: '100%' }}>
                 <Controller
                   control={control}
@@ -97,44 +95,6 @@ export function SignInScreen() {
               })}
               isLoading={loading}
             />
-            <Text
-              style={{
-                color: 'gray',
-                fontFamily: 'sora-semibold',
-                textAlign: 'center',
-              }}
-            >
-              ou
-            </Text>
-            <View
-              style={{
-                alignItems: 'center',
-                flexDirection: 'row',
-                borderRadius: 8,
-                borderWidth: Platform.OS === 'ios' ? 0.25 : 1,
-                borderColor: '#ddd',
-                backgroundColor: 'white',
-                shadowColor:
-                  Platform.OS === 'ios' ? '#00000033' : 'transparent',
-                shadowOffset: { width: 0, height: 0 },
-                shadowOpacity: Platform.OS === 'ios' ? 0.6 : null,
-                shadowRadius: 2,
-                paddingHorizontal: 20,
-                paddingVertical: 14,
-                gap: 20,
-              }}
-            >
-              <Image source={require('../../assets/microsoftLogo.png')} />
-              <Text
-                style={{
-                  fontSize: 13,
-                  fontFamily: 'sora-medium',
-                  color: 'gray',
-                }}
-              >
-                Entrar com Microsoft
-              </Text>
-            </View>
           </View>
           <View
             style={{

@@ -22,7 +22,6 @@ export function SignUpScreen() {
   } = useFormContext<ISignUp>()
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
   const { firstName, lastName, email, userName } = watch()
-  console.log(watch())
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>

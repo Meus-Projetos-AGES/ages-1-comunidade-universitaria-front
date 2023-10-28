@@ -12,6 +12,7 @@ export const GroupsContext = createContext<IGroupsContext>({
 
 export function GroupsProvider({ children }: { children: ReactNode }) {
   const [searchField, setSearchField] = useState<string>('')
+
   return (
     <GroupsContext.Provider value={{ searchField, setSearchField }}>
       {children}
