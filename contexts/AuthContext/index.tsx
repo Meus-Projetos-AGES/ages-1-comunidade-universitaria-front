@@ -50,7 +50,6 @@ export function AuthProvider({
   const signed = useMemo(() => Boolean(token), [token])
 
   const userData = useMemo(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return parseJwt(token)
   }, [token])
 
@@ -58,8 +57,7 @@ export function AuthProvider({
     try {
       setLoading(true)
       const resp = await postRefreshToken()
-      setToken(resp.token)
-      console.log('success')
+      setToken(resp.refreshToken)
 
       return resp
     } catch (error) {

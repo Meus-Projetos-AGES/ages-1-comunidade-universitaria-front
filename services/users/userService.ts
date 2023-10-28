@@ -6,6 +6,7 @@ import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const usersUrl = `${BASE_URL}/user`
 const loginUrl = `${BASE_URL}/login`
+const refreshTokenUrl = loginUrl + '/refresh'
 const userTagsUrl = `${BASE_URL}/userTags`
 
 export const fetchUsers = async () => {
@@ -47,6 +48,6 @@ export const putUserTags = async (userId: number, tagsId: number[]) => {
 }
 
 export const postRefreshToken = async () => {
-  const response = await Api.post<IRefreshToken>(loginUrl)
+  const response = await Api.post<IRefreshToken>(refreshTokenUrl)
   return response.data
 }
