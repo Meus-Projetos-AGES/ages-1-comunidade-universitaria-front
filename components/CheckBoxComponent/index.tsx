@@ -1,5 +1,6 @@
 import { Feather } from '@expo/vector-icons'
 import {
+  Platform,
   StyleProp,
   Text,
   TouchableOpacity,
@@ -18,7 +19,7 @@ interface CheckBoxComponentProps {
   errorMessage?: string | null
 }
 
-export function CheckBoxComponent({
+export function CheckboxComponent({
   label,
   onPress,
   checked,
@@ -29,21 +30,31 @@ export function CheckBoxComponent({
   const { colors } = useTheme<typeof theme>()
   const invalid = !!errorMessage
   return (
-    <TouchableOpacity style={customCheckBoxStyles} onPress={onPress}>
-      <Checkbox.Android
-        status={checked ? 'checked' : 'unchecked'}
-        onPress={onPress}
-        // iconType="material-community"
-        // checkedIcon="checkbox-outline"
-        // uncheckedIcon={'checkbox-blank-outline'}
-        // checkedColor={colors.primary}
-      />
+    <TouchableOpacity
+      style={[
+        { flexDirection: 'row', alignItems: 'center' },
+        customCheckBoxStyles,
+      ]}
+      onPress={onPress}
+    >
+      {Platform.OS === 'android' ? (
+        <Checkbox.Android
+          status={checked ? 'checked' : 'unchecked'}
+          onPress={onPress}
+        />
+      ) : (
+        <Checkbox.IOS
+          status={checked ? 'checked' : 'unchecked'}
+          onPress={onPress}
+        />
+      )}
       <Text
         style={[
           {
             fontSize: 14,
-            color: theme.colors.gray600,
+            color: colors.gray600,
             marginLeft: 0,
+            fontFamily: 'sora-regular',
           },
           labelStyle,
         ]}

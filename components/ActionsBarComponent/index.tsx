@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { Platform, View } from 'react-native'
 import { IconButton, Searchbar, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
@@ -23,6 +23,13 @@ export function ActionsBarComponent({
 }: ActionsBarComponentProps) {
   const { colors } = useTheme<typeof theme>()
 
+  const iosStyle =
+    Platform.select({
+      ios: {
+        paddingVertical: 11,
+        height: 40,
+      },
+    }) || {}
   return (
     <View
       style={{
@@ -30,7 +37,6 @@ export function ActionsBarComponent({
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingHorizontal: 20,
-        paddingTop: 10,
         gap: 20,
       }}
     >
@@ -43,14 +49,16 @@ export function ActionsBarComponent({
           height: 42,
         }}
         inputStyle={{
-          alignSelf: 'center',
+          alignSelf: 'auto',
           fontFamily: 'sora-medium',
           fontSize: 14,
           color: colors.gray600,
+          ...iosStyle,
         }}
         loading={false}
         onChangeText={searchBarOptions?.onChangeText}
         value={searchBarOptions?.query}
+        numberOfLines={1}
       />
       <View style={{ flexDirection: 'row' }}>
         {actionsButtons.map(({ name, navigationFunction }) => (

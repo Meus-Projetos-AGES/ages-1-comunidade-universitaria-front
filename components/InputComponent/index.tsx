@@ -32,9 +32,8 @@ export function InputComponent({
           color: colors.gray500,
         }}
         outlineStyle={{
-          borderRadius: 8,
-          borderWidth: Platform.OS === 'ios' ? 0.25 : 1,
-          borderColor: invalid ? colors.error : '#ddd',
+          borderRadius: 12,
+          borderWidth: 1,
         }}
         error={invalid}
         outlineColor="#BBB"

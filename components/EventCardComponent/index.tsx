@@ -33,7 +33,7 @@ export function EventCardComponent({
           <Text
             style={{
               fontFamily: 'sora-bold',
-              fontSize: 14,
+              fontSize: 12,
               color: 'white',
             }}
           >
@@ -82,8 +82,12 @@ export function EventCardComponent({
               {new Date(date).toLocaleDateString('pt-br')}
             </Text>
             <Text
-              style={{ fontFamily: 'sora-bold', fontSize: 18 }}
-              numberOfLines={1}
+              style={{
+                fontFamily: 'sora-bold',
+                fontSize: 18,
+                textAlign: 'center',
+              }}
+              numberOfLines={2}
             >
               {title}
             </Text>

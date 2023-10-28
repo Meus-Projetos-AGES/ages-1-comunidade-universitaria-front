@@ -13,7 +13,7 @@ import {
 import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { CheckBoxComponent } from '../../components/CheckBoxComponent'
+import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
@@ -48,7 +48,7 @@ export function SignInScreen() {
             <Logo width="100%" height="60" style={{ maxHeight: 100 }} />
           </View>
           <View style={{ flex: 1, gap: 20 }}>
-            <View style={{ gap: 2 }}>
+            <View style={{ gap: 6 }}>
               <View style={{ width: '100%' }}>
                 <Controller
                   control={control}
@@ -82,7 +82,7 @@ export function SignInScreen() {
                     />
                   )}
                 />
-                <CheckBoxComponent
+                <CheckboxComponent
                   label={'Lembrar minha senha'}
                   onPress={() => {
                     setChecked(!checked)
