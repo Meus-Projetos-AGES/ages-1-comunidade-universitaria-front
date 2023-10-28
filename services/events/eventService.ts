@@ -6,6 +6,7 @@ import { ITags } from '../../shared/ITags'
 import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
+const eventUserUrl = `${BASE_URL}/event_users`
 dayjs.extend(customParseFormat)
 
 interface SearchEventQuery {
@@ -29,6 +30,16 @@ export const fetchEvents = async (
 export const fetchEventById = async (id: number): Promise<IEvent> => {
   const res = await Api.get<IEvent>(`${eventUrl}/${id}`)
   return res.data
+}
+
+export const subscribeUser = async (idUser: number, idEvent: number): Promise<IEvent> => {
+  const res = await Api.put<IEvent>(`${eventUserUrl}/${idEvent}`, {userId: idUser})
+  return res.data
+}
+
+export const unsubscribeUser = async (idUser: number, idEvent: number): Promise<void> => {
+  const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {data: {userId: idUser}})
+  return;
 }
 
 export const postEvent = async (

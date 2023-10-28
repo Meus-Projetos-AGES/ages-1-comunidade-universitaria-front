@@ -1,5 +1,5 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { useCallback, useContext, useState } from 'react'
+import { useCallback, useContext, useState, useEffect } from 'react'
 import {
   Dimensions,
   Image,
@@ -15,7 +15,7 @@ import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
-import { fetchEventById, fetchEvents } from '../../services/events/eventService'
+import { fetchEventById, fetchEvents, subscribeUser, unsubscribeUser } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
@@ -27,6 +27,7 @@ const isEventOwner = false
 
 const EventDetailsScreen = () => {
   const [visible, setVisible] = useState(false)
+  const [subscribed, setSubscribed] = useState(false)
   const showModal = () => setVisible(true)
   const hideModal = () => setVisible(false)
   const { colors } = useTheme<typeof theme>()
@@ -37,9 +38,13 @@ const EventDetailsScreen = () => {
   const navigation = useNavigation<AppNavigatorRoutesProps>()
 
   const toggleRSVP = () => {
-    alert(`Toggle RSVP for user ${userData.userId} on event ${eventId}. 
-    Current he/she is ${isUserSubscribed ? 'subscribed' : 'unsubscribed'} 
-    but now should be ${isUserSubscribed ? 'unsubscribed' : 'subscribed'}`)
+    if (subscribed == false) {
+      subscribeUser(userData.userId, eventId)
+    }
+    else {
+      unsubscribeUser(userData.userId, eventId)
+    }
+    setSubscribed (!subscribed)
     hideModal()
   }
 
@@ -55,8 +60,9 @@ const EventDetailsScreen = () => {
     },
   )
 
-  const isUserSubscribed =
-    userEvents?.filter(({ eventId: id }) => id == eventId).length > 0
+  useEffect(() => {
+    setSubscribed(userEvents?.filter(({ eventId: id }) => id == eventId).length > 0)
+  }, [userEvents])
 
   const { data: event, isLoading } = useQuery(
     [Queries.GET_EVENT_BY_ID, eventId],
@@ -103,7 +109,7 @@ const EventDetailsScreen = () => {
         <Portal>
           {!isLoading && !isUserEventsLoading && (
             <ModalSubscribeComponent
-              isUserSubscribed={isUserSubscribed}
+              isUserSubscribed={subscribed}
               visible={visible}
               onEngage={toggleRSVP}
               onDismiss={hideModal}
@@ -178,7 +184,7 @@ const EventDetailsScreen = () => {
             />
           ) : (
             <ButtonComponent
-              content={isUserSubscribed ? 'Inscrito' : 'Inscrever-se'}
+              content={subscribed ? 'Inscrito' : 'Inscrever-se'}
               onPress={showModal}
               mode={'contained'}
             />
