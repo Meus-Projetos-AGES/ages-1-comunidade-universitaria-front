@@ -42,6 +42,7 @@ export function SignUpScreen() {
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
   const navigator = useNavigation<AuthNavigatorRoutesProps>()
   const [loading, setLoading] = useState(false)
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false)
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -173,6 +174,7 @@ export function SignUpScreen() {
                   onPress={handleSubmit(async () => {
                     try {
                       setLoading(true)
+                      setIsButtonDisabled(true)
                       const data = getValues()
                       console.log(data)
                       await signUp(data)
@@ -182,9 +184,11 @@ export function SignUpScreen() {
                       throw error
                     } finally {
                       setLoading(false)
+                      setIsButtonDisabled(false)
                     }
                   })}
                   isLoading={loading}
+                  disabled={isButtonDisabled}
                 />
               </View>
             </View>
