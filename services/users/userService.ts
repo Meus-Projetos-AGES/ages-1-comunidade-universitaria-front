@@ -1,4 +1,5 @@
 import { ILoginRequestDTO, ILoginResponseDTO } from '../../shared/ILogin'
+import { IRefreshToken } from '../../shared/IRefreshToken'
 import { ISignUpRequestDTO } from '../../shared/ISignUp'
 import Api from '../api'
 
@@ -42,5 +43,10 @@ export const putUserTags = async (userId: number, tagsId: number[]) => {
   const response = await Api.put<number[]>(`${userTagsUrl}/${userId}`, {
     tagsId,
   })
+  return response.data
+}
+
+export const postRefreshToken = async () => {
+  const response = await Api.post<IRefreshToken>(loginUrl)
   return response.data
 }

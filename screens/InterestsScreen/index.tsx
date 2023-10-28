@@ -13,7 +13,8 @@ import { theme } from '../../theme'
 
 export default function InterestScreen() {
   const { colors } = useTheme<typeof theme>()
-  const { loading, userData, updateUserTags } = useContext(AuthContext)
+  const { loading, userData, updateUserTags, refreshToken } =
+    useContext(AuthContext)
   const {
     control,
     handleSubmit,
@@ -25,6 +26,14 @@ export default function InterestScreen() {
     name: 'tags',
   })
   const { data: tags, isLoading } = useQuery([Queries.GET_TAGS], fetchTags, {})
+
+  async function handleUpdateUserTags() {
+    await updateUserTags(
+      userData.userId,
+      watch('tags').map(({ tagId }) => tagId),
+    )
+    await refreshToken()
+  }
 
   return (
     <View
@@ -53,15 +62,16 @@ export default function InterestScreen() {
         >
           Obtenha recomendações mais interessantes
         </Text>
-        <Text
-          style={{
-            paddingVertical: 30,
-            color: colors.error,
-            fontFamily: 'sora-medium',
-          }}
-        >
-          {errors.tags?.message}
-        </Text>
+        <View style={{ height: 60, justifyContent: 'center' }}>
+          <Text
+            style={{
+              color: colors.error,
+              fontFamily: 'sora-medium',
+            }}
+          >
+            {errors.tags?.message}
+          </Text>
+        </View>
         <View
           style={{
             flexWrap: 'wrap',
@@ -115,12 +125,7 @@ export default function InterestScreen() {
         <ButtonComponent
           isLoading={loading}
           content="Começar"
-          onPress={handleSubmit(() =>
-            updateUserTags(
-              userData.userId,
-              watch('tags').map(({ tagId }) => tagId),
-            ),
-          )}
+          onPress={handleSubmit(handleUpdateUserTags)}
         />
       </View>
     </View>
