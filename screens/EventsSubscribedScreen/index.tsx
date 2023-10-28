@@ -10,6 +10,7 @@ import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { TagsContext } from '../../contexts/TagsContext'
 import { IEvent } from '../../shared/IEvent'
+import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
 
 export function EventsSubscribedListScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
