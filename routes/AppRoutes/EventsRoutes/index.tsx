@@ -27,7 +27,6 @@ const { Navigator, Screen } = createNativeStackNavigator<EventsRoutes>()
 export default function EventsRoutes() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
-
   const { searchField, setSearchField } = useContext(EventsContext)
 
   return (

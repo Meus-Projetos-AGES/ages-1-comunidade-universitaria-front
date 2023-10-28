@@ -2,20 +2,22 @@ import {
   BottomTabNavigationProp,
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs'
+import { useContext } from 'react'
 import { useTheme } from 'react-native-paper'
+import { AccountIcon } from '../../assets/AccountIcon'
+import { EventsIcon } from '../../assets/EventsIcon'
+import { GroupsIcon } from '../../assets/GroupsIcon'
+import { HomeIcon } from '../../assets/HomeIcon'
 import { HeaderComponent } from '../../components/HeaderComponent'
+import { AuthContext } from '../../contexts/AuthContext'
+import { EventsProvider } from '../../contexts/EventsContext'
+import { GroupsProvider } from '../../contexts/GroupsContext'
+import { TagsProvider } from '../../contexts/TagsContext'
 import { HomeScreen } from '../../screens/HomeScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
 import GroupsRoutes from './GroupsRoutes'
-import { HomeIcon } from '../../assets/HomeIcon'
-import { GroupsIcon } from '../../assets/GroupsIcon'
-import { EventsIcon } from '../../assets/EventsIcon'
-import { AccountIcon } from '../../assets/AccountIcon'
-import { EventsProvider } from '../../contexts/EventsContext'
 import { ProfileRoutes } from './ProfileRoutes'
-import { GroupsProvider } from '../../contexts/GroupsContext'
-import { TagsProvider } from '../../contexts/TagsContext'
 
 type GeneralAppRoutes = {
   home: undefined
@@ -30,6 +32,8 @@ const { Navigator, Screen } = createBottomTabNavigator<GeneralAppRoutes>()
 
 export default function AppRoutes() {
   const { colors } = useTheme<typeof theme>()
+  const { userData } = useContext(AuthContext)
+  const { firstName } = userData
 
   return (
     <Navigator
@@ -56,7 +60,7 @@ export default function AppRoutes() {
         name="home"
         component={HomeScreen}
         options={{
-          header: () => <HeaderComponent title="Olá, Universitário" />,
+          header: () => <HeaderComponent title={'Olá, ' + firstName} />,
           tabBarIcon: ({ color }) => (
             <HomeIcon width={32} height={32} color={color} />
           ),
