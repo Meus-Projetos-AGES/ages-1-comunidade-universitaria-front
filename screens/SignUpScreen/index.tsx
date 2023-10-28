@@ -176,7 +176,6 @@ export function SignUpScreen() {
                       setLoading(true)
                       setIsButtonDisabled(true)
                       const data = getValues()
-                      console.log(data)
                       await signUp(data)
                       navigator.navigate('interests')
                     } catch (error) {
