@@ -9,6 +9,7 @@ interface ButtonComponentProps {
   customButtonStyles?: StyleProp<ViewStyle>
   customTextStyles?: StyleProp<TextStyle>
   isLoading?: boolean
+  disabled?: boolean
 }
 
 export function ButtonComponent({
@@ -18,6 +19,7 @@ export function ButtonComponent({
   customButtonStyles,
   customTextStyles,
   isLoading = false,
+  disabled = false,
 }: ButtonComponentProps) {
   const { colors } = useTheme<typeof theme>()
 
@@ -28,13 +30,15 @@ export function ButtonComponent({
           width: '100%',
           borderRadius: 50,
           borderWidth: 1,
-          borderColor: mode === 'outlined' ? colors.gray400 : colors.primary,
+          //borderColor: mode === 'outlined' ? colors.gray400 : colors.primary,
+          backgroundColor: disabled ? '#0054f7' : colors.primary,
         },
         customButtonStyles,
       ]}
       mode={mode}
       onPress={onPress}
       loading={isLoading}
+      disabled={disabled}
     >
       <Text
         style={[
