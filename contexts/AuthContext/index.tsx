@@ -101,6 +101,7 @@ export function AuthProvider({
 
   useEffect(() => {
     Api.interceptors.request.use((config) => {
+      if (!token) return config
       config.headers.Authorization = `Bearer ${token}`
       return config
     })

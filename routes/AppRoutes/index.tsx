@@ -12,6 +12,7 @@ import { HeaderComponent } from '../../components/HeaderComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { EventsProvider } from '../../contexts/EventsContext'
 import { GroupsProvider } from '../../contexts/GroupsContext'
+import { TagsProvider } from '../../contexts/TagsContext'
 import { HomeScreen } from '../../screens/HomeScreen'
 import { theme } from '../../theme'
 import EventsRoutes from './EventsRoutes'
@@ -91,7 +92,9 @@ export default function AppRoutes() {
       >
         {() => (
           <EventsProvider>
-            <EventsRoutes />
+            <TagsProvider>
+              <EventsRoutes />
+            </TagsProvider>
           </EventsProvider>
         )}
       </Screen>

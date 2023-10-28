@@ -12,6 +12,7 @@ export const EventsContext = createContext<IEventsContext>({
 
 export function EventsProvider({ children }: { children: ReactNode }) {
   const [searchField, setSearchField] = useState<string>('')
+
   return (
     <EventsContext.Provider value={{ searchField, setSearchField }}>
       {children}
