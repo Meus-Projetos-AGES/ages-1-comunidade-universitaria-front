@@ -2,9 +2,11 @@ import { useNavigation } from '@react-navigation/native'
 import { useContext } from 'react'
 import { Text, View } from 'react-native'
 import { Avatar, useTheme } from 'react-native-paper'
+import { AvatarImageSource } from 'react-native-paper/lib/typescript/components/Avatar/AvatarImage'
 import { AccountIcon } from '../../../assets/AccountIcon'
 import { LogoutIcon } from '../../../assets/LogoutIcon'
 import { SettingsIcon } from '../../../assets/SettingsIcon'
+import NoProfilePicture from '../../../assets/no-profile-picture.svg'
 import { AuthContext } from '../../../contexts/AuthContext'
 import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
 import { theme } from '../../../theme'
@@ -15,14 +17,13 @@ export function ProfileScreen() {
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { userData, signOut } = useContext(AuthContext)
   const { firstName, lastName, photoURL, userName, description } = userData
-  const noProfilePicture = '../../../assets/no-profile-picture.png'
 
   return (
     <View
       style={{
         flex: 1,
         paddingHorizontal: 20,
-        paddingTop: 10,
+        paddingVertical: 10,
       }}
     >
       <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -30,10 +31,12 @@ export function ProfileScreen() {
           size={80}
           style={{ backgroundColor: 'transparent' }}
           source={
-            photoURL !== null ? { uri: photoURL } : require(noProfilePicture)
+            photoURL
+              ? { uri: photoURL }
+              : (NoProfilePicture as AvatarImageSource)
           }
         />
-        <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ justifyContent: 'center' }}>
           <Text
             style={{
               fontFamily: 'sora-semibold',
