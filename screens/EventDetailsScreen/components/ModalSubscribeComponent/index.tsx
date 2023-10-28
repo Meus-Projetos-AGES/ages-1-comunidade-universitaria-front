@@ -7,6 +7,7 @@ interface EventDetails {
   spot: string
   address: string
   date: string
+  title: string
 }
 
 interface ModalSubscribeComponentProps {
@@ -26,7 +27,6 @@ export function ModalSubscribeComponent({
 }: ModalSubscribeComponentProps) {
   const { colors } = useTheme<typeof theme>()
 
-  console.log('foo', isUserSubscribed)
   return (
     <Modal
       visible={visible}
@@ -80,7 +80,7 @@ export function ModalSubscribeComponent({
           marginBottom: 5,
         }}
       >
-        {eventDetails.address}
+        {eventDetails.title}
       </Text>
       <View
         style={{
