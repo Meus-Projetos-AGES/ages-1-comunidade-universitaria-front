@@ -52,7 +52,7 @@ const EventDetailsScreen = () => {
     [Queries.GET_EVENTS, 'userRSVP', userData.userId],
     () =>
       fetchEvents({
-        user: userData.userId,
+        userId: userData.userId,
       }),
     {
       refetchOnWindowFocus: true,

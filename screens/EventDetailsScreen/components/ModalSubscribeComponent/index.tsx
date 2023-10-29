@@ -131,7 +131,7 @@ export function ModalSubscribeComponent({
       >
         <IconButton
             size={20}
-            icon={() => <Text style={{ fontSize: 20, color: colors.primary, paddingBottom: 2, fontFamily: 'sora-bold' }}>$</Text>}
+            icon="currency-usd"
             style={{ backgroundColor: colors.lightBlue }}
             iconColor={theme.colors.primary}
           />

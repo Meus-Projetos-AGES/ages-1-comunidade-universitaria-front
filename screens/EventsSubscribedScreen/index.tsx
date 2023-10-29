@@ -27,7 +27,7 @@ export function EventsSubscribedListScreen() {
     () =>
       fetchEvents({
         search: debounceSearchField,
-        user: userData.userId,
+        userId: userData.userId,
       }),
     {
       refetchOnWindowFocus: true,
