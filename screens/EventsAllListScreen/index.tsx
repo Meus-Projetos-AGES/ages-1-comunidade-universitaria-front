@@ -4,12 +4,12 @@ import { FlatList, RefreshControl, View } from 'react-native'
 import { useQuery } from 'react-query'
 import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsContext } from '../../contexts/EventsContext'
+import { TagsContext } from '../../contexts/TagsContext'
 import useDebounce from '../../hooks/useDebounce'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { IEvent } from '../../shared/IEvent'
-import { TagsContext } from '../../contexts/TagsContext'
 
 export function EventsAllListScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()

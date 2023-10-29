@@ -15,7 +15,7 @@ import {
 } from 'react-native'
 import { TextInput, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { CheckboxComponent } from '../../components/CheckboxComponent'
+import { CheckboxComponent } from '../../components/CheckboxComponent 2'
 import { DatePickerComponent } from '../../components/DatePickerComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { ICreateEvent } from '../../shared/ICreateEvent'
@@ -254,9 +254,21 @@ export function CreateEventScreen() {
                     <InputComponent
                       placeholder="Tags #"
                       onChangeText={onChange}
-                      value={value}
+                      // value={[0]}
                       errorMessage={errors.tags?.message}
                     />
+                    // <SectionedMultiSelect
+                    //   items={[]}
+                    //   IconRenderer={
+                    //     <Entypo name="chevron-down" size={24} color="black" />
+                    //   }
+                    //   selectedItems={value}
+                    //   onSelectedItemsChange={onChange}
+                    //   uniqueKey="id"
+                    //   subKey="children"
+                    //   selectText="Choose some things..."
+                    //   showDropDowns
+                    // />
                   )}
                 />
               </View>

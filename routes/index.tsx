@@ -1,10 +1,27 @@
 import { useContext } from 'react'
+import { SafeAreaView, StatusBar } from 'react-native'
+import { AuthContext } from '../contexts/AuthContext'
 import AppRoutes from './AppRoutes'
 import AuthRoutes from './AuthRoutes'
-import { AuthContext } from '../contexts/AuthContext'
+import SignUpRoutes from './SignUpRoutes'
 
 export default function Routes() {
-  const { signed } = useContext(AuthContext)
+  const { signed, userData } = useContext(AuthContext)
 
-  return signed ? <AppRoutes /> : <AuthRoutes />
+  return (
+    <SafeAreaView style={{ flex: 1 }}>
+      <StatusBar
+        animated={true}
+        barStyle="dark-content"
+        backgroundColor="transparent"
+      />
+      {signed && userData.tags?.length === 0 ? (
+        <SignUpRoutes />
+      ) : signed && userData.tags?.length > 0 ? (
+        <AppRoutes />
+      ) : (
+        <AuthRoutes />
+      )}
+    </SafeAreaView>
+  )
 }

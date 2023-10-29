@@ -26,5 +26,5 @@ export const createEventSchema = z.object({
   time: z.coerce.date({ required_error: 'Campo obrigatório' }),
   description: z.string({ required_error: 'Campo obrigatório' }),
   createEventPriceSchema,
-  tags: z.string({ required_error: 'Campo obrigatório' }),
+  tags: z.array(z.number({ required_error: 'Campo obrigatório' })),
 })

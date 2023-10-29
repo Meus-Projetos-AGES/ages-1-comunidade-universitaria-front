@@ -1,46 +1,27 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useNavigation } from '@react-navigation/native'
 import { useContext, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import {
   Keyboard,
   ScrollView,
-  Text,
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
-import { TextInput, useTheme } from 'react-native-paper'
+import { TextInput } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
-import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { ISignUp } from '../../shared/ICadastroUsuario'
-import { theme } from '../../theme'
-import { signUpSchema } from '../../utils/schemas/signUpSchema'
+import { ISignUp } from '../../shared/ISignUp'
 
 export function SignUpScreen() {
   const { signUp } = useContext(AuthContext)
-  const { colors } = useTheme<typeof theme>()
   const {
     control,
-    getValues,
     handleSubmit,
     formState: { errors },
-  } = useForm<ISignUp>({
-    defaultValues: {
-      name: '',
-      lastName: '',
-      college: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
-    },
-    mode: 'onSubmit',
-    reValidateMode: 'onChange',
-    resolver: zodResolver(signUpSchema),
-  })
+    watch,
+  } = useFormContext<ISignUp>()
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-  const navigator = useNavigation<AuthNavigatorRoutesProps>()
+  const { firstName, lastName, email, userName } = watch()
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -48,35 +29,25 @@ export function SignUpScreen() {
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
       >
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, paddingVertical: 10 }}>
           <View
             style={{
               flex: 1,
               paddingHorizontal: 30,
-              paddingTop: 50,
+              paddingTop: 20,
             }}
           >
-            <Text
-              style={{
-                fontFamily: 'sora-bold',
-                fontSize: 14,
-                color: colors.gray500,
-                paddingBottom: 20,
-              }}
-            >
-              Dados Pessoais
-            </Text>
             <View style={{ flex: 1, gap: 6 }}>
               <View style={{ width: '100%' }}>
                 <Controller
                   control={control}
-                  name="name"
+                  name="firstName"
                   render={({ field: { onChange, value } }) => (
                     <InputComponent
                       placeholder="Nome"
                       onChangeText={onChange}
                       value={value}
-                      errorMessage={errors.name?.message}
+                      errorMessage={errors.firstName?.message}
                     />
                   )}
                 />
@@ -98,13 +69,27 @@ export function SignUpScreen() {
               <View style={{ width: '100%' }}>
                 <Controller
                   control={control}
-                  name="college"
+                  name="userName"
+                  render={({ field: { onChange, value } }) => (
+                    <InputComponent
+                      placeholder="Nome de usuário"
+                      onChangeText={onChange}
+                      value={value}
+                      errorMessage={errors.userName?.message}
+                    />
+                  )}
+                />
+              </View>
+              <View style={{ width: '100%' }}>
+                <Controller
+                  control={control}
+                  name="communities"
                   render={({ field: { onChange, value } }) => (
                     <InputComponent
                       placeholder="Instituição de ensino"
                       onChangeText={onChange}
                       value={value}
-                      errorMessage={errors.college?.message}
+                      errorMessage={errors.communities?.message}
                     />
                   )}
                 />
@@ -169,11 +154,17 @@ export function SignUpScreen() {
               <View style={{ paddingTop: 30 }}>
                 <ButtonComponent
                   content="Avançar"
-                  onPress={handleSubmit(async () => {
-                    const data = getValues()
-                    await signUp(data)
-                    navigator.navigate('interests')
-                  })}
+                  onPress={handleSubmit(() =>
+                    signUp({
+                      firstName,
+                      lastName,
+                      email,
+                      userName,
+                      description: '',
+                      communities: [],
+                      isActive: true,
+                    }),
+                  )}
                 />
               </View>
             </View>

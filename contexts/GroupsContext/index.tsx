@@ -2,13 +2,11 @@ import { ReactNode, createContext, useState } from 'react'
 
 interface IGroupsContext {
   searchField: string
-
   setSearchField: (searchField: string) => void
 }
 
 export const GroupsContext = createContext<IGroupsContext>({
   searchField: '',
-
   setSearchField: () => {},
 })
 

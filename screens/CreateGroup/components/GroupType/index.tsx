@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Text, View } from 'react-native'
-import { CheckBoxComponent } from '../../../../components/CheckboxComponent'
+import { CheckboxComponent } from '../../../../components/CheckboxComponent 2'
 import { ICreateGroup } from '../../../../shared/ICreateGroup'
 import { theme } from '../../../../theme'
 
@@ -55,17 +55,12 @@ export function GroupType() {
         >
           {groupsTypes.map((group, index) => (
             <View key={index}>
-              <CheckBoxComponent
+              <CheckboxComponent
                 label={group}
                 onPress={() => {
                   handleGroupCheck(group)
                 }}
                 checked={groupType === group}
-                customCheckBoxStyles={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  paddingRight: 10,
-                }}
               />
             </View>
           ))}

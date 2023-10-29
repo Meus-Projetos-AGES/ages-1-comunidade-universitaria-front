@@ -1,12 +1,5 @@
 import { Feather } from '@expo/vector-icons'
-import {
-  Platform,
-  StyleProp,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native'
+import { Platform, Text, TouchableOpacity, View } from 'react-native'
 import { Checkbox, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
@@ -15,7 +8,6 @@ interface CheckboxComponentProps {
   labelStyle?: object
   onPress: () => void
   checked: boolean
-  customCheckBoxStyles?: StyleProp<ViewStyle>
   errorMessage?: string | null
 }
 
@@ -24,19 +16,13 @@ export function CheckboxComponent({
   onPress,
   checked,
   labelStyle,
-  customCheckBoxStyles,
   errorMessage = null,
 }: CheckboxComponentProps) {
   const { colors } = useTheme<typeof theme>()
   const invalid = !!errorMessage
 
   return (
-    <TouchableOpacity
-      style={[
-        { flexDirection: 'row', alignItems: 'center' },
-        customCheckBoxStyles,
-      ]}
-    >
+    <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
       {Platform.OS === 'android' ? (
         <Checkbox.Android
           status={checked ? 'checked' : 'unchecked'}
