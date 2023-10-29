@@ -8,6 +8,7 @@ interface EventDetails {
   address: string
   date: string
   title: string
+  //TODO: colocar price após integração! 
 }
 
 interface ModalSubscribeComponentProps {
@@ -34,20 +35,19 @@ export function ModalSubscribeComponent({
       contentContainerStyle={{
         backgroundColor: 'white',
         paddingHorizontal: 10,
-        paddingVertical: 5,
+        paddingVertical: 10,
         borderRadius: 15,
         marginHorizontal: 15,
-        // flex: 1
       }}
       dismissable
     >
-      {/* <View style={{flex: 1}}> */}
       <Text
         style={{
           textAlign: 'left',
           fontFamily: 'sora-regular',
           marginBottom: 10,
           fontSize: 16,
+          paddingHorizontal: 6
         }}
       >
         Você tem certeza que deseja
@@ -77,7 +77,8 @@ export function ModalSubscribeComponent({
           textAlign: 'left',
           fontFamily: 'sora-bold',
           fontSize: 16,
-          marginBottom: 5,
+          marginBottom: 10,
+          paddingHorizontal: 6
         }}
       >
         {eventDetails.title}
@@ -100,7 +101,6 @@ export function ModalSubscribeComponent({
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          paddingTop: 20,
         }}
       >
         <IconButton
@@ -123,16 +123,20 @@ export function ModalSubscribeComponent({
           })}
         </Text>
       </View>
-      <Text
+      <View 
         style={{
-          textAlign: 'left',
-          fontFamily: 'sora-bold',
-          fontSize: 16,
-          marginBottom: 5,
+          flexDirection: 'row',
+          alignItems: 'center'
         }}
       >
-        Valor:
-      </Text>
+        <IconButton
+            size={20}
+            icon={() => <Text style={{ fontSize: 20, color: colors.primary, paddingBottom: 2, fontFamily: 'sora-bold' }}>$</Text>}
+            style={{ backgroundColor: colors.lightBlue }}
+            iconColor={theme.colors.primary}
+          />
+          <Text>Gratuito</Text> 
+      </View>
       <View
         style={{
           marginTop: 10,
@@ -163,7 +167,6 @@ export function ModalSubscribeComponent({
           }}
         />
       </View>
-      {/* </View> */}
     </Modal>
   )
 }
