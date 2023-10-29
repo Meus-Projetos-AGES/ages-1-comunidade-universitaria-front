@@ -22,7 +22,7 @@ export function EventsAllListScreen() {
 
   const { data: events, isLoading } = useQuery(
     [Queries.GET_EVENTS, 'all', debounceSearchField],
-    () => fetchEvents(debounceSearchField),
+    () => fetchEvents({ search: debounceSearchField }),
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
