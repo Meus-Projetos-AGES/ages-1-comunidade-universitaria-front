@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Text, View } from 'react-native'
-import { CheckboxComponent } from '../../../../components/CheckboxComponent 2'
+import { CheckboxComponent } from '../../../../components/CheckboxComponent'
 import { ICreateGroup } from '../../../../shared/ICreateGroup'
 import { theme } from '../../../../theme'
 

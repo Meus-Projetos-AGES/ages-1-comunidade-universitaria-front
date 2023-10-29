@@ -11,7 +11,7 @@ import {
 import { TextInput, useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { CheckboxComponent } from '../../components/CheckboxComponent 2'
+import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'

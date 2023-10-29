@@ -1,9 +1,11 @@
-import { Platform, View } from 'react-native'
-
-import DateTimePicker, {
+import {
+  default as DateTimePicker,
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker'
-import { Button, Text } from 'react-native-paper'
+import { Platform, View } from 'react-native'
+import DateTimePickerModal from 'react-native-modal-datetime-picker'
+import { Button, useTheme } from 'react-native-paper'
+import { theme } from '../../theme'
 
 interface DatePickerProps {
   value: Date | string
@@ -20,56 +22,43 @@ export function DatePickerComponent({
   placeholder,
   show,
 }: DatePickerProps) {
-  function handleShowDateTimePicker() {
-    return show ? (
-      <DateTimePicker
-        testID="dateTimePicker"
-        value={value as Date}
-        mode={mode}
-        is24Hour
-        onChange={onChangeDate}
-        minimumDate={new Date()}
-      />
-    ) : null
-  }
+  const { colors } = useTheme<typeof theme>()
 
-  function handleDateTimePickerOS() {
-    return Platform.OS === 'android' ? (
-      <View style={{}}>
-        {handleShowDateTimePicker()}
-        <Button
-          style={{
-            width: '100%',
-            minHeight: 16,
-            paddingHorizontal: 6,
-          }}
-          // px={6}
-          // borderColor={colors.gray[300]}
-          // borderWidth={1}
-          // borderRadius={radii.lg}
-          // justifyContent="flex-start"
-          // bgColor="transparent"
-        >
-          <Text
-          // color={colors.text[400]}
-          // fontSize={fontSizes.md}
-          // fontFamily={fonts.mono}
-          >
-            {placeholder}
-          </Text>
-        </Button>
-      </View>
-    ) : (
-      <DateTimePicker
-        testID="dateTimePicker"
-        value={value as Date}
-        mode={mode}
-        is24Hour={true}
-        onChange={onChangeDate}
-        minimumDate={new Date()}
-      />
-    )
-  }
-
-  return handleDateTimePickerOS()
+  return Platform.OS === 'android' ? (
+    <View>
+      {show ? (
+        <DateTimePickerModal
+          date={value as Date}
+          isVisible={show}
+          mode={mode}
+          onConfirm={() => {}}
+          onCancel={() => {}}
+        />
+      ) : null}
+      <Button
+        style={{
+          width: '100%',
+          minHeight: 16,
+          paddingHorizontal: 6,
+          borderRadius: 12,
+          borderWidth: 1,
+        }}
+        labelStyle={{
+          color: colors.gray500,
+          fontSize: 14,
+          fontFamily: 'sora-regular',
+        }}
+      >
+        {placeholder}
+      </Button>
+    </View>
+  ) : (
+    <DateTimePicker
+      value={value as Date}
+      mode={mode}
+      is24Hour
+      onChange={onChangeDate}
+      minimumDate={new Date()}
+    />
+  )
 }
