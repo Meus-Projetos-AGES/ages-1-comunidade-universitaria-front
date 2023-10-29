@@ -11,7 +11,7 @@ dayjs.extend(customParseFormat)
 
 interface SearchEventQuery {
   search?: string
-  user?: number
+  userId?: number
 }
 /**
  * Busca todos os eventos cadastrados
