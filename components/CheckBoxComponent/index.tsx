@@ -10,7 +10,7 @@ import {
 import { Checkbox, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
-interface CheckBoxComponentProps {
+interface CheckboxComponentProps {
   label: string
   labelStyle?: object
   onPress: () => void
@@ -26,16 +26,16 @@ export function CheckboxComponent({
   labelStyle,
   customCheckBoxStyles,
   errorMessage = null,
-}: CheckBoxComponentProps) {
+}: CheckboxComponentProps) {
   const { colors } = useTheme<typeof theme>()
   const invalid = !!errorMessage
+
   return (
     <TouchableOpacity
       style={[
         { flexDirection: 'row', alignItems: 'center' },
         customCheckBoxStyles,
       ]}
-      onPress={onPress}
     >
       {Platform.OS === 'android' ? (
         <Checkbox.Android

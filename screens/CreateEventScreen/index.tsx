@@ -39,7 +39,7 @@ export function CreateEventScreen() {
     defaultValues: {
       date: today,
       time: today,
-      isFree: false,
+      createEventPriceSchema: { isFree: false },
     },
     resolver: zodResolver(createEventSchema),
     mode: 'all',
@@ -211,12 +211,18 @@ export function CreateEventScreen() {
               <View style={{ flex: 1 }}>
                 <Controller
                   control={control}
-                  name="isFree"
-                  render={({ field: { onChange, value } }) => (
+                  name="createEventPriceSchema.isFree"
+                  defaultValue={false}
+                  render={({ field: { value } }) => (
                     <CheckboxComponent
                       checked={value}
-                      onPress={onChange}
+                      onPress={() =>
+                        setValue('createEventPriceSchema.isFree', !value)
+                      }
                       label="Grátis"
+                      errorMessage={
+                        errors.createEventPriceSchema?.isFree?.message
+                      }
                     />
                   )}
                 />
@@ -224,15 +230,18 @@ export function CreateEventScreen() {
               <View style={{ flex: 1 }}>
                 <Controller
                   control={control}
-                  name="price"
+                  name="createEventPriceSchema.price"
                   render={({ field: { onChange, value } }) => (
                     <InputComponent
                       keyboardType="numeric"
                       placeholder="Preço"
                       onChangeText={onChange}
                       value={value}
-                      errorMessage={errors.price?.message}
+                      errorMessage={
+                        errors.createEventPriceSchema?.price?.message
+                      }
                       left={<TextInput.Affix text="R$" />}
+                      disabled={watch('createEventPriceSchema.isFree')}
                     />
                   )}
                 />
