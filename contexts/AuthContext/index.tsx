@@ -47,6 +47,7 @@ export function AuthProvider({
 }: AuthContextProviderProps) {
   const [loading, setLoading] = useState<boolean>(false)
   const [token, setToken] = useState<string>(tkn)
+  const [authInterceptor, setAuthInterceptor] = useState<number>(undefined)
   const signed = useMemo(() => Boolean(token), [token])
 
   const userData = useMemo(() => {
@@ -107,6 +108,8 @@ export function AuthProvider({
         description,
         communities,
       })
+      console.log(email)
+
       await signIn({ email, password: '' })
       // TODO: Toast "Usuario criado com sucesso"
 
@@ -124,6 +127,8 @@ export function AuthProvider({
 
   function signOut() {
     // await AsyncStorage.removeItem('token')
+    Api.interceptors.request.eject(authInterceptor)
+    setAuthInterceptor(undefined)
     setToken(undefined)
   }
 
@@ -141,11 +146,15 @@ export function AuthProvider({
   }
 
   useEffect(() => {
-    Api.interceptors.request.use((config) => {
+    Api.interceptors.request.eject(authInterceptor)
+    setAuthInterceptor(undefined)
+
+    const currentInterceptor = Api.interceptors.request.use((config) => {
       if (!token) return config
       config.headers.Authorization = `Bearer ${token}`
       return config
     })
+    setAuthInterceptor(currentInterceptor)
 
     Api.interceptors.response.use((response) => {
       if (response.status === 401) {

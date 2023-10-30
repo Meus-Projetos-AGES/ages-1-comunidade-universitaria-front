@@ -26,13 +26,13 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <NavigationContainer theme={navigationTheme}>
-        <AuthProvider>
+      <AuthProvider>
+        <NavigationContainer theme={navigationTheme}>
           <PaperProvider theme={theme}>
             <Routes />
           </PaperProvider>
-        </AuthProvider>
-      </NavigationContainer>
+        </NavigationContainer>
+      </AuthProvider>
     </QueryClientProvider>
   )
 }
