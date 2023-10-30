@@ -1,11 +1,11 @@
 import { useNavigation } from '@react-navigation/native'
-import { Text, View } from 'react-native'
-import { ButtonComponent } from '../../components/ButtonComponent'
-import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { useContext } from 'react'
-import { TagsContext } from '../../contexts/TagsContext'
-import { TagComponent } from '../../components/TagComponent'
+import { Text, View } from 'react-native'
 import { useTheme } from 'react-native-paper'
+import { ButtonComponent } from '../../components/ButtonComponent'
+import { TagComponent } from '../../components/TagComponent'
+import { TagsContext } from '../../contexts/TagsContext'
+import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { theme } from '../../theme'
 
 export function ChooseTagsScreen() {

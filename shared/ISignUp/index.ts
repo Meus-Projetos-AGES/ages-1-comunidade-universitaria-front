@@ -1,31 +1,14 @@
-import { IEvent } from '../IEvent'
-import { IGroup } from '../IGroup'
+import { z } from 'zod'
+import { signUpSchema } from '../../utils/schemas/signUpSchema'
 
-export type SignUpRequestDTO = {
-  fullName: string
-  email: string
-  password: string
-  // community: string
-  dateOfBirth: string
-  // events: ['string']
-}
+export type ISignUp = z.infer<typeof signUpSchema>
 
-export interface IUser {
-  userId: number
+export interface ISignUpRequestDTO {
   firstName: string
   lastName: string
-  userName: string
+  communities: string[]
   email: string
+  userName: string
   description?: string
   isActive: boolean
-  photoURL?: string
-  events: IEvent[]
-  tags: string[]
-  groups: IGroup[]
-  communities: string[]
-}
-
-export interface TokenType extends IUser {
-  exp: number
-  iat: number
 }

@@ -1,4 +1,4 @@
-import { StatusBar, View } from 'react-native'
+import { View } from 'react-native'
 import { PaperProvider } from 'react-native-paper'
 
 import { useFonts } from 'expo-font'
@@ -25,15 +25,14 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer theme={navigationTheme}>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <NavigationContainer theme={navigationTheme}>
           <PaperProvider theme={theme}>
-            <StatusBar barStyle="dark-content" backgroundColor="transparent" />
             <Routes />
           </PaperProvider>
-        </AuthProvider>
-      </QueryClientProvider>
-    </NavigationContainer>
+        </NavigationContainer>
+      </AuthProvider>
+    </QueryClientProvider>
   )
 }

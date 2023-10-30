@@ -1,12 +1,13 @@
-import { ISignUp } from '../../shared/ICadastroUsuario'
 import { ILoginRequestDTO, ILoginResponseDTO } from '../../shared/ILogin'
-import { SignUpRequestDTO } from '../../shared/ISignUp'
-import { ITags } from '../../shared/ITags'
+import { IRefreshToken } from '../../shared/IRefreshToken'
+import { ISignUpRequestDTO } from '../../shared/ISignUp'
 import Api from '../api'
 
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const usersUrl = `${BASE_URL}/user`
 const loginUrl = `${BASE_URL}/login`
+const refreshTokenUrl = loginUrl + '/refresh'
+const userTagsUrl = `${BASE_URL}/userTags`
 
 export const fetchUsers = async () => {
   const response = await Api.get<ILoginRequestDTO[]>(usersUrl)
@@ -31,21 +32,22 @@ export const postLogin = async (email: string, password: string) => {
   return response.data
 }
 
-export const postUser = async (newUser: ISignUp) => {
-  const user: Partial<SignUpRequestDTO> = {
-    fullName: `${newUser.name.trim()} ${newUser.lastName.trim()}`,
-    // college: newUser.college,
-    email: newUser.email,
-    password: newUser.password,
-    // TODO: Remover quando o MR do Rafael for aprovado
-    dateOfBirth: new Date().toISOString(),
+export const postUser = async (newUser: ISignUpRequestDTO) => {
+  const user: Partial<ISignUpRequestDTO> = {
+    ...newUser,
   }
-  const response = await Api.post<ISignUp>(usersUrl, user)
+  const response = await Api.post<ISignUpRequestDTO>(usersUrl, user)
   return response.data
 }
 
-// Nao tem como usar pq os Users nao tem tags
-export const fetchUserTags = async (id: string) => {
-  const response = await Api.get<ITags[]>(`${usersUrl}/${id}/tags`)
+export const putUserTags = async (userId: number, tagsId: number[]) => {
+  const response = await Api.put<number[]>(`${userTagsUrl}/${userId}`, {
+    tagsId,
+  })
+  return response.data
+}
+
+export const postRefreshToken = async () => {
+  const response = await Api.post<IRefreshToken>(refreshTokenUrl)
   return response.data
 }

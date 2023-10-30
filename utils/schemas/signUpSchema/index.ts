@@ -2,24 +2,21 @@ import { z } from 'zod'
 
 export const signUpSchema = z
   .object({
-    name: z
-      .string()
-      .nonempty('Campo obrigatório')
+    firstName: z
+      .string({ required_error: 'Campo obrigatório' })
       .min(3, 'Nome inválido')
       .trim(),
-    lastName: z.string().nonempty('Campo obrigatório').trim(),
-    college: z.string().nonempty('Campo obrigatório').trim(),
+    lastName: z.string({ required_error: 'Campo obrigatório' }),
+    communities: z.string({ required_error: 'Campo obrigatório' }),
+    userName: z.string({ required_error: 'Campo obrigatório' }),
     email: z
-      .string()
-      .nonempty('Campo obrigatório')
+      .string({ required_error: 'Campo obrigatório' })
       .email('E-mail inválido')
-      .trim()
       .toLowerCase(),
     password: z
-      .string()
-      .nonempty('Campo obrigatório')
+      .string({ required_error: 'Campo obrigatório' })
       .min(6, 'Sua senha deve ter pelo menos 6 caracteres'),
-    confirmPassword: z.string().nonempty('Campo obrigatório'),
+    confirmPassword: z.string({ required_error: 'Campo obrigatório' }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'As senha não conferem',

@@ -1,11 +1,11 @@
 import { ReactNode, createContext, useState } from 'react'
 import { useQuery } from 'react-query'
 import { Queries } from '../../services/query'
-import { getAllTags } from '../../services/tags/tagService'
-import { ITags } from '../../shared/ITags'
+import { fetchTags } from '../../services/tags/tagService'
+import { ITag } from '../../shared/ITag'
 
 interface ITagsContext {
-  tags: ITags[]
+  tags: ITag[]
   selectedTags: number[]
   setSelectedTags: (selectedTags: number[]) => void
   loading: boolean
@@ -21,9 +21,7 @@ export const TagsContext = createContext<ITagsContext>({
 export function TagsProvider({ children }: { children: ReactNode }) {
   const { data: tags, isLoading: loading } = useQuery(
     [Queries.GET_TAGS],
-    () => {
-      return getAllTags()
-    },
+    fetchTags,
     {},
   )
 

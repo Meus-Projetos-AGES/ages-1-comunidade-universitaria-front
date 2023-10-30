@@ -1,4 +1,4 @@
-import { ITags } from '../ITags'
+import { ITag } from '../ITag'
 
 export interface IEventUser {
   userId: number
@@ -21,5 +21,5 @@ export interface IEvent {
   creatorId: number
   users: IEventUser[]
   price?: number
-  tags: ITags[]
+  tags: ITag[]
 }

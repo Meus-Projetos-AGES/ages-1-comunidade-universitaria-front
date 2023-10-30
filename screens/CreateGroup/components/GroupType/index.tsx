@@ -1,9 +1,9 @@
+import { Feather } from '@expo/vector-icons'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { ICreateGroup } from '../../../../shared/ICreateGroup'
 import { Text, View } from 'react-native'
-import { CheckBoxComponent } from '../../../../components/CheckBoxComponent'
-import { Feather } from '@expo/vector-icons'
+import { CheckBoxComponent } from '../../../../components/CheckboxComponent'
+import { ICreateGroup } from '../../../../shared/ICreateGroup'
 import { theme } from '../../../../theme'
 
 export function GroupType() {
