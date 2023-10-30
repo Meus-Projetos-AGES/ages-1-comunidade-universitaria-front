@@ -10,18 +10,25 @@ import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { TagsContext } from '../../contexts/TagsContext'
 import { IEvent } from '../../shared/IEvent'
+import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
+import { AuthContext } from '../../contexts/AuthContext'
 
 export function EventsSubscribedListScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { searchField } = useContext(EventsContext)
   const { selectedTags } = useContext(TagsContext)
   const [eventsFiltered, setEventsFiltered] = useState<IEvent[] | null>(null)
+  const { userData } = useContext(AuthContext)
 
   const debounceSearchField = useDebounce(searchField)
 
   const { data: events, isLoading } = useQuery(
     [Queries.GET_EVENTS, 'subscribed', debounceSearchField],
-    () => fetchEvents(debounceSearchField),
+    () =>
+      fetchEvents({
+        search: debounceSearchField,
+        userId: userData.userId,
+      }),
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
@@ -56,6 +63,8 @@ export function EventsSubscribedListScreen() {
     [],
   )
 
+  const firstEventsOfMonth = useFirstEventsOfMonth(events)
+
   return (
     <View
       style={{
@@ -72,7 +81,12 @@ export function EventsSubscribedListScreen() {
         renderItem={({ item }) => (
           <EventCardComponent
             key={item.eventId}
-            onPress={() => navigation.navigate('eventDetails', events[0])}
+            onPress={() =>
+              navigation.navigate('eventDetails', {
+                eventId: item.eventId,
+              })
+            }
+            firstEventOfMonth={firstEventsOfMonth.includes(item.eventId)}
             {...item}
           />
         )}

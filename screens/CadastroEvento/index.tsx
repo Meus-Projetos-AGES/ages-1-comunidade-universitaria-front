@@ -41,6 +41,9 @@ export function CadastroEvento() {
   const { cadastroEventoContainer, cadastroEventoForm, cadastroEventoField } =
     styles
 
+  const [loading, setLoading] = useState(false)
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false)
+
   function dismissKeyboard() {
     Keyboard.dismiss()
   }
@@ -184,11 +187,23 @@ export function CadastroEvento() {
               <ButtonComponent
                 content="Concluir"
                 onPress={handleSubmit(async () => {
-                  const data = getValues()
-                  await postEvent(data)
-                  await queryClient.invalidateQueries(Queries.GET_EVENTS)
-                  navigation.goBack()
+                  try {
+                    setLoading(true)
+                    setIsButtonDisabled(true)
+                    const data = getValues()
+                    await postEvent(data)
+                    await queryClient.invalidateQueries(Queries.GET_EVENTS)
+                    navigation.goBack()
+                  } catch (error) {
+                    console.log(error)
+                    throw error
+                  } finally {
+                    setLoading(false)
+                    setIsButtonDisabled(false)
+                  }
                 })}
+                isLoading={loading}
+                disabled={isButtonDisabled}
               />
             </View>
           </View>
