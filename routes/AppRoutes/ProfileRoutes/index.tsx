@@ -7,61 +7,57 @@ import { ProfileScreen } from '../../../screens/Profile/ProfileScreen'
 import { SettingsScreen } from '../../../screens/Profile/SettingsScreen'
 
 export type ProfileRoutes = {
-    profileInfo: undefined
-    accountInfo: undefined
-    settings: undefined
+  profileInfo: undefined
+  accountInfo: undefined
+  settings: undefined
 }
 
 export type ProfileNavigatorRoutesProps =
-    NativeStackNavigationProp<ProfileRoutes>
+  NativeStackNavigationProp<ProfileRoutes>
 
 const { Navigator, Screen } = createNativeStackNavigator<ProfileRoutes>()
 
 export function ProfileRoutes() {
-    const navigation = useNavigation<ProfileNavigatorRoutesProps>()
+  const navigation = useNavigation<ProfileNavigatorRoutesProps>()
 
-    return (
-        <Navigator
-            screenOptions={{ headerShown: true }}
-            initialRouteName="profileInfo"
-        >
-            <Screen
-                name="profileInfo"
-                component={ProfileScreen}
-                options={{
-                    header: () => <HeaderComponent title="Perfil" />,
-                }}
+  return (
+    <Navigator
+      screenOptions={{ headerShown: true }}
+      initialRouteName="profileInfo"
+    >
+      <Screen
+        name="profileInfo"
+        component={ProfileScreen}
+        options={{
+          header: () => <HeaderComponent title="Perfil" />,
+        }}
+      />
+      <Screen
+        name="accountInfo"
+        component={AccountInfoScreen}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Informações"
+              canGoBack
+              goBackFunction={() => navigation.navigate('profileInfo')}
             />
-            <Screen
-                name="accountInfo"
-                component={AccountInfoScreen}
-                options={{
-                    header: () => (
-                        <HeaderComponent
-                            title="Informações"
-                            canGoBack
-                            goBackFunction={() =>
-                                navigation.navigate('profileInfo')
-                            }
-                        />
-                    ),
-                }}
+          ),
+        }}
+      />
+      <Screen
+        name="settings"
+        component={SettingsScreen}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Configurações"
+              canGoBack
+              goBackFunction={() => navigation.navigate('profileInfo')}
             />
-            <Screen
-                name="settings"
-                component={SettingsScreen}
-                options={{
-                    header: () => (
-                        <HeaderComponent
-                            title="Configurações"
-                            canGoBack
-                            goBackFunction={() =>
-                                navigation.navigate('profileInfo')
-                            }
-                        />
-                    ),
-                }}
-            />
-        </Navigator>
-    )
+          ),
+        }}
+      />
+    </Navigator>
+  )
 }

@@ -1,132 +1,185 @@
 import { ReactNode, createContext, useEffect, useMemo, useState } from 'react'
 import Api from '../../services/api'
-import { postLogin, postUser } from '../../services/users/userService'
-import { ISignUp } from '../../shared/ICadastroUsuario'
-import { ILoginRequestDTO } from '../../shared/ILogin'
-import { parseJwt } from '../../utils/token'
+import {
+  postLogin,
+  postRefreshToken,
+  postUser,
+  putUserTags,
+} from '../../services/users/userService'
+import { ILoginRequestDTO, ILoginResponseDTO } from '../../shared/ILogin'
 // Storage
 // import AsyncStorage from '@react-native-async-storage/async-storage'
-import { TokenType } from '../../shared/ISignUp'
+import { IRefreshToken } from '../../shared/IRefreshToken'
+import { ISignUpRequestDTO } from '../../shared/ISignUp'
+import { TokenType } from '../../shared/IUser'
+import { parseJwt } from '../../utils/token'
 
 interface AuthContextDataProps {
-    loading: boolean
-    signed: boolean
-    userData?: TokenType
-    signIn: ({ email, password }: ILoginRequestDTO) => Promise<any> // TODO:
-    signUp: (user: Partial<ISignUp>) => Promise<any> // TODO:
-    signOut: () => void | Promise<void>
+  loading: boolean
+  signed: boolean
+  userData?: TokenType
+  refreshToken: () => Promise<IRefreshToken>
+  signIn: ({ email, password }: ILoginRequestDTO) => Promise<ILoginResponseDTO>
+  signUp: (user: ISignUpRequestDTO) => Promise<ISignUpRequestDTO>
+  signOut: () => void | Promise<void>
+  updateUserTags: (userId: number, tagsId: number[]) => Promise<number[]>
 }
 
 interface AuthContextProviderProps {
-    children: ReactNode
-    token?: string
+  children: ReactNode
+  token?: string
 }
 
-const AuthContext = createContext<AuthContextDataProps>({
-    loading: false,
-    signed: false,
-    userData: undefined,
-    signIn: () => Promise.reject(),
-    signOut: () => Promise.reject(),
-    signUp: () => Promise.reject(),
+export const AuthContext = createContext<AuthContextDataProps>({
+  loading: false,
+  signed: false,
+  userData: undefined,
+  refreshToken: () => Promise.reject(),
+  signIn: () => Promise.reject(),
+  signOut: () => Promise.reject(),
+  signUp: () => Promise.reject(),
+  updateUserTags: () => Promise.reject(),
 })
 
-function AuthProvider({ children, token: tkn }: AuthContextProviderProps) {
-    const [loading, setLoading] = useState<boolean>(false)
-    const [token, setToken] = useState<string>(tkn)
-    const signed = useMemo(() => Boolean(token), [token])
+export function AuthProvider({
+  children,
+  token: tkn,
+}: AuthContextProviderProps) {
+  const [loading, setLoading] = useState<boolean>(false)
+  const [token, setToken] = useState<string>(tkn)
+  const [authInterceptor, setAuthInterceptor] = useState<number>(undefined)
+  const signed = useMemo(() => Boolean(token), [token])
 
-    const userData = useMemo(() => {
-        return parseJwt(token)
-    }, [token])
+  const userData = useMemo(() => {
+    return parseJwt(token)
+  }, [token])
 
-    async function signIn(user: ILoginRequestDTO) {
-        const { email, password } = user
-        try {
-            setLoading(true)
-            const resp = await postLogin(email, password)
-            // await AsyncStorage.setItem('token', resp.token)
-            setToken(resp.token)
+  async function refreshToken() {
+    try {
+      setLoading(true)
+      const resp = await postRefreshToken()
+      setToken(resp.refreshToken)
 
-            return resp
-        } catch (error) {
-            console.log(error)
-            // TODO: Toast de erro
-            throw error
-        } finally {
-            setLoading(false)
-        }
+      return resp
+    } catch (error) {
+      console.log(error)
+      // TODO: Toast de erro
+      throw error
+    } finally {
+      setLoading(false)
     }
+  }
 
-    async function signUp({
-        name,
+  async function signIn(user: ILoginRequestDTO) {
+    const { email, password } = user
+    try {
+      setLoading(true)
+      const resp = await postLogin(email, password)
+      // await AsyncStorage.setItem('token', resp.token)
+      setToken(resp.token)
+
+      return resp
+    } catch (error) {
+      console.log(error)
+      // TODO: Toast de erro
+      throw error
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function signUp({
+    firstName,
+    lastName,
+    email,
+    isActive,
+    userName,
+    communities,
+    description,
+  }: ISignUpRequestDTO) {
+    try {
+      setLoading(true)
+      const resp = await postUser({
+        firstName,
         lastName,
-        college,
         email,
-        password,
-        confirmPassword,
-    }: ISignUp) {
-        try {
-            setLoading(true)
-            const resp = await postUser({
-                name,
-                lastName,
-                college,
-                email,
-                password,
-                confirmPassword,
-            })
-            // await signIn({ email, password })
-            // TODO: Toast "Usuario criado com sucesso"
+        userName,
+        isActive,
+        description,
+        communities,
+      })
+      console.log(email)
 
-            return resp
-        } catch (error: any) {
-            console.log(error)
+      await signIn({ email, password: '' })
+      // TODO: Toast "Usuario criado com sucesso"
 
-            // TODO: Toast de erro
+      return resp
+    } catch (error: any) {
+      console.log(error)
 
-            throw error
-        } finally {
-            setLoading(false)
-        }
+      // TODO: Toast de erro
+
+      throw error
+    } finally {
+      setLoading(false)
     }
+  }
 
-    function signOut() {
-        // await AsyncStorage.removeItem('token')
-        setToken(undefined)
+  function signOut() {
+    // await AsyncStorage.removeItem('token')
+    Api.interceptors.request.eject(authInterceptor)
+    setAuthInterceptor(undefined)
+    setToken(undefined)
+  }
+
+  async function updateUserTags(userId: number, tagsId: number[]) {
+    try {
+      setLoading(true)
+      const resp = await putUserTags(userId, tagsId)
+
+      return resp
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setLoading(false)
     }
+  }
 
-    useEffect(() => {
-        Api.interceptors.request.use((config) => {
-            config.headers.Authorization = `Bearer ${token}`
-            return config
-        })
+  useEffect(() => {
+    Api.interceptors.request.eject(authInterceptor)
+    setAuthInterceptor(undefined)
 
-        Api.interceptors.response.use((response) => {
-            if (response.status === 401) {
-                alert('Sessão expirada')
-                void signOut()
-            }
+    const currentInterceptor = Api.interceptors.request.use((config) => {
+      if (!token) return config
+      config.headers.Authorization = `Bearer ${token}`
+      return config
+    })
+    setAuthInterceptor(currentInterceptor)
 
-            return response
-        })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [token])
+    Api.interceptors.response.use((response) => {
+      if (response.status === 401) {
+        alert('Sessão expirada')
+        void signOut()
+      }
 
-    return (
-        <AuthContext.Provider
-            value={{
-                loading,
-                signed,
-                signIn,
-                signOut,
-                signUp,
-                userData,
-            }}
-        >
-            {children}
-        </AuthContext.Provider>
-    )
+      return response
+    })
+  }, [token])
+
+  return (
+    <AuthContext.Provider
+      value={{
+        loading,
+        signed,
+        signIn,
+        signOut,
+        signUp,
+        userData,
+        updateUserTags,
+        refreshToken,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  )
 }
-
-export { AuthContext, AuthProvider }

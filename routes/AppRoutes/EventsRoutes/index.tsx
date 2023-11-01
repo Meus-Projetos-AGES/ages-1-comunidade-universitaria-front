@@ -4,18 +4,20 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/ty
 import { useContext, useState } from 'react'
 import { View } from 'react-native'
 import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
-import { FilterComponent } from '../../../components/FilterComponent'
+import { FilterByTagsComponent } from '../../../components/FilterByTagsComponent'
 import { HeaderComponent } from '../../../components/HeaderComponent'
+import { EventsContext } from '../../../contexts/EventsContext'
 import { CadastroEvento } from '../../../screens/CadastroEvento'
+import { ChooseTagsScreen } from '../../../screens/ChooseTagsScreen'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { IEvent } from '../../../shared/IEvent'
 import EventsListRoutes from './EventsListRoutes'
-import { EventsContext } from '../../../contexts/EventsContext'
 
 export type EventsRoutes = {
-    eventList: undefined
-    eventDetails: { eventId: IEvent['eventId'] }
-    createEvent: undefined
+  eventList: undefined
+  eventDetails: { eventId: IEvent['eventId'] }
+  createEvent: undefined
+  chooseTags: undefined
 }
 
 export type EventsNavigatorRoutesProps = NativeStackNavigationProp<EventsRoutes>
@@ -23,77 +25,82 @@ export type EventsNavigatorRoutesProps = NativeStackNavigationProp<EventsRoutes>
 const { Navigator, Screen } = createNativeStackNavigator<EventsRoutes>()
 
 export default function EventsRoutes() {
-    const navigation = useNavigation<EventsNavigatorRoutesProps>()
-    const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const [filterIsOn, setFilterIsOn] = useState<boolean>(false)
+  const { searchField, setSearchField } = useContext(EventsContext)
 
-    const { searchField, setSearchField } = useContext(EventsContext)
-
-    return (
-        <Navigator
-            screenOptions={{ headerShown: true }}
-            initialRouteName="eventList"
-        >
-            <Screen
-                name="eventList"
-                options={{
-                    header: () => (
-                        <View style={{ paddingBottom: 20 }}>
-                            <HeaderComponent title="Eventos" />
-                            <ActionsBarComponent
-                                actionsButtons={[
-                                    {
-                                        name: 'filter',
-                                        navigationFunction: () =>
-                                            setFilterIsOn(!filterIsOn),
-                                    },
-                                    {
-                                        name: 'plus',
-                                        navigationFunction: () =>
-                                            navigation.navigate('createEvent'),
-                                    },
-                                ]}
-                                searchBarOptions={{
-                                    query: searchField,
-                                    onChangeText: (currentQuery: string) =>
-                                        setSearchField(currentQuery),
-                                }}
-                            />
-                            {filterIsOn ? (
-                                <FilterComponent
-                                    tags={[
-                                        {
-                                            content: 'Esporte',
-                                            isSelected: true,
-                                            onPress: () => {},
-                                        },
-                                    ]}
-                                />
-                            ) : null}
-                        </View>
-                    ),
+  return (
+    <Navigator
+      screenOptions={{ headerShown: true, gestureDirection: 'horizontal' }}
+      initialRouteName="eventList"
+    >
+      <Screen
+        name="eventList"
+        component={EventsListRoutes}
+        options={{
+          header: () => (
+            <View>
+              <HeaderComponent title="Eventos" />
+              <ActionsBarComponent
+                actionsButtons={[
+                  {
+                    name: 'filter',
+                    navigationFunction: () => setFilterIsOn(!filterIsOn),
+                  },
+                  {
+                    name: 'plus',
+                    navigationFunction: () =>
+                      navigation.navigate('createEvent'),
+                  },
+                ]}
+                searchBarOptions={{
+                  query: searchField,
+                  onChangeText: (currentQuery: string) =>
+                    setSearchField(currentQuery),
                 }}
-                component={EventsListRoutes}
+              />
+              {filterIsOn ? (
+                <FilterByTagsComponent
+                  navigationFunction={() => {
+                    navigation.navigate('chooseTags')
+                  }}
+                />
+              ) : null}
+            </View>
+          ),
+        }}
+      />
+      <Screen
+        name="eventDetails"
+        component={EventDetailsScreen}
+        options={{ headerShown: false }}
+      />
+      <Screen
+        name="createEvent"
+        component={CadastroEvento}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Criar evento"
+              canGoBack
+              goBackFunction={() => navigation.navigate('eventList')}
             />
-            <Screen
-                name="eventDetails"
-                component={EventDetailsScreen}
-                options={{ headerShown: false }}
+          ),
+        }}
+      />
+      <Screen
+        name="chooseTags"
+        component={ChooseTagsScreen}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Escolha de Tags"
+              canGoBack
+              goBackFunction={() => navigation.navigate('eventList')}
             />
-            <Screen
-                name="createEvent"
-                component={CadastroEvento}
-                options={{
-                    header: () => (
-                        <HeaderComponent
-                            title="Criar evento"
-                            canGoBack
-                            goBackFunction={() =>
-                                navigation.navigate('eventList')
-                            }
-                        />
-                    ),
-                }}
-            />
-        </Navigator>
-    )
+          ),
+        }}
+      />
+    </Navigator>
+  )
 }

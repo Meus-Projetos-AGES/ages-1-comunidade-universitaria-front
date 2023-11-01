@@ -1,13 +1,25 @@
+import { ITag } from '../ITag'
+
+export interface IEventUser {
+  userId: number
+  fullName: string
+  email: string
+  dateOfBirth: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export interface IEvent {
-    eventId: number
-    title: string
-    description: string
-    date: string
-    address: string
-    spot: string
-    photoURL: string
-    creatorId: number
-    users: string[]
-    price?: number
-    tags: string[]
+  eventId: number
+  title: string
+  description: string
+  date: string
+  address: string
+  spot: string
+  photoURL: string
+  creatorId: number
+  users: IEventUser[]
+  price?: number
+  tags: ITag[]
 }
