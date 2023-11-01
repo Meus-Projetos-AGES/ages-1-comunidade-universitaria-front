@@ -13,7 +13,8 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
-import { TextInput, useTheme } from 'react-native-paper'
+import TextInputMask, { Masks } from 'react-native-mask-input'
+import { useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { DatePickerComponent } from '../../components/DatePickerComponent'
@@ -39,7 +40,7 @@ export function CreateEventScreen() {
     defaultValues: {
       date: today,
       time: today,
-      createEventPriceSchema: { isFree: false },
+      createEventPriceSchema: { isFree: true },
     },
     resolver: zodResolver(createEventSchema),
     mode: 'all',
@@ -234,8 +235,14 @@ export function CreateEventScreen() {
                   onChangeText={onChange}
                   value={value}
                   errorMessage={errors.createEventPriceSchema?.price?.message}
-                  left={<TextInput.Affix text="R$" />}
                   disabled={watch('createEventPriceSchema.isFree')}
+                  render={(props) => (
+                    <TextInputMask
+                      {...props}
+                      mask={Masks.BRL_CURRENCY}
+                      maxLength={10}
+                    />
+                  )}
                 />
               )}
             />
