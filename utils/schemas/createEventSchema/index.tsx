@@ -7,7 +7,7 @@ const createEventPriceSchema = z.discriminatedUnion('isFree', [
   }),
   z.object({
     isFree: z.literal(true),
-    price: z.null(),
+    price: z.null().optional(),
   }),
 ])
 
@@ -15,16 +15,20 @@ export const createEventSchema = z.object({
   eventImage: z.string({ required_error: 'Campo obrigatório' }),
   eventName: z
     .string({ required_error: 'Campo obrigatório' })
-    .trim()
-    .max(250, 'Limite de caracteres atingido'),
+    .max(255, 'Limite de caracteres atingido'),
   address: z
     .string({ required_error: 'Campo obrigatório' })
-    .trim()
-    .max(250, 'Limite de caracteres atingido'),
-  spot: z.string({ required_error: 'Campo obrigatório' }),
+    .max(255, 'Limite de caracteres atingido'),
+  spot: z
+    .string({ required_error: 'Campo obrigatório' })
+    .max(255, 'Limite de caracteres atingido'),
   date: z.coerce.date({ required_error: 'Campo obrigatório' }),
   time: z.coerce.date({ required_error: 'Campo obrigatório' }),
-  description: z.string({ required_error: 'Campo obrigatório' }),
+  description: z
+    .string({ required_error: 'Campo obrigatório' })
+    .max(1000, 'Limite de caracteres atingido'),
   createEventPriceSchema,
-  tags: z.array(z.number({ required_error: 'Campo obrigatório' })),
+  tags: z
+    .array(z.number({ required_error: 'Campo obrigatório' }))
+    .min(1, 'Escolha pelo menos 1 tag'),
 })
