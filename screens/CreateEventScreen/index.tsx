@@ -5,7 +5,6 @@ import * as ImagePicker from 'expo-image-picker'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
-  Image,
   Keyboard,
   Platform,
   Pressable,
@@ -14,17 +13,15 @@ import {
   View,
 } from 'react-native'
 import TextInputMask, { Masks } from 'react-native-mask-input'
-import { useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { DatePickerComponent } from '../../components/DatePickerComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { UploadImageComponent } from '../../components/UploadImageComponent'
 import { ICreateEvent } from '../../shared/ICreateEvent'
-import { theme } from '../../theme'
 import { createEventSchema } from '../../utils/schemas/createEventSchema'
 
 export function CreateEventScreen() {
-  const { colors } = useTheme<typeof theme>()
   // const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const today = new Date()
   const [showDate, setShowDate] = useState(true)
@@ -64,50 +61,62 @@ export function CreateEventScreen() {
     setValue('time', currentTime as Date)
   }
 
-  async function handleUserPhotoSelected() {
-    setPhotoIsLoading(true)
-
+  async function handleRequestMediaLibraryPermission() {
     try {
-      const photoSelected = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        aspect: [16, 9],
-        allowsEditing: true,
-      })
-
-      if (photoSelected.canceled) {
-        return
-      }
-
-      if (photoSelected.assets[0].uri) {
-        await FileSystem.getInfoAsync(photoSelected.assets[0].uri)
-
-        if (
-          photoSelected.assets[0].fileSize &&
-          photoSelected.assets[0].fileSize / 1024 / 1024 <= 4
-        ) {
-          console.log('Upload sucessfull')
-        }
-
-        setValue('eventImage', photoSelected.assets[0].uri)
-      }
+      return await ImagePicker.requestMediaLibraryPermissionsAsync(true)
     } catch (error) {
       console.log(error)
-    } finally {
-      setPhotoIsLoading(false)
+    }
+  }
+
+  async function handleUserPhotoSelected() {
+    const permission = await handleRequestMediaLibraryPermission()
+
+    if (permission.granted) {
+      try {
+        setPhotoIsLoading(true)
+
+        const photoSelected = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          aspect: [16, 9],
+          allowsEditing: true,
+        })
+
+        if (photoSelected.canceled) {
+          return
+        }
+
+        if (photoSelected.assets[0].uri) {
+          await FileSystem.getInfoAsync(photoSelected.assets[0].uri)
+
+          if (
+            photoSelected.assets[0].fileSize &&
+            photoSelected.assets[0].fileSize / 1024 / 1024 <= 4
+          ) {
+            console.log('Upload sucessfull')
+          }
+
+          setValue('eventImage', photoSelected.assets[0].uri)
+        }
+      } catch (error) {
+        console.log(error)
+      } finally {
+        setPhotoIsLoading(false)
+      }
     }
   }
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        {/* <ImageComponent label="Foto do evento" /> */}
-        <View
-          style={{ flex: 1, backgroundColor: colors.lightBlue }}
+        <UploadImageComponent
           // eslint-disable-next-line @typescript-eslint/no-misused-promises
-          onTouchEnd={handleUserPhotoSelected}
-        >
-          <Image source={{ uri: watch('eventImage') }} height={150} />
-        </View>
+          onPress={handleUserPhotoSelected}
+          image={watch('eventImage')}
+          loading={photoIsLoading}
+          canDelete
+          onPressDelete={() => setValue('eventImage', null)}
+        />
         <View
           style={{
             flex: 1,
