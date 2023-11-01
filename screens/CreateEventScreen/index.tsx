@@ -70,8 +70,7 @@ export function CreateEventScreen() {
     try {
       const photoSelected = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        quality: 1,
-        aspect: [4, 4],
+        aspect: [16, 9],
         allowsEditing: true,
       })
 
@@ -80,13 +79,11 @@ export function CreateEventScreen() {
       }
 
       if (photoSelected.assets[0].uri) {
-        const photoInfo = await FileSystem.getInfoAsync(
-          photoSelected.assets[0].uri,
-        )
+        await FileSystem.getInfoAsync(photoSelected.assets[0].uri)
 
         if (
           photoSelected.assets[0].fileSize &&
-          photoSelected.assets[0].fileSize / 1024 / 1024 > 2
+          photoSelected.assets[0].fileSize / 1024 / 1024 <= 4
         ) {
           console.log('Upload sucessfull')
         }
