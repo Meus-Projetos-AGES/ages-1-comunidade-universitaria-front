@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import { zodResolver } from '@hookform/resolvers/zod'
 import { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import * as FileSystem from 'expo-file-system'
@@ -13,16 +15,19 @@ import {
   View,
 } from 'react-native'
 import TextInputMask, { Masks } from 'react-native-mask-input'
+import { useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { DatePickerComponent } from '../../components/DatePickerComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { UploadImageComponent } from '../../components/UploadImageComponent'
 import { ICreateEvent } from '../../shared/ICreateEvent'
+import { theme } from '../../theme'
 import { createEventSchema } from '../../utils/schemas/createEventSchema'
 
 export function CreateEventScreen() {
   // const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const { colors } = useTheme<typeof theme>()
   const today = new Date()
   const [showDate, setShowDate] = useState(true)
   const [showTime, setShowTime] = useState(false)
@@ -48,7 +53,6 @@ export function CreateEventScreen() {
     if (Platform.OS === 'android') {
       setShowDate(false)
     }
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     setValue('date', currentDate as Date)
   }
 
@@ -57,7 +61,6 @@ export function CreateEventScreen() {
     if (Platform.OS === 'android') {
       setShowTime(false)
     }
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     setValue('time', currentTime as Date)
   }
 
@@ -110,7 +113,6 @@ export function CreateEventScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
-          // eslint-disable-next-line @typescript-eslint/no-misused-promises
           onPress={handleUserPhotoSelected}
           image={watch('eventImage')}
           loading={photoIsLoading}
@@ -213,6 +215,8 @@ export function CreateEventScreen() {
                   onChangeText={onChange}
                   value={value}
                   errorMessage={errors.description?.message}
+                  multiline
+                  contentStyle={{ height: 100, color: colors.gray500 }}
                 />
               )}
             />
