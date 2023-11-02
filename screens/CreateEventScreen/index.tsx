@@ -2,8 +2,7 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { zodResolver } from '@hookform/resolvers/zod'
 import { DateTimePickerEvent } from '@react-native-community/datetimepicker'
-import * as FileSystem from 'expo-file-system'
-import * as ImagePicker from 'expo-image-picker'
+import { ImagePickerOptions } from 'expo-image-picker'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
@@ -25,14 +24,15 @@ import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
 import { requestMediaLibraryPermission } from '../../utils/requestMediaLibraryPermission'
 import { createEventSchema } from '../../utils/schemas/createEventSchema'
+import { uploadImage } from '../../utils/uploadImage'
 
 export function CreateEventScreen() {
   // const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { colors } = useTheme<typeof theme>()
-  const today = new Date()
   const [showDate, setShowDate] = useState(true)
   const [showTime, setShowTime] = useState(false)
-  const [photoIsLoading, setPhotoIsLoading] = useState(false)
+  const [imageIsLoading, setImageIsLoading] = useState(false)
+  const today = new Date()
   const {
     control,
     handleSubmit,
@@ -48,6 +48,9 @@ export function CreateEventScreen() {
     resolver: zodResolver(createEventSchema),
     mode: 'all',
   })
+  const createEventUploadOptions: ImagePickerOptions = {
+    aspect: [16, 9],
+  }
 
   function onChangeDate(event: DateTimePickerEvent, date?: Date | undefined) {
     const currentDate = date
@@ -65,39 +68,23 @@ export function CreateEventScreen() {
     setValue('time', currentTime as Date)
   }
 
-  async function handleUserPhotoSelected() {
+  async function handleUploadImage() {
     const permission = await requestMediaLibraryPermission()
 
     if (permission.granted) {
       try {
-        setPhotoIsLoading(true)
+        setImageIsLoading(true)
 
-        const photoSelected = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: ImagePicker.MediaTypeOptions.Images,
-          aspect: [16, 9],
-          allowsEditing: true,
+        const resp = await uploadImage({
+          setValue,
+          uploadOptions: createEventUploadOptions,
         })
 
-        if (photoSelected.canceled) {
-          return
-        }
-
-        if (photoSelected.assets[0].uri) {
-          await FileSystem.getInfoAsync(photoSelected.assets[0].uri)
-
-          if (
-            photoSelected.assets[0].fileSize &&
-            photoSelected.assets[0].fileSize / 1024 / 1024 <= 4
-          ) {
-            console.log('Upload sucessfull')
-          }
-
-          setValue('eventImage', photoSelected.assets[0].uri)
-        }
+        return resp
       } catch (error) {
-        console.log(error)
+        console.error(error)
       } finally {
-        setPhotoIsLoading(false)
+        setImageIsLoading(false)
       }
     }
   }
@@ -106,9 +93,9 @@ export function CreateEventScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
-          onPress={handleUserPhotoSelected}
+          onPress={handleUploadImage}
           image={watch('eventImage')}
-          loading={photoIsLoading}
+          loading={imageIsLoading}
           canDelete
           onPressDelete={() => setValue('eventImage', null)}
         />
