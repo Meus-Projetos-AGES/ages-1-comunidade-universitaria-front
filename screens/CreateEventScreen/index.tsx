@@ -23,6 +23,7 @@ import { InputComponent } from '../../components/InputComponent'
 import { UploadImageComponent } from '../../components/UploadImageComponent'
 import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
+import { requestMediaLibraryPermission } from '../../utils/requestMediaLibraryPermission'
 import { createEventSchema } from '../../utils/schemas/createEventSchema'
 
 export function CreateEventScreen() {
@@ -64,16 +65,8 @@ export function CreateEventScreen() {
     setValue('time', currentTime as Date)
   }
 
-  async function handleRequestMediaLibraryPermission() {
-    try {
-      return await ImagePicker.requestMediaLibraryPermissionsAsync(true)
-    } catch (error) {
-      console.log(error)
-    }
-  }
-
   async function handleUserPhotoSelected() {
-    const permission = await handleRequestMediaLibraryPermission()
+    const permission = await requestMediaLibraryPermission()
 
     if (permission.granted) {
       try {
