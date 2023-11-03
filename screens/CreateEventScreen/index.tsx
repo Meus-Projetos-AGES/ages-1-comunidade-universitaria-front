@@ -8,7 +8,6 @@ import { Controller, useForm } from 'react-hook-form'
 import {
   Keyboard,
   Platform,
-  Pressable,
   ScrollView,
   TouchableWithoutFeedback,
   View,
@@ -29,10 +28,10 @@ import { uploadImage } from '../../utils/uploadImage'
 export function CreateEventScreen() {
   // const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { colors } = useTheme<typeof theme>()
-  const [showDate, setShowDate] = useState(true)
-  const [showTime, setShowTime] = useState(false)
   const [imageIsLoading, setImageIsLoading] = useState(false)
-  const today = new Date()
+  const [showDate, setShowDate] = useState(false)
+  const [showTime, setShowTime] = useState(false)
+
   const {
     control,
     handleSubmit,
@@ -41,8 +40,8 @@ export function CreateEventScreen() {
     setValue,
   } = useForm<ICreateEvent>({
     defaultValues: {
-      date: today,
-      time: today,
+      date: new Date(),
+      time: new Date(),
       createEventPriceSchema: { isFree: true },
     },
     resolver: zodResolver(createEventSchema),
@@ -50,22 +49,6 @@ export function CreateEventScreen() {
   })
   const createEventUploadOptions: ImagePickerOptions = {
     aspect: [16, 9],
-  }
-
-  function onChangeDate(event: DateTimePickerEvent, date?: Date | undefined) {
-    const currentDate = date
-    if (Platform.OS === 'android') {
-      setShowDate(false)
-    }
-    setValue('date', currentDate as Date)
-  }
-
-  function onChangeTime(event: DateTimePickerEvent, time?: Date | undefined) {
-    const currentTime = time
-    if (Platform.OS === 'android') {
-      setShowTime(false)
-    }
-    setValue('time', currentTime as Date)
   }
 
   async function handleUploadImage() {
@@ -87,6 +70,22 @@ export function CreateEventScreen() {
         setImageIsLoading(false)
       }
     }
+  }
+
+  function onChangeDate(event: DateTimePickerEvent, date?: Date | undefined) {
+    const currentDate = date
+    if (Platform.OS === 'android') {
+      setShowDate(false)
+    }
+    setValue('date', currentDate as Date)
+  }
+
+  function onChangeTime(event: DateTimePickerEvent, time?: Date | undefined) {
+    const currentTime = time
+    if (Platform.OS === 'android') {
+      setShowTime(false)
+    }
+    setValue('time', currentTime as Date)
   }
 
   return (
@@ -148,43 +147,41 @@ export function CreateEventScreen() {
                 />
               )}
             />
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              <Controller
-                control={control}
-                name="date"
-                render={({ field: { value } }) => (
-                  <Pressable
-                    style={{ flex: 1 }}
-                    onPress={() => setShowDate(true)}
-                  >
+            <View style={{ flex: 1, flexDirection: 'row', gap: 10 }}>
+              <View style={{ flex: 1 }}>
+                <Controller
+                  control={control}
+                  name="date"
+                  render={({ field: { value } }) => (
                     <DatePickerComponent
-                      value={value}
+                      onChange={onChangeDate}
                       mode="date"
-                      onChangeDate={onChangeDate}
-                      placeholder={value?.toLocaleDateString('pt-br')}
-                      show={showDate}
-                    />
-                  </Pressable>
-                )}
-              />
-              <Controller
-                control={control}
-                name="time"
-                render={({ field: { value } }) => (
-                  <Pressable
-                    style={{ flex: 1 }}
-                    onPress={() => setShowTime(true)}
-                  >
-                    <DatePickerComponent
                       value={value}
-                      mode="time"
-                      onChangeDate={onChangeTime}
-                      placeholder={value?.toLocaleTimeString('pt-br')}
-                      show={showTime}
+                      show={showDate}
+                      placeholder={value.toLocaleDateString('pt-br')}
+                      onPress={() => setShowDate(!showDate)}
                     />
-                  </Pressable>
-                )}
-              />
+                  )}
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Controller
+                  control={control}
+                  name="time"
+                  render={({ field: { value } }) => (
+                    <DatePickerComponent
+                      onChange={onChangeTime}
+                      mode="time"
+                      value={value}
+                      show={showTime}
+                      placeholder={value
+                        .toLocaleTimeString('pt-br')
+                        .slice(0, 5)}
+                      onPress={() => setShowTime(!showTime)}
+                    />
+                  )}
+                />
+              </View>
             </View>
             <Controller
               control={control}
@@ -196,7 +193,12 @@ export function CreateEventScreen() {
                   value={value}
                   errorMessage={errors.description?.message}
                   multiline
-                  contentStyle={{ height: 100, color: colors.gray500 }}
+                  numberOfLines={8}
+                  contentStyle={{
+                    height: 100,
+                    color: colors.gray500,
+                    top: Platform.OS === 'android' ? 10 : 0,
+                  }}
                 />
               )}
             />

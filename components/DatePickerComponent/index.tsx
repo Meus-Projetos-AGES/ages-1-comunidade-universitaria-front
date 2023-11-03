@@ -2,46 +2,50 @@ import {
   default as DateTimePicker,
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker'
-import { Platform, View } from 'react-native'
-import DateTimePickerModal from 'react-native-modal-datetime-picker'
+import { Platform, Pressable } from 'react-native'
 import { Button, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
 interface DatePickerProps {
   value: Date | string
-  onChangeDate: (event: DateTimePickerEvent, date?: Date | undefined) => void
+  onChange: (event: DateTimePickerEvent, date?: Date | undefined) => void
   mode: 'date' | 'time'
   placeholder?: string
   show: boolean
+  onPress?: () => void
 }
 
 export function DatePickerComponent({
   value,
-  onChangeDate,
+  onChange,
   mode,
   placeholder,
   show,
+  onPress,
 }: DatePickerProps) {
   const { colors } = useTheme<typeof theme>()
 
   return Platform.OS === 'android' ? (
-    <View>
+    <Pressable style={{ flex: 1 }} onPress={onPress}>
       {show ? (
-        <DateTimePickerModal
-          date={value as Date}
-          isVisible={show}
+        <DateTimePicker
+          value={value as Date}
           mode={mode}
-          onConfirm={() => {}}
-          onCancel={() => {}}
+          is24Hour
+          onChange={onChange}
+          minimumDate={new Date()}
         />
       ) : null}
       <Button
         style={{
-          width: '100%',
-          minHeight: 16,
+          flex: 1,
+          alignItems: 'flex-start',
+          justifyContent: 'center',
           paddingHorizontal: 6,
           borderRadius: 12,
           borderWidth: 1,
+          paddingVertical: 12,
+          borderColor: '#BBB',
         }}
         labelStyle={{
           color: colors.gray500,
@@ -51,14 +55,15 @@ export function DatePickerComponent({
       >
         {placeholder}
       </Button>
-    </View>
+    </Pressable>
   ) : (
     <DateTimePicker
       value={value as Date}
       mode={mode}
       is24Hour
-      onChange={onChangeDate}
+      onChange={onChange}
       minimumDate={new Date()}
+      locale="pt-BR"
     />
   )
 }
