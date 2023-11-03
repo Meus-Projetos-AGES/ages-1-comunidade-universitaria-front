@@ -1,52 +1,53 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-import { zodResolver } from '@hookform/resolvers/zod'
 import { DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import { useNavigation } from '@react-navigation/native'
 import { ImagePickerOptions } from 'expo-image-picker'
 import { useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 import {
   Keyboard,
   Platform,
   ScrollView,
+  TouchableOpacity,
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
 import TextInputMask, { Masks } from 'react-native-mask-input'
-import { useTheme } from 'react-native-paper'
+import { ActivityIndicator, Text, useTheme } from 'react-native-paper'
+import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { DatePickerComponent } from '../../components/DatePickerComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { TagComponent } from '../../components/TagComponent'
 import { UploadImageComponent } from '../../components/UploadImageComponent'
+import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
+import { Queries } from '../../services/query'
+import { fetchTags } from '../../services/tags/tagService'
 import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
 import { requestMediaLibraryPermission } from '../../utils/requestMediaLibraryPermission'
-import { createEventSchema } from '../../utils/schemas/createEventSchema'
 import { uploadImage } from '../../utils/uploadImage'
 
 export function CreateEventScreen() {
-  // const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { colors } = useTheme<typeof theme>()
   const [imageIsLoading, setImageIsLoading] = useState(false)
   const [showDate, setShowDate] = useState(false)
   const [showTime, setShowTime] = useState(false)
-
   const {
     control,
     handleSubmit,
     formState: { errors },
     watch,
     setValue,
-  } = useForm<ICreateEvent>({
-    defaultValues: {
-      date: new Date(),
-      time: new Date(),
-      createEventPriceSchema: { isFree: true },
-    },
-    resolver: zodResolver(createEventSchema),
-    mode: 'all',
+  } = useFormContext<ICreateEvent>()
+  const { fields, append, remove } = useFieldArray<ICreateEvent>({
+    control,
+    name: 'tags',
   })
+  const { data: tags, isLoading } = useQuery([Queries.GET_TAGS], fetchTags, {})
   const createEventUploadOptions: ImagePickerOptions = {
     aspect: [16, 9],
   }
@@ -230,7 +231,6 @@ export function CreateEventScreen() {
                     errorMessage={
                       errors.createEventPriceSchema?.price?.message as string
                     }
-                    disabled={watch('createEventPriceSchema.isFree')}
                     render={(props) => (
                       <TextInputMask
                         {...props}
@@ -242,16 +242,79 @@ export function CreateEventScreen() {
                 )}
               />
             )}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingVertical: 10,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 14,
+                  fontFamily: 'sora-semibold',
+                  color: colors.gray700,
+                }}
+              >
+                Escolha as tags:
+              </Text>
+              <Text
+                style={{
+                  color: colors.error,
+                  fontFamily: 'sora-medium',
+                  fontSize: 12,
+                }}
+              >
+                {errors.tags?.message}
+              </Text>
+            </View>
             <Controller
               control={control}
               name="tags"
-              render={({ field: { onChange, value } }) => (
-                <InputComponent
-                  placeholder="Tags #"
-                  onChangeText={onChange}
-                  // value={[0]}
-                  errorMessage={errors.tags?.message}
-                />
+              render={() => (
+                <View
+                  style={{
+                    flex: 1,
+                    flexDirection: 'row',
+                    gap: 10,
+                    flexWrap: 'wrap',
+                    justifyContent: isLoading ? 'center' : 'flex-start',
+                  }}
+                >
+                  {isLoading ? (
+                    <ActivityIndicator animating />
+                  ) : (
+                    tags?.map(({ tagId, label }) => (
+                      <TagComponent
+                        key={tagId}
+                        content={label}
+                        onPress={
+                          // eslint-disable-next-line no-extra-boolean-cast
+                          !!fields.find((tagAux) => tagAux?.tagId === tagId)
+                            ? () =>
+                                remove(
+                                  fields.findIndex(
+                                    (tagAux) => tagAux.tagId === tagId,
+                                  ),
+                                )
+                            : () => append({ tagId, label })
+                        }
+                        isSelected={
+                          !!fields.find((tagAux) => tagAux?.tagId === tagId)
+                        }
+                      />
+                    ))
+                  )}
+                  <TouchableOpacity
+                    style={{ paddingLeft: 10, paddingTop: 4 }}
+                    // onPress={() => navigation.navigate('chooseTags')}
+                  >
+                    <Text style={{ fontSize: 12, color: colors.primary }}>
+                      Ver todas
+                    </Text>
+                  </TouchableOpacity>
+                </View>
               )}
             />
           </View>
@@ -262,7 +325,7 @@ export function CreateEventScreen() {
                 // await postEvent(watch())
                 // await queryClient.invalidateQueries(Queries.GET_EVENTS)
                 // navigation.goBack()
-                console.log('ola')
+                console.log(watch())
               })}
             />
           </View>

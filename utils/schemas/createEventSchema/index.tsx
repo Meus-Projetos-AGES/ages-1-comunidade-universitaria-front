@@ -9,7 +9,7 @@ const createEventPriceSchema = z.discriminatedUnion('isFree', [
   }),
   z.object({
     isFree: z.literal(true),
-    price: z.literal(null),
+    price: z.string().optional(),
   }),
 ])
 
@@ -35,6 +35,12 @@ export const createEventSchema = z.object({
     .max(1000, 'Limite de caracteres atingido'),
   createEventPriceSchema,
   tags: z
-    .array(z.number({ required_error: 'Campo obrigatório' }))
-    .min(1, 'Escolha pelo menos 1 tag'),
+    .array(
+      z.object({
+        tagId: z.number(),
+        label: z.string(),
+      }),
+    )
+    .min(1, 'Escolha pelo menos 1 tag')
+    .max(3, 'Escolha no máximo 3 tags'),
 })
