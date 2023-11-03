@@ -217,27 +217,31 @@ export function CreateEventScreen() {
                 />
               )}
             />
-            <Controller
-              control={control}
-              name="createEventPriceSchema.price"
-              render={({ field: { onChange, value } }) => (
-                <InputComponent
-                  keyboardType="numeric"
-                  placeholder="Preço"
-                  onChangeText={onChange}
-                  value={value}
-                  errorMessage={errors.createEventPriceSchema?.price?.message}
-                  disabled={watch('createEventPriceSchema.isFree')}
-                  render={(props) => (
-                    <TextInputMask
-                      {...props}
-                      mask={Masks.BRL_CURRENCY}
-                      maxLength={10}
-                    />
-                  )}
-                />
-              )}
-            />
+            {!watch('createEventPriceSchema.isFree') && (
+              <Controller
+                control={control}
+                name="createEventPriceSchema.price"
+                render={({ field: { onChange, value } }) => (
+                  <InputComponent
+                    keyboardType="numeric"
+                    placeholder="Preço"
+                    onChangeText={onChange}
+                    value={value}
+                    errorMessage={
+                      errors.createEventPriceSchema?.price?.message as string
+                    }
+                    disabled={watch('createEventPriceSchema.isFree')}
+                    render={(props) => (
+                      <TextInputMask
+                        {...props}
+                        mask={Masks.BRL_CURRENCY}
+                        maxLength={10}
+                      />
+                    )}
+                  />
+                )}
+              />
+            )}
             <Controller
               control={control}
               name="tags"

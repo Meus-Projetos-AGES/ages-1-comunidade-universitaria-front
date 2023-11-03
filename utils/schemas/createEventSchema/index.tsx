@@ -3,7 +3,9 @@ import { z } from 'zod'
 const createEventPriceSchema = z.discriminatedUnion('isFree', [
   z.object({
     isFree: z.literal(false),
-    price: z.string({ required_error: 'Campo obrigatório' }),
+    price: z
+      .string({ required_error: 'Campo obrigatório' })
+      .min(1, 'Campo obrigatório'),
   }),
   z.object({
     isFree: z.literal(true),
