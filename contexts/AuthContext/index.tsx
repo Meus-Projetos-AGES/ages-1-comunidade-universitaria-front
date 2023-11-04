@@ -58,6 +58,7 @@ export function AuthProvider({
     try {
       setLoading(true)
       const resp = await postRefreshToken()
+      await AsyncStorage.setItem('token', resp.refreshToken)
       setToken(resp.refreshToken)
 
       return resp
