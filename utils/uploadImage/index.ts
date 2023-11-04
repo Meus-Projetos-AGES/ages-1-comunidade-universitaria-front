@@ -38,6 +38,6 @@ export async function uploadImage({
       console.log('Upload sucessfull')
     }
 
-    setValue('eventImage', photoSelected.assets[0].uri)
+    setValue('photoURL', photoSelected.assets[0].uri)
   }
 }

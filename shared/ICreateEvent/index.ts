@@ -6,9 +6,10 @@ export type ICreateEvent = z.infer<typeof createEventSchema>
 export interface ICreateEventRequest {
   title: string
   description: string
-  date: string
+  date: Date
   address: string
   spot: string
+  price?: number
   photoURL: string
   tags: number[]
   creatorId: number

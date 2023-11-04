@@ -3,7 +3,7 @@
 import { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useNavigation } from '@react-navigation/native'
 import { ImagePickerOptions } from 'expo-image-picker'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 import {
   Keyboard,
@@ -22,8 +22,10 @@ import { DatePickerComponent } from '../../components/DatePickerComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { TagComponent } from '../../components/TagComponent'
 import { UploadImageComponent } from '../../components/UploadImageComponent'
+import { AuthContext } from '../../contexts/AuthContext'
+import { EventsContext } from '../../contexts/EventsContext'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
-import { Queries } from '../../services/query'
+import { Queries, queryClient } from '../../services/query'
 import { fetchTags } from '../../services/tags/tagService'
 import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
@@ -33,6 +35,8 @@ import { uploadImage } from '../../utils/uploadImage'
 export function CreateEventScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { colors } = useTheme<typeof theme>()
+  const { createEvent, loading } = useContext(EventsContext)
+  const { userData } = useContext(AuthContext)
   const [imageIsLoading, setImageIsLoading] = useState(false)
   const [showDate, setShowDate] = useState(false)
   const [showTime, setShowTime] = useState(false)
@@ -42,6 +46,7 @@ export function CreateEventScreen() {
     formState: { errors },
     watch,
     setValue,
+    reset,
   } = useFormContext<ICreateEvent>()
   const { fields, append, remove } = useFieldArray<ICreateEvent>({
     control,
@@ -89,15 +94,44 @@ export function CreateEventScreen() {
     setValue('time', currentTime as Date)
   }
 
+  async function handleCreateEvent() {
+    const {
+      // time,
+      // createEventPriceSchema: { isFree, price },
+      tags,
+      address,
+      date,
+      description,
+      photoURL,
+      spot,
+      title,
+    } = watch()
+
+    await createEvent({
+      creatorId: userData.userId,
+      tags: tags.map(({ tagId }) => tagId),
+      price: 0,
+      address,
+      date,
+      description,
+      photoURL,
+      spot,
+      title,
+    })
+    await queryClient.invalidateQueries(Queries.GET_EVENTS)
+    reset()
+    navigation.navigate('eventList')
+  }
+
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
           onPress={handleUploadImage}
-          image={watch('eventImage')}
+          image={watch('photoURL')}
           loading={imageIsLoading}
           canDelete
-          onPressDelete={() => setValue('eventImage', null)}
+          onPressDelete={() => setValue('photoURL', null)}
         />
         <View
           style={{
@@ -114,13 +148,13 @@ export function CreateEventScreen() {
           >
             <Controller
               control={control}
-              name="eventName"
+              name="title"
               render={({ field: { onChange, value } }) => (
                 <InputComponent
                   placeholder="Nome do evento"
                   onChangeText={onChange}
                   value={value}
-                  errorMessage={errors.eventName?.message}
+                  errorMessage={errors.title?.message}
                 />
               )}
             />
@@ -320,13 +354,9 @@ export function CreateEventScreen() {
           </View>
           <View style={{ paddingTop: 30 }}>
             <ButtonComponent
+              isLoading={loading}
               content="Concluir"
-              onPress={handleSubmit(() => {
-                // await postEvent(watch())
-                // await queryClient.invalidateQueries(Queries.GET_EVENTS)
-                // navigation.goBack()
-                console.log(watch())
-              })}
+              onPress={handleSubmit(handleCreateEvent)}
             />
           </View>
         </View>

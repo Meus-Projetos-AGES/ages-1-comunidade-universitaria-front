@@ -1,12 +1,9 @@
-import dayjs from 'dayjs'
-import customParseFormat from 'dayjs/plugin/customParseFormat'
-import { ICadastroEvento } from '../../shared/ICreateEvent'
+import { ICreateEventRequest } from '../../shared/ICreateEvent'
 import { IEvent } from '../../shared/IEvent'
 import { ITag } from '../../shared/ITag'
 import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
-dayjs.extend(customParseFormat)
 /**
  * Busca todos os eventos cadastrados
  */
@@ -26,24 +23,8 @@ export const fetchEventById = async (id: number): Promise<IEvent> => {
   return res.data
 }
 
-export const postEvent = async (
-  cadastroEvento: ICadastroEvento,
-): Promise<IEvent> => {
-  const date = dayjs(
-    `${cadastroEvento.date} ${cadastroEvento.time}`,
-    'DD/MM/YYYY HH:mm',
-  )
-
-  const event: Partial<IEvent> = {
-    title: cadastroEvento.eventName,
-    description: cadastroEvento.description,
-    date: date.format(),
-    address: cadastroEvento.address,
-    spot: cadastroEvento.spot,
-    photoURL: 'https://picsum.photos/700',
-  }
-
-  const res = await Api.post<IEvent>(eventUrl, event)
+export const postEvent = async (newEvent: ICreateEventRequest) => {
+  const res = await Api.post<IEvent>(eventUrl, newEvent)
   return res.data
 }
 

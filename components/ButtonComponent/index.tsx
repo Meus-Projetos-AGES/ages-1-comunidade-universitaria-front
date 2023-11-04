@@ -28,13 +28,18 @@ export function ButtonComponent({
           width: '100%',
           borderRadius: 50,
           borderWidth: 1,
-          borderColor: mode === 'outlined' ? colors.gray400 : colors.primary,
+          borderColor: isLoading
+            ? 'transparent'
+            : mode === 'outlined'
+            ? colors.gray400
+            : colors.primary,
         },
         customButtonStyles,
       ]}
       mode={mode}
       onPress={onPress}
       loading={isLoading}
+      disabled={isLoading}
     >
       <Text
         style={[

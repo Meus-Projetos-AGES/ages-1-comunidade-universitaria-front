@@ -14,8 +14,8 @@ const createEventPriceSchema = z.discriminatedUnion('isFree', [
 ])
 
 export const createEventSchema = z.object({
-  eventImage: z.string({ required_error: 'Campo obrigatório' }),
-  eventName: z
+  photoURL: z.string({ required_error: 'Campo obrigatório' }),
+  title: z
     .string({ required_error: 'Campo obrigatório' })
     .min(1, 'Campo obrigatório')
     .max(255, 'Limite de caracteres atingido'),
