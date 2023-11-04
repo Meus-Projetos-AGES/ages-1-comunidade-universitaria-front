@@ -1,5 +1,5 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { useCallback } from 'react'
+import { useCallback, useContext, useState, useEffect } from 'react'
 import {
   Dimensions,
   Image,
@@ -10,26 +10,59 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
-import { IconButton, useTheme } from 'react-native-paper'
+import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
-import { fetchEventById } from '../../services/events/eventService'
+import { fetchEventById, fetchEvents, subscribeUser, unsubscribeUser } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
+import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
+import { AuthContext } from '../../contexts/AuthContext'
 
 // TODO: CHANGE THIS
 const isEventOwner = false
-const isUserSubscribed = false
 
 const EventDetailsScreen = () => {
+  const [visible, setVisible] = useState(false)
+  const [subscribed, setSubscribed] = useState(false)
+  const showModal = () => setVisible(true)
+  const hideModal = () => setVisible(false)
   const { colors } = useTheme<typeof theme>()
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
+  const { userData } = useContext(AuthContext)
 
   const navigation = useNavigation<AppNavigatorRoutesProps>()
+
+  const toggleRSVP = () => {
+    if (subscribed == false) {
+      subscribeUser(userData.userId, eventId)
+    }
+    else {
+      unsubscribeUser(userData.userId, eventId)
+    }
+    setSubscribed (!subscribed)
+    hideModal()
+  }
+
+  const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
+    [Queries.GET_EVENTS, 'userRSVP', userData.userId],
+    () =>
+      fetchEvents({
+        userId: userData.userId,
+      }),
+    {
+      refetchOnWindowFocus: true,
+      staleTime: 1000 * 60 * 2, // 2 minutes
+    },
+  )
+
+  useEffect(() => {
+    setSubscribed(userEvents?.filter(({ eventId: id }) => id == eventId).length > 0)
+  }, [userEvents])
 
   const { data: event, isLoading } = useQuery(
     [Queries.GET_EVENT_BY_ID, eventId],
@@ -73,6 +106,17 @@ const EventDetailsScreen = () => {
           <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
         }
       >
+        <Portal>
+          {!isLoading && !isUserEventsLoading && (
+            <ModalSubscribeComponent
+              isUserSubscribed={subscribed}
+              visible={visible}
+              onEngage={toggleRSVP}
+              onDismiss={hideModal}
+              eventDetails={event}
+            />
+          )}
+        </Portal>
         <View>
           <Image
             style={{
@@ -116,38 +160,35 @@ const EventDetailsScreen = () => {
         <View
           style={{
             flex: 1,
+            paddingTop: 20,
             paddingHorizontal: 30,
           }}
         >
-          <View style={{ paddingTop: 20 }}>
-            <EventDetailsComponent {...event} />
-          </View>
+          <EventDetailsComponent {...event} />
         </View>
-        <View>
-          <View
-            style={{
-              flex: 1,
-              flexDirection: 'row',
-              paddingHorizontal: 20,
-              alignItems: 'flex-end',
-            }}
-          >
-            {isEventOwner ? (
-              <ButtonComponent
-                content="Editar Informações"
-                onPress={editEventScreen}
-                mode={'contained'}
-              />
-            ) : (
-              <ButtonComponent
-                content={isUserSubscribed ? 'Inscrito' : 'Inscrever-se'}
-                onPress={() => {
-                  console.log('TODO')
-                }}
-                mode={'contained'}
-              />
-            )}
-          </View>
+        <View
+          style={{
+            flex: 1,
+            flexDirection: 'row',
+            paddingHorizontal: 20,
+            alignItems: 'flex-end',
+          }}
+        >
+          {isUserEventsLoading || isLoading ? (
+            <></>
+          ) : isEventOwner ? (
+            <ButtonComponent
+              content="Editar Informações"
+              onPress={editEventScreen}
+              mode={'contained'}
+            />
+          ) : (
+            <ButtonComponent
+              content={subscribed ? 'Inscrito' : 'Inscrever-se'}
+              onPress={showModal}
+              mode={'contained'}
+            />
+          )}
         </View>
       </ScrollView>
     </TouchableWithoutFeedback>

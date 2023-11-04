@@ -9,6 +9,7 @@ interface ButtonComponentProps {
   customButtonStyles?: StyleProp<ViewStyle>
   customTextStyles?: StyleProp<TextStyle>
   isLoading?: boolean
+  disabled?: boolean
 }
 
 export function ButtonComponent({

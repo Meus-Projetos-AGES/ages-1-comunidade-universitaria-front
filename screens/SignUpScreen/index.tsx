@@ -13,7 +13,7 @@ import { AuthContext } from '../../contexts/AuthContext'
 import { ISignUp } from '../../shared/ISignUp'
 
 export function SignUpScreen() {
-  const { signUp } = useContext(AuthContext)
+  const { signUp, loading } = useContext(AuthContext)
   const {
     control,
     handleSubmit,
@@ -153,6 +153,7 @@ export function SignUpScreen() {
               </View>
               <View style={{ paddingTop: 30 }}>
                 <ButtonComponent
+                  isLoading={loading}
                   content="Avançar"
                   onPress={handleSubmit(() =>
                     signUp({

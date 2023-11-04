@@ -6,6 +6,7 @@ import { EventCardComponent } from '../../components/EventCardComponent'
 import { EventsContext } from '../../contexts/EventsContext'
 import { TagsContext } from '../../contexts/TagsContext'
 import useDebounce from '../../hooks/useDebounce'
+import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
 import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
@@ -21,7 +22,7 @@ export function EventsAllListScreen() {
 
   const { data: events, isLoading } = useQuery(
     [Queries.GET_EVENTS, 'all', debounceSearchField],
-    () => fetchEvents(debounceSearchField),
+    () => fetchEvents({ search: debounceSearchField }),
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
@@ -55,6 +56,8 @@ export function EventsAllListScreen() {
     [],
   )
 
+  const firstEventsOfMonth = useFirstEventsOfMonth(events)
+
   return (
     <View
       style={{
@@ -77,6 +80,7 @@ export function EventsAllListScreen() {
                 eventId: item.eventId,
               })
             }
+            firstEventOfMonth={firstEventsOfMonth.includes(item.eventId)}
             {...item}
           />
         )}
