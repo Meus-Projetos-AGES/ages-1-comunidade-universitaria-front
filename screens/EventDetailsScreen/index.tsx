@@ -26,6 +26,7 @@ import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { AuthContext } from '../../contexts/AuthContext'
+import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes/EventsListRoutes'
 
 // TODO: CHANGE THIS
 const isEventOwner = false
@@ -40,15 +41,16 @@ const EventDetailsScreen = () => {
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
 
-  const navigation = useNavigation<AppNavigatorRoutesProps>()
+  const navigation = useNavigation<EventsListNavigatorRoutesProps>()
 
-  const toggleRSVP = () => {
+  const handleToggleRSVP = () => {
     if (subscribed == false) {
       subscribeUser(userData.userId, eventId)
     } else {
       unsubscribeUser(userData.userId, eventId)
     }
-    setSubscribed(!subscribed)
+    setSubscribed (!subscribed)
+    navigation.navigate('eventsSubscribed')
     hideModal()
   }
 
@@ -91,7 +93,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate('home')
+    navigation.navigate("eventsAll")
   }
 
   const dismissKeyboard = () => {
@@ -117,7 +119,7 @@ const EventDetailsScreen = () => {
             <ModalSubscribeComponent
               isUserSubscribed={subscribed}
               visible={visible}
-              onEngage={toggleRSVP}
+              onEngage={handleToggleRSVP}
               onDismiss={hideModal}
               eventDetails={event}
             />
