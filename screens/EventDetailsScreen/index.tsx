@@ -15,7 +15,12 @@ import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
-import { fetchEventById, fetchEvents, subscribeUser, unsubscribeUser } from '../../services/events/eventService'
+import {
+  fetchEventById,
+  fetchEvents,
+  subscribeUser,
+  unsubscribeUser,
+} from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
@@ -40,11 +45,10 @@ const EventDetailsScreen = () => {
   const toggleRSVP = () => {
     if (subscribed == false) {
       subscribeUser(userData.userId, eventId)
-    }
-    else {
+    } else {
       unsubscribeUser(userData.userId, eventId)
     }
-    setSubscribed (!subscribed)
+    setSubscribed(!subscribed)
     hideModal()
   }
 
@@ -61,7 +65,9 @@ const EventDetailsScreen = () => {
   )
 
   useEffect(() => {
-    setSubscribed(userEvents?.filter(({ eventId: id }) => id == eventId).length > 0)
+    setSubscribed(
+      userEvents?.filter(({ eventId: id }) => id == eventId).length > 0,
+    )
   }, [userEvents])
 
   const { data: event, isLoading } = useQuery(

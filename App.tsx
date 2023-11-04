@@ -12,6 +12,11 @@ import { navigationTheme, theme } from './theme'
 import { QueryClientProvider } from 'react-query'
 import { queryClient } from './services/query'
 
+// Splash Screen
+import * as SplashScreen from 'expo-splash-screen'
+
+void SplashScreen.preventAutoHideAsync()
+
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
     'sora-regular': require('./assets/fonts/Sora-Regular.ttf'),
@@ -26,7 +31,11 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
+      <AuthProvider
+        cbStorageVisited={async () => {
+          await SplashScreen.hideAsync()
+        }}
+      >
         <NavigationContainer theme={navigationTheme}>
           <PaperProvider theme={theme}>
             <Routes />
