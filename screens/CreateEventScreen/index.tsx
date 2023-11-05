@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useNavigation } from '@react-navigation/native'
+import dayjs from 'dayjs'
 import { ImagePickerOptions } from 'expo-image-picker'
 import { useContext, useState } from 'react'
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
@@ -9,7 +10,6 @@ import {
   Keyboard,
   Platform,
   ScrollView,
-  TouchableOpacity,
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
@@ -96,23 +96,27 @@ export function CreateEventScreen() {
 
   async function handleCreateEvent() {
     const {
-      // time,
-      // createEventPriceSchema: { isFree, price },
+      createEventPriceSchema: { isFree, price },
       tags,
       address,
       date,
+      time,
       description,
       photoURL,
       spot,
       title,
     } = watch()
+    const priceParsed = price?.replaceAll(/\D/gi, '').replace(/(\d{2})$/, '.$1')
+    const dayParsed = dayjs(date).format('YYYY-MM-DD')
+    const timeParsed = dayjs(time).format('HH:mm')
+    const dateParsed = dayjs(`${dayParsed} ${timeParsed}`, 'YYYY-MM-DD HH:mm')
 
     await createEvent({
       creatorId: userData.userId,
       tags: tags.map(({ tagId }) => tagId),
-      price: 0,
+      price: isFree ? undefined : parseFloat(priceParsed),
       address,
-      date,
+      date: dateParsed.toDate(),
       description,
       photoURL,
       spot,
@@ -209,9 +213,7 @@ export function CreateEventScreen() {
                       mode="time"
                       value={value}
                       show={showTime}
-                      placeholder={value
-                        .toLocaleTimeString('pt-br')
-                        .slice(0, 5)}
+                      placeholder={dayjs(value).format('HH:mm')}
                       onPress={() => setShowTime(!showTime)}
                     />
                   )}
@@ -340,14 +342,6 @@ export function CreateEventScreen() {
                       />
                     ))
                   )}
-                  <TouchableOpacity
-                    style={{ paddingLeft: 10, paddingTop: 4 }}
-                    // onPress={() => navigation.navigate('chooseTags')}
-                  >
-                    <Text style={{ fontSize: 12, color: colors.primary }}>
-                      Ver todas
-                    </Text>
-                  </TouchableOpacity>
                 </View>
               )}
             />

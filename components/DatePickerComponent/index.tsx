@@ -62,7 +62,6 @@ export function DatePickerComponent({
       mode={mode}
       is24Hour
       onChange={onChange}
-      minimumDate={new Date()}
       locale="pt-BR"
     />
   )
