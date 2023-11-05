@@ -32,7 +32,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider
-        cbStorageVisited={async () => {
+        callbackStorageVisited={async () => {
           await SplashScreen.hideAsync()
         }}
       >

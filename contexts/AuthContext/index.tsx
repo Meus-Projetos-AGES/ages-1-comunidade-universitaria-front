@@ -26,7 +26,7 @@ interface AuthContextDataProps {
 
 interface AuthContextProviderProps {
   children: ReactNode
-  cbStorageVisited: () => Promise<void>
+  callbackStorageVisited: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextDataProps>({
@@ -42,7 +42,7 @@ export const AuthContext = createContext<AuthContextDataProps>({
 
 export function AuthProvider({
   children,
-  cbStorageVisited,
+  callbackStorageVisited,
 }: AuthContextProviderProps) {
   const [loadingStorage, setLoadingStorage] = useState<boolean>(true)
   const [loading, setLoading] = useState<boolean>(false)
@@ -180,11 +180,11 @@ export function AuthProvider({
       .finally(() => {
         setLoadingStorage(false)
       })
-  }, [cbStorageVisited])
+  }, [callbackStorageVisited])
 
   useEffect(() => {
     if (!loadingStorage) {
-      void cbStorageVisited?.()
+      void callbackStorageVisited?.()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadingStorage])
