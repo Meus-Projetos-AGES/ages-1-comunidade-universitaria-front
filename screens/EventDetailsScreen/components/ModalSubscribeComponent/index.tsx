@@ -8,7 +8,7 @@ interface EventDetails {
   address: string
   date: string
   title: string
-  //TODO: colocar price após integração! 
+  //TODO: colocar price após integração!
 }
 
 interface ModalSubscribeComponentProps {
@@ -47,7 +47,7 @@ export function ModalSubscribeComponent({
           fontFamily: 'sora-regular',
           marginBottom: 10,
           fontSize: 16,
-          paddingHorizontal: 6
+          paddingHorizontal: 6,
         }}
       >
         Você tem certeza que deseja
@@ -78,7 +78,7 @@ export function ModalSubscribeComponent({
           fontFamily: 'sora-bold',
           fontSize: 16,
           marginBottom: 10,
-          paddingHorizontal: 6
+          paddingHorizontal: 6,
         }}
       >
         {eventDetails.title}
@@ -123,19 +123,19 @@ export function ModalSubscribeComponent({
           })}
         </Text>
       </View>
-      <View 
+      <View
         style={{
           flexDirection: 'row',
-          alignItems: 'center'
+          alignItems: 'center',
         }}
       >
         <IconButton
-            size={20}
-            icon="currency-usd"
-            style={{ backgroundColor: colors.lightBlue }}
-            iconColor={theme.colors.primary}
-          />
-          <Text>Gratuito</Text> 
+          size={20}
+          icon="currency-usd"
+          style={{ backgroundColor: colors.lightBlue }}
+          iconColor={theme.colors.primary}
+        />
+        <Text>Gratuito</Text>
       </View>
       <View
         style={{

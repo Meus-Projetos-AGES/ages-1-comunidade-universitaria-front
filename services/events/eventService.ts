@@ -32,14 +32,24 @@ export const fetchEventById = async (id: number): Promise<IEvent> => {
   return res.data
 }
 
-export const subscribeUser = async (idUser: number, idEvent: number): Promise<IEvent> => {
-  const res = await Api.put<IEvent>(`${eventUserUrl}/${idEvent}`, {userId: idUser})
+export const subscribeUser = async (
+  idUser: number,
+  idEvent: number,
+): Promise<IEvent> => {
+  const res = await Api.put<IEvent>(`${eventUserUrl}/${idEvent}`, {
+    userId: idUser,
+  })
   return res.data
 }
 
-export const unsubscribeUser = async (idUser: number, idEvent: number): Promise<void> => {
-  const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {data: {userId: idUser}})
-  return;
+export const unsubscribeUser = async (
+  idUser: number,
+  idEvent: number,
+): Promise<void> => {
+  const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {
+    data: { userId: idUser },
+  })
+  return
 }
 
 export const postEvent = async (
