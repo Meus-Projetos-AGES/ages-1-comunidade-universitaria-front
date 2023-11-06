@@ -4,11 +4,14 @@ export const signUpSchema = z
   .object({
     firstName: z
       .string({ required_error: 'Campo obrigatório' })
-      .min(3, 'Nome inválido')
-      .trim(),
-    lastName: z.string({ required_error: 'Campo obrigatório' }),
+      .min(3, 'Nome inválido'),
+    lastName: z
+      .string({ required_error: 'Campo obrigatório' })
+      .min(1, 'Campo obrigatório'),
     communities: z.string({ required_error: 'Campo obrigatório' }),
-    userName: z.string({ required_error: 'Campo obrigatório' }),
+    userName: z
+      .string({ required_error: 'Campo obrigatório' })
+      .min(1, 'Campo obrigatório'),
     email: z
       .string({ required_error: 'Campo obrigatório' })
       .email('E-mail inválido')
