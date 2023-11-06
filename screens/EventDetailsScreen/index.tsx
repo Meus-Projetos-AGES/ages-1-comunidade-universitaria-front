@@ -27,6 +27,7 @@ import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes/EventsListRoutes'
+import { EventsContext } from '../../contexts/EventsContext'
 
 // TODO: CHANGE THIS
 const isEventOwner = false
@@ -40,18 +41,21 @@ const EventDetailsScreen = () => {
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
+  const { loading, subscribeEvent, unsubscribeEvent } = useContext(EventsContext)
 
   const navigation = useNavigation<EventsListNavigatorRoutesProps>()
 
-  const handleToggleRSVP = () => {
-    if (subscribed == false) {
-      subscribeUser(userData.userId, eventId)
-    } else {
-      unsubscribeUser(userData.userId, eventId)
-    }
-    setSubscribed (!subscribed)
-    navigation.navigate('eventsSubscribed')
+  async function handleToggleRSVP() {
     hideModal()
+    if (subscribed) {
+      await unsubscribeEvent(userData.userId, eventId)
+      setSubscribed(!subscribed)
+    } else {
+      await subscribeEvent(userData.userId, eventId)
+    }
+
+    navigation.navigate('eventsSubscribed')
+    await queryClient.invalidateQueries(Queries.GET_EVENTS)
   }
 
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
@@ -192,6 +196,7 @@ const EventDetailsScreen = () => {
             />
           ) : (
             <ButtonComponent
+              isLoading={loading}
               content={subscribed ? 'Inscrito' : 'Inscrever-se'}
               onPress={showModal}
               mode={'contained'}
