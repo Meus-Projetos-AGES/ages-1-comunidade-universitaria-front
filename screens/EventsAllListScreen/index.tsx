@@ -49,6 +49,7 @@ export function EventsAllListScreen() {
 
   useEffect(() => {
     setEventsFiltered(eventsByTags())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTags])
 
   const onRefresh = useCallback(

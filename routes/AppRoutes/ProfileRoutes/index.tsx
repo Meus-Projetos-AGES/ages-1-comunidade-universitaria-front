@@ -5,10 +5,12 @@ import { HeaderComponent } from '../../../components/HeaderComponent'
 import { AccountInfoScreen } from '../../../screens/Profile/AccountInfoScreen'
 import { ProfileScreen } from '../../../screens/Profile/ProfileScreen'
 import { SettingsScreen } from '../../../screens/Profile/SettingsScreen'
+import { MyEventsScreen } from '../../../screens/Profile/MyEventsScreen'
 
 export type ProfileRoutes = {
   profileInfo: undefined
   accountInfo: undefined
+  myEvents: undefined
   settings: undefined
 }
 
@@ -39,6 +41,19 @@ export function ProfileRoutes() {
           header: () => (
             <HeaderComponent
               title="Informações"
+              canGoBack
+              goBackFunction={() => navigation.navigate('profileInfo')}
+            />
+          ),
+        }}
+      />
+      <Screen
+        name="myEvents"
+        component={MyEventsScreen}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Meus Eventos"
               canGoBack
               goBackFunction={() => navigation.navigate('profileInfo')}
             />
