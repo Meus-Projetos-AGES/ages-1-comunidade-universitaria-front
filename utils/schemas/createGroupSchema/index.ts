@@ -1,12 +1,12 @@
 import { z } from 'zod'
 
 export const createGroupSchema = z.object({
-  groupImage: z.string().nonempty('Campo obrigatório').trim(),
-  groupName: z.string().nonempty('Campo obrigatório').trim(),
-  groupDescription: z.string().nonempty('Campo obrigatório').trim(),
-  groupCommunity: z.string().nonempty('Campo obrigatório').trim(),
-  groupType: z.string().nonempty('Campo obrigatório').trim(),
-  groupTags: z
+  image: z.string().nonempty('Campo obrigatório').trim(),
+  name: z.string().nonempty('Campo obrigatório').trim(),
+  description: z.string().nonempty('Campo obrigatório').trim(),
+  community: z.string().nonempty('Campo obrigatório').trim(),
+  type: z.string().nonempty('Campo obrigatório').trim(),
+  tags: z
     .array(z.string())
     .nonempty('Selecione no minimo 1 e no máximo 3 tags'),
 })
