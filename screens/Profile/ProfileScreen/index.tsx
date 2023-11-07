@@ -155,7 +155,7 @@ export function ProfileScreen() {
         />
         <TabProfileComponent
           icon={() => (
-            <EventsIcon width={27} height={27} color={colors.primary} />
+            <EventsIcon width={24} height={24} color={colors.primary} />
           )}
           label="Eventos criados por você"
           onPress={() => navigation.navigate('myEvents')}
