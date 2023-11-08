@@ -6,6 +6,7 @@ import { AvatarImageSource } from 'react-native-paper/lib/typescript/components/
 import { AccountIcon } from '../../../assets/AccountIcon'
 import { LogoutIcon } from '../../../assets/LogoutIcon'
 import { SettingsIcon } from '../../../assets/SettingsIcon'
+import { TicketIcon } from '../../../assets/TicketIcon'
 import NoProfilePicture from '../../../assets/no-profile-picture.svg'
 import { AuthContext } from '../../../contexts/AuthContext'
 import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
@@ -158,6 +159,13 @@ export function ProfileScreen() {
           )}
           label="Configurações"
           onPress={() => navigation.navigate('settings')}
+        />
+        <TabProfileComponent
+          icon={() => (
+            <TicketIcon width={28} height={28} color={colors.primary} />
+          )}
+          label="Meus Ingressos"
+          onPress={() => navigation.navigate('tickets')}
         />
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <TabProfileComponent

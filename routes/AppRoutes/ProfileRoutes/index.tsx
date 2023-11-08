@@ -5,11 +5,13 @@ import { HeaderComponent } from '../../../components/HeaderComponent'
 import { AccountInfoScreen } from '../../../screens/Profile/AccountInfoScreen'
 import { ProfileScreen } from '../../../screens/Profile/ProfileScreen'
 import { SettingsScreen } from '../../../screens/Profile/SettingsScreen'
+import TicketsRoutes from './TicketsRoutes'
 
 export type ProfileRoutes = {
   profileInfo: undefined
   accountInfo: undefined
   settings: undefined
+  tickets: undefined
 }
 
 export type ProfileNavigatorRoutesProps =
@@ -52,6 +54,19 @@ export function ProfileRoutes() {
           header: () => (
             <HeaderComponent
               title="Configurações"
+              canGoBack
+              goBackFunction={() => navigation.navigate('profileInfo')}
+            />
+          ),
+        }}
+      />
+      <Screen
+        name="tickets"
+        component={TicketsRoutes}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Meus Ingressos"
               canGoBack
               goBackFunction={() => navigation.navigate('profileInfo')}
             />

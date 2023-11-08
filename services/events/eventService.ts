@@ -12,6 +12,7 @@ dayjs.extend(customParseFormat)
 interface SearchEventQuery {
   search?: string
   userId?: number
+  past?: boolean
 }
 /**
  * Busca todos os eventos cadastrados
@@ -46,6 +47,7 @@ export const unsubscribeUser = async (
   idUser: number,
   idEvent: number,
 ): Promise<void> => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {
     data: { userId: idUser },
   })

@@ -11,7 +11,7 @@ import { CadastroEvento } from '../../../screens/CadastroEvento'
 import { ChooseTagsScreen } from '../../../screens/ChooseTagsScreen'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { IEvent } from '../../../shared/IEvent'
-import EventsListRoutes from './EventsListRoutes'
+import { EventsAllListScreen } from '../../../screens/EventsAllListScreen'
 
 export type EventsRoutes = {
   eventList: undefined
@@ -36,7 +36,7 @@ export default function EventsRoutes() {
     >
       <Screen
         name="eventList"
-        component={EventsListRoutes}
+        component={EventsAllListScreen}
         options={{
           header: () => (
             <View>
