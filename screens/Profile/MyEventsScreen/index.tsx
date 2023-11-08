@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native'
 import { FlatList, View } from 'react-native'
 import { EventCardComponent } from '../../../components/EventCardComponent'
 import { useQuery } from 'react-query'
@@ -7,8 +8,10 @@ import { useContext } from 'react'
 import { Queries } from '../../../services/query'
 import { fetchEvents } from '../../../services/events/eventService'
 import { useFirstEventsOfMonth } from '../../../hooks/useFirstEventsOfMonth'
+import { EventsNavigatorRoutesProps } from '../../../routes/AppRoutes/EventsRoutes'
 
 export function MyEventsScreen() {
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
   const { searchField } = useContext(EventsContext)
   const debounceSearchField = useDebounce(searchField)
 
@@ -37,7 +40,11 @@ export function MyEventsScreen() {
         renderItem={({ item }) => (
           <EventCardComponent
             key={item.eventId}
-            onPress={() => {}}
+            onPress={() =>
+              navigation.navigate('eventDetails', {
+                eventId: item.eventId,
+              })
+            }
             firstEventOfMonth={firstEventsOfMonth.includes(item.eventId)}
             {...item}
           />

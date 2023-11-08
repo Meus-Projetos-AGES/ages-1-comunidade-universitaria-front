@@ -28,7 +28,6 @@ import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 
 // TODO: CHANGE THIS
-const isEventOwner = false
 
 const EventDetailsScreen = () => {
   const [visible, setVisible] = useState(false)
@@ -50,6 +49,10 @@ const EventDetailsScreen = () => {
     }
     setSubscribed(!subscribed)
     hideModal()
+  }
+
+  const isEventCreator = () => {
+    if (userData.userId == event.creatorId) return true
   }
 
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
@@ -182,7 +185,7 @@ const EventDetailsScreen = () => {
         >
           {isUserEventsLoading || isLoading ? (
             <></>
-          ) : isEventOwner ? (
+          ) : isEventCreator ? (
             <ButtonComponent
               content="Editar Informações"
               onPress={editEventScreen}
