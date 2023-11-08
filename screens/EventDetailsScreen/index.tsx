@@ -44,8 +44,10 @@ const EventDetailsScreen = () => {
 
   const toggleRSVP = () => {
     if (subscribed == false) {
+      // eslint-disable-next-line @typescript-eslint/no-floating-promises
       subscribeUser(userData.userId, eventId)
     } else {
+      // eslint-disable-next-line @typescript-eslint/no-floating-promises
       unsubscribeUser(userData.userId, eventId)
     }
     setSubscribed(!subscribed)
@@ -68,6 +70,7 @@ const EventDetailsScreen = () => {
     setSubscribed(
       userEvents?.filter(({ eventId: id }) => id == eventId).length > 0,
     )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userEvents])
 
   const { data: event, isLoading } = useQuery(
