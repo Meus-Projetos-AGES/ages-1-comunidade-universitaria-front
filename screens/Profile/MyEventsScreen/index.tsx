@@ -23,7 +23,8 @@ export function MyEventsScreen() {
 
   const { data: events } = useQuery(
     [Queries.GET_EVENTS, 'myEvents', debounceSearchField],
-    () => fetchEvents({ creatorId: userData.userId }),
+    () =>
+      fetchEvents({ creatorId: userData.userId, search: debounceSearchField }),
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
