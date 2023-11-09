@@ -21,6 +21,7 @@ export function PastTicketsScreen() {
     [Queries.GET_PAST_EVENTS, 'subscribed', debounceSearchField],
     () =>
       fetchEvents({
+        search: debounceSearchField,
         userId: userData.userId,
         past: true,
       }),
