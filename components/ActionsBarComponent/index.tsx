@@ -43,11 +43,13 @@ export function ActionsBarComponent({
       <Searchbar
         placeholder="Pesquisar"
         placeholderTextColor={colors.gray500}
-        style={{
-          flex: 1,
-          backgroundColor: colors.gray200,
-          height: 42,
-        }}
+        style={[
+          {
+            flex: 1,
+            backgroundColor: colors.gray200,
+            height: 42,
+          },
+        ]}
         inputStyle={{
           alignSelf: 'auto',
           fontFamily: 'sora-medium',
@@ -61,7 +63,7 @@ export function ActionsBarComponent({
         numberOfLines={1}
       />
       <View style={{ flexDirection: 'row' }}>
-        {actionsButtons.map(({ name, navigationFunction }) => (
+        {actionsButtons?.map(({ name, navigationFunction }) => (
           <IconButton
             key={name}
             mode="contained-tonal"

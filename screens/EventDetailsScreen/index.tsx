@@ -51,10 +51,6 @@ const EventDetailsScreen = () => {
     hideModal()
   }
 
-  const isEventCreator = () => {
-    if (userData.userId == event.creatorId) return true
-  }
-
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
     [Queries.GET_EVENTS, 'userRSVP', userData.userId],
     () =>
@@ -86,6 +82,8 @@ const EventDetailsScreen = () => {
       },
     },
   )
+
+  const isEventCreator = userData.userId === event?.creatorId
 
   const onRefresh = useCallback(
     () =>

@@ -100,14 +100,19 @@ export default function AppRoutes() {
       </Screen>
       <Screen
         name="profile"
-        component={ProfileRoutes}
         options={{
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <AccountIcon width={32} height={32} color={color} />
           ),
         }}
-      />
+      >
+        {() => (
+          <EventsProvider>
+            <ProfileRoutes />
+          </EventsProvider>
+        )}
+      </Screen>
     </Navigator>
   )
 }
