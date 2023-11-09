@@ -4,8 +4,6 @@ import { FlatList, RefreshControl, View } from 'react-native'
 import { useQuery } from 'react-query'
 import { EventCardComponent } from '../../../../components/EventCardComponent'
 import { AuthContext } from '../../../../contexts/AuthContext'
-import { EventsContext } from '../../../../contexts/EventsContext'
-import useDebounce from '../../../../hooks/useDebounce'
 import { useFirstEventsOfMonth } from '../../../../hooks/useFirstEventsOfMonth'
 import { EventsNavigatorRoutesProps } from '../../../../routes/AppRoutes/EventsRoutes'
 import { fetchEvents } from '../../../../services/events/eventService'
@@ -13,17 +11,14 @@ import { Queries, queryClient } from '../../../../services/query'
 
 export function ActiveTicketsScreen() {
   const navigation = useNavigation<EventsNavigatorRoutesProps>()
-  const { searchField } = useContext(EventsContext)
   const { userData } = useContext(AuthContext)
 
-  const debounceSearchField = useDebounce(searchField)
-
   const { data: events, isLoading } = useQuery(
-    [Queries.GET_EVENTS, 'subscribed', debounceSearchField],
+    [Queries.GET_EVENTS, 'subscribed'],
     () =>
       fetchEvents({
-        search: debounceSearchField,
         userId: userData.userId,
+        past: false,
       }),
     {
       refetchOnWindowFocus: true,
