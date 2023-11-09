@@ -2,9 +2,11 @@ import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { HeaderComponent } from '../../../components/HeaderComponent'
+import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { AccountInfoScreen } from '../../../screens/Profile/AccountInfoScreen'
 import { ProfileScreen } from '../../../screens/Profile/ProfileScreen'
 import { SettingsScreen } from '../../../screens/Profile/SettingsScreen'
+import { IEvent } from '../../../shared/IEvent'
 import TicketsRoutes from './TicketsRoutes'
 
 export type ProfileRoutes = {
@@ -12,6 +14,7 @@ export type ProfileRoutes = {
   accountInfo: undefined
   settings: undefined
   tickets: undefined
+  eventDetails: { eventId: IEvent['eventId'] }
 }
 
 export type ProfileNavigatorRoutesProps =
@@ -72,6 +75,11 @@ export function ProfileRoutes() {
             />
           ),
         }}
+      />
+      <Screen
+        name="eventDetails"
+        component={EventDetailsScreen}
+        options={{ headerShown: false }}
       />
     </Navigator>
   )
