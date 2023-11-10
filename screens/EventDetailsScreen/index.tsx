@@ -30,7 +30,6 @@ import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRou
 import { EventsContext } from '../../contexts/EventsContext'
 
 // TODO: CHANGE THIS
-const isEventOwner = false
 
 const EventDetailsScreen = () => {
   const [visible, setVisible] = useState(false)
@@ -89,6 +88,8 @@ const EventDetailsScreen = () => {
       },
     },
   )
+
+  const isEventCreator = userData.userId === event?.creatorId
 
   const onRefresh = useCallback(
     () =>
@@ -188,7 +189,7 @@ const EventDetailsScreen = () => {
         >
           {isUserEventsLoading || isLoading ? (
             <></>
-          ) : isEventOwner ? (
+          ) : isEventCreator ? (
             <ButtonComponent
               content="Editar Informações"
               onPress={editEventScreen}
