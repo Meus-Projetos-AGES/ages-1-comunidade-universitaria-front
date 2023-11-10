@@ -15,7 +15,10 @@ import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
-import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
+import {
+  EventsNavigatorRoutesProps,
+  EventsRoutes,
+} from '../../routes/AppRoutes/EventsRoutes'
 import {
   fetchEventById,
   fetchEvents,
@@ -39,7 +42,7 @@ const EventDetailsScreen = () => {
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
 
-  const navigation = useNavigation<AppNavigatorRoutesProps>()
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
 
   const toggleRSVP = () => {
     if (subscribed == false) {
@@ -92,7 +95,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate('home')
+    navigation.navigate('editEvent', { eventId })
   }
 
   const dismissKeyboard = () => {
