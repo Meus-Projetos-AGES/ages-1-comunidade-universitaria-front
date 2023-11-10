@@ -1,5 +1,5 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { useCallback, useContext, useState, useEffect } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import {
   Dimensions,
   Image,
@@ -13,6 +13,7 @@ import {
 import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
+import { AuthContext } from '../../contexts/AuthContext'
 import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
 import {
@@ -25,7 +26,6 @@ import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
-import { AuthContext } from '../../contexts/AuthContext'
 
 // TODO: CHANGE THIS
 
