@@ -24,20 +24,18 @@ import { TagComponent } from '../../components/TagComponent'
 import { UploadImageComponent } from '../../components/UploadImageComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { EventsContext } from '../../contexts/EventsContext'
-import {
-  EventsRoutes,
-  EventsNavigatorRoutesProps,
-} from '../../routes/AppRoutes/EventsRoutes'
+import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
+import { ProfileNavigatorRoutesProps } from '../../routes/AppRoutes/ProfileRoutes'
+import { fetchEventById } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { fetchTags } from '../../services/tags/tagService'
 import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
 import { requestMediaLibraryPermission } from '../../utils/requestMediaLibraryPermission'
 import { uploadImage } from '../../utils/uploadImage'
-import { fetchEventById } from '../../services/events/eventService'
 
 export function EditEventScreen() {
-  const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { colors } = useTheme<typeof theme>()
   const { createEvent, loading } = useContext(EventsContext)
   const { userData } = useContext(AuthContext)
@@ -160,7 +158,7 @@ export function EditEventScreen() {
     })
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
     reset()
-    navigation.navigate('eventList')
+    navigation.navigate('profileInfo')
   }
 
   return (

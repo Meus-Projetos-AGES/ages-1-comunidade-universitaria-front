@@ -16,14 +16,12 @@ import { ICreateEvent } from '../../../shared/ICreateEvent'
 import { IEvent } from '../../../shared/IEvent'
 import { createEventSchema } from '../../../utils/schemas/createEventSchema'
 import EventsListRoutes from './EventsListRoutes'
-import { EditEventScreen } from '../../../screens/EditEventScreen'
 
 export type EventsRoutes = {
   eventList: undefined
   eventDetails: { eventId: IEvent['eventId'] }
   createEvent: undefined
   chooseTags: undefined
-  editEvent: { eventId: IEvent['eventId'] }
 }
 
 export type EventsNavigatorRoutesProps = NativeStackNavigationProp<EventsRoutes>
@@ -111,19 +109,6 @@ export default function EventsRoutes() {
             header: () => (
               <HeaderComponent
                 title="Escolha de Tags"
-                canGoBack
-                goBackFunction={() => navigation.navigate('eventList')}
-              />
-            ),
-          }}
-        />
-        <Screen
-          name="editEvent"
-          component={EditEventScreen}
-          options={{
-            header: () => (
-              <HeaderComponent
-                title="Editar Evento"
                 canGoBack
                 goBackFunction={() => navigation.navigate('eventList')}
               />

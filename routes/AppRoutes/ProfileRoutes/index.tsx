@@ -12,6 +12,7 @@ import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { useContext } from 'react'
 import { EventsContext } from '../../../contexts/EventsContext'
 import { View } from 'react-native'
+import { EditEventScreen } from '../../../screens/EditEventScreen'
 
 export type ProfileRoutes = {
   profileInfo: undefined
@@ -19,6 +20,7 @@ export type ProfileRoutes = {
   myEvents: undefined
   settings: undefined
   myEventsDetails: { eventId: IEvent['eventId'] }
+  editEvent: { eventId: IEvent['eventId'] }
 }
 
 export type ProfileNavigatorRoutesProps =
@@ -96,6 +98,19 @@ export function ProfileRoutes() {
         name="myEventsDetails"
         component={EventDetailsScreen}
         options={{ headerShown: false }}
+      />
+      <Screen
+        name="editEvent"
+        component={EditEventScreen}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Editar Evento"
+              canGoBack
+              goBackFunction={() => navigation.navigate('myEvents')}
+            />
+          ),
+        }}
       />
     </Navigator>
   )
