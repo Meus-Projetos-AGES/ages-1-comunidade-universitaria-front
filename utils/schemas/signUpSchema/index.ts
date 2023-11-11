@@ -8,7 +8,10 @@ export const signUpSchema = z
     lastName: z
       .string({ required_error: 'Campo obrigatório' })
       .min(1, 'Campo obrigatório'),
-    communities: z.string({ required_error: 'Campo obrigatório' }),
+    communities: z.number({
+      required_error: 'Campo obrigatório',
+      invalid_type_error: 'Campo obrigatório',
+    }),
     userName: z
       .string({ required_error: 'Campo obrigatório' })
       .min(1, 'Campo obrigatório'),

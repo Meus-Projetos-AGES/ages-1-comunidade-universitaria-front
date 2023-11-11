@@ -9,6 +9,7 @@ import {
 import { TextInput } from 'react-native-paper'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { SelectComponent } from '../../components/SelectComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { ISignUp } from '../../shared/ISignUp'
 
@@ -21,7 +22,7 @@ export function SignUpScreen() {
     watch,
   } = useFormContext<ISignUp>()
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-  const { firstName, lastName, email, userName } = watch()
+  const { firstName, lastName, email, userName, communities } = watch()
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -84,11 +85,14 @@ export function SignUpScreen() {
                 <Controller
                   control={control}
                   name="communities"
-                  render={({ field: { onChange, value } }) => (
-                    <InputComponent
-                      placeholder="Instituição de ensino"
-                      onChangeText={onChange}
-                      value={value}
+                  defaultValue={undefined}
+                  render={({ field: { onChange } }) => (
+                    <SelectComponent
+                      setSelected={onChange}
+                      data={[
+                        { value: 'PUCRS', key: 0 },
+                        { value: 'UFRGS', key: 1 },
+                      ]}
                       errorMessage={errors.communities?.message}
                     />
                   )}
@@ -162,7 +166,7 @@ export function SignUpScreen() {
                       email,
                       userName,
                       description: '',
-                      communities: [],
+                      communities,
                       isActive: true,
                     }),
                   )}
