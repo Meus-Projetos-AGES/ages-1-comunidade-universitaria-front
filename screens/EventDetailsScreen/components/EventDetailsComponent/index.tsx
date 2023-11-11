@@ -4,6 +4,7 @@ import { IconButton, useTheme } from 'react-native-paper'
 import { IEvent } from '../../../../shared/IEvent'
 import { theme } from '../../../../theme'
 import { styles } from '../../styles'
+import { SubscribedInfoComponent } from '../SubscribedInfoComponent'
 
 const eventsDateAndHourStyle = {
   flex: 1,
@@ -73,23 +74,10 @@ export const EventDetailsComponent = (event: IEvent) => {
       >
         {/* {event.community} */}
       </Text>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          alignContent: 'flex-start',
-        }}
-      >
-        <Text style={{ fontFamily: 'sora-bold', fontSize: 18, color: colors.primary }} >
-          Inscrito
-        </Text>
-        <IconButton
-          size={25}
-          icon="check-circle"
-          style={{ margin: -3 }}
-          iconColor={colors.primary}
-        />
-      </View>
+      <SubscribedInfoComponent
+        content='Inscrito'
+        icon_name='check-circle'
+      />
       <View
         style={{
           flexDirection: 'row',
