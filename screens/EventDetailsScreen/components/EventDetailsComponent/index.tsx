@@ -69,11 +69,27 @@ export const EventDetailsComponent = (event: IEvent) => {
         style={{
           fontFamily: 'sora-bold',
           fontSize: 14,
-          paddingTop: 20,
         }}
       >
         {/* {event.community} */}
       </Text>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          alignContent: 'flex-start',
+        }}
+      >
+        <Text style={{ fontFamily: 'sora-bold', fontSize: 18, color: colors.primary }} >
+          Inscrito
+        </Text>
+        <IconButton
+          size={25}
+          icon="check-circle"
+          style={{ margin: -3 }}
+          iconColor={colors.primary}
+        />
+      </View>
       <View
         style={{
           flexDirection: 'row',
