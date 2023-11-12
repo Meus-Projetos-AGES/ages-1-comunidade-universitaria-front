@@ -12,6 +12,7 @@ export function SelectComponent({
   setSelected,
   data,
   errorMessage = null,
+  ...props
 }: SelectComponentProps) {
   const { colors } = useTheme<typeof theme>()
   const invalid = !!errorMessage
@@ -56,6 +57,7 @@ export function SelectComponent({
         searchPlaceholder="Pesquisar"
         save="key"
         setSelected={setSelected}
+        {...props}
       />
       {invalid ? (
         <View style={{ flexDirection: 'row', gap: 4 }}>

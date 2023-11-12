@@ -7,10 +7,13 @@ import {
   View,
 } from 'react-native'
 import { TextInput } from 'react-native-paper'
+import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { SelectComponent } from '../../components/SelectComponent'
 import { AuthContext } from '../../contexts/AuthContext'
+import { fetchCommunities } from '../../services/communities/communityService'
+import { Queries } from '../../services/query'
 import { ISignUp } from '../../shared/ISignUp'
 
 export function SignUpScreen() {
@@ -22,7 +25,15 @@ export function SignUpScreen() {
     watch,
   } = useFormContext<ISignUp>()
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-  const { firstName, lastName, email, userName, communities } = watch()
+  const { firstName, lastName, email, userName } = watch()
+  const { data: communities } = useQuery(
+    [Queries.GET_COMMUNITIES],
+    fetchCommunities,
+    {
+      refetchOnWindowFocus: true,
+      staleTime: 1000 * 60 * 2, // 2 minutes
+    },
+  )
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -89,10 +100,7 @@ export function SignUpScreen() {
                   render={({ field: { onChange } }) => (
                     <SelectComponent
                       setSelected={onChange}
-                      data={[
-                        { value: 'PUCRS', key: 0 },
-                        { value: 'UFRGS', key: 1 },
-                      ]}
+                      data={communities}
                       errorMessage={errors.communities?.message}
                     />
                   )}
@@ -166,7 +174,7 @@ export function SignUpScreen() {
                       email,
                       userName,
                       description: '',
-                      communities,
+                      communities: watch('communities'),
                       isActive: true,
                     }),
                   )}
