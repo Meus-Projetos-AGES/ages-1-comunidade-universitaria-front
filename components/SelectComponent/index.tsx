@@ -23,6 +23,7 @@ export function SelectComponent({
         placeholder="Instituição de ensino"
         fontFamily="sora-regular"
         boxStyles={{
+          backgroundColor: 'white',
           alignItems: 'center',
           borderRadius: 8,
           borderWidth: Platform.OS === 'ios' ? 0.25 : 1,
@@ -39,8 +40,13 @@ export function SelectComponent({
         }}
         dropdownStyles={{
           backgroundColor: 'white',
+          borderRadius: 8,
           borderWidth: Platform.OS === 'ios' ? 0.25 : 1,
           borderColor: colors.gray200,
+          shadowColor: Platform.OS === 'ios' ? '#00000033' : 'transparent',
+          shadowOffset: { width: 0, height: 0 },
+          shadowOpacity: Platform.OS === 'ios' ? 0.6 : null,
+          shadowRadius: 2,
         }}
         dropdownTextStyles={{
           fontSize: 14,
