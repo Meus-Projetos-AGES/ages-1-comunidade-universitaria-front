@@ -26,7 +26,7 @@ import { AuthContext } from '../../contexts/AuthContext'
 import { EventsContext } from '../../contexts/EventsContext'
 import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
 import { ProfileNavigatorRoutesProps } from '../../routes/AppRoutes/ProfileRoutes'
-import { fetchEventById } from '../../services/events/eventService'
+import { deleteEvent, fetchEventById } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { fetchTags } from '../../services/tags/tagService'
 import { ICreateEvent } from '../../shared/ICreateEvent'
@@ -37,7 +37,7 @@ import { uploadImage } from '../../utils/uploadImage'
 export function EditEventScreen() {
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { colors } = useTheme<typeof theme>()
-  const { createEvent, loading } = useContext(EventsContext)
+  const { editEvent, loading } = useContext(EventsContext)
   const { userData } = useContext(AuthContext)
   const [imageIsLoading, setImageIsLoading] = useState(false)
   const [showDate, setShowDate] = useState(false)
@@ -128,7 +128,7 @@ export function EditEventScreen() {
     setValue('time', currentTime as Date)
   }
 
-  async function handleCreateEvent() {
+  async function handleEditEvent() {
     const {
       createEventPriceSchema: { isFree, price },
       tags,
@@ -145,7 +145,7 @@ export function EditEventScreen() {
     const timeParsed = dayjs(time).format('HH:mm')
     const dateParsed = dayjs(`${dayParsed} ${timeParsed}`, 'YYYY-MM-DD HH:mm')
 
-    await createEvent({
+    await editEvent(eventId, {
       creatorId: userData.userId,
       tags: tags.map(({ tagId }) => tagId),
       price: isFree ? undefined : parseFloat(priceParsed),
@@ -159,6 +159,13 @@ export function EditEventScreen() {
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
     reset()
     navigation.navigate('profileInfo')
+  }
+
+  async function handleDeleteEvent() {
+    await deleteEvent(eventId)
+    await queryClient.invalidateQueries(Queries.GET_EVENTS)
+    reset()
+    navigation.navigate('myEvents')
   }
 
   return (
@@ -384,7 +391,14 @@ export function EditEventScreen() {
             <ButtonComponent
               isLoading={loading}
               content="Concluir"
-              onPress={handleSubmit(handleCreateEvent)}
+              onPress={handleSubmit(handleEditEvent)}
+            />
+          </View>
+          <View style={{ paddingTop: 10 }}>
+            <ButtonComponent
+              isLoading={loading}
+              content="Deletar Evento"
+              onPress={handleSubmit(handleDeleteEvent)}
             />
           </View>
         </View>

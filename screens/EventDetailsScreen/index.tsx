@@ -14,11 +14,8 @@ import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AuthContext } from '../../contexts/AuthContext'
-import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
-import {
-  EventsNavigatorRoutesProps,
-  EventsRoutes,
-} from '../../routes/AppRoutes/EventsRoutes'
+import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
+import { ProfileNavigatorRoutesProps } from '../../routes/AppRoutes/ProfileRoutes'
 import {
   fetchEventById,
   fetchEvents,
@@ -42,7 +39,7 @@ const EventDetailsScreen = () => {
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
 
-  const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const navigation = useNavigation<ProfileNavigatorRoutesProps>()
 
   const toggleRSVP = () => {
     if (subscribed == false) {
@@ -77,8 +74,6 @@ const EventDetailsScreen = () => {
     () => fetchEventById(eventId),
     {
       refetchOnWindowFocus: true,
-      staleTime: 1000 * 60 * 2, // 2 minutes
-      cacheTime: 1000 * 60 * 60 * 48, // 48 hours
       onError: () => {
         alert('Erro ao carregar evento!')
         navigation.goBack()
