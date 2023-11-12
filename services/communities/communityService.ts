@@ -17,7 +17,10 @@ export const fetchCommunityById = async (
 
 export const putUserCommunities = async (
   userId: number,
+  newCommunity: number,
 ): Promise<ICommunity> => {
-  const resp = await Api.put<ICommunity>(`${communityUrl}/${userId}`)
+  const resp = await Api.put<ICommunity>(`${communityUrl}/${userId}`, {
+    newCommunity,
+  })
   return resp.data
 }

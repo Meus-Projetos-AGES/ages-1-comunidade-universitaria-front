@@ -12,12 +12,15 @@ import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { SelectComponent } from '../../components/SelectComponent'
 import { AuthContext } from '../../contexts/AuthContext'
-import { fetchCommunities } from '../../services/communities/communityService'
+import {
+  fetchCommunities,
+  putUserCommunities,
+} from '../../services/communities/communityService'
 import { Queries } from '../../services/query'
 import { ISignUp } from '../../shared/ISignUp'
 
 export function SignUpScreen() {
-  const { signUp, loading } = useContext(AuthContext)
+  const { signUp, loading, userData } = useContext(AuthContext)
   const {
     control,
     handleSubmit,
@@ -34,6 +37,19 @@ export function SignUpScreen() {
       staleTime: 1000 * 60 * 2, // 2 minutes
     },
   )
+
+  async function handleSignUp() {
+    await signUp({
+      firstName,
+      lastName,
+      email,
+      userName,
+      description: '',
+      communities: watch('communities'),
+      isActive: true,
+    })
+    await putUserCommunities(userData.userId, watch('communities'))
+  }
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -167,17 +183,7 @@ export function SignUpScreen() {
                 <ButtonComponent
                   isLoading={loading}
                   content="Avançar"
-                  onPress={handleSubmit(() =>
-                    signUp({
-                      firstName,
-                      lastName,
-                      email,
-                      userName,
-                      description: '',
-                      communities: watch('communities'),
-                      isActive: true,
-                    }),
-                  )}
+                  onPress={handleSubmit(handleSignUp)}
                 />
               </View>
             </View>
