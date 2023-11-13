@@ -1,5 +1,5 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { useCallback, useContext, useState, useEffect } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import {
   Dimensions,
   Image,
@@ -13,21 +13,17 @@ import {
 import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
-import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
+import { AuthContext } from '../../contexts/AuthContext'
+import { EventsContext } from '../../contexts/EventsContext'
 import {
-  fetchEventById,
-  fetchEvents,
-  subscribeUser,
-  unsubscribeUser,
-} from '../../services/events/eventService'
+  EventsNavigatorRoutesProps,
+  EventsRoutes,
+} from '../../routes/AppRoutes/EventsRoutes'
+import { fetchEventById, fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
-import { AuthContext } from '../../contexts/AuthContext'
-import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes/EventsListRoutes'
-import { EventsContext } from '../../contexts/EventsContext'
 
 // TODO: CHANGE THIS
 
@@ -43,7 +39,7 @@ const EventDetailsScreen = () => {
   const { loading, subscribeEvent, unsubscribeEvent } =
     useContext(EventsContext)
 
-  const navigation = useNavigation<EventsListNavigatorRoutesProps>()
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
 
   async function handleToggleRSVP() {
     hideModal()
@@ -98,7 +94,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate('eventsAll')
+    navigation.navigate('eventList')
   }
 
   const dismissKeyboard = () => {
@@ -124,6 +120,7 @@ const EventDetailsScreen = () => {
             <ModalSubscribeComponent
               isUserSubscribed={subscribed}
               visible={visible}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
               onEngage={handleToggleRSVP}
               onDismiss={hideModal}
               eventDetails={event}
