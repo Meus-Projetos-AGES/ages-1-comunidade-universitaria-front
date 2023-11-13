@@ -40,7 +40,8 @@ const EventDetailsScreen = () => {
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
-  const { loading, subscribeEvent, unsubscribeEvent } = useContext(EventsContext)
+  const { loading, subscribeEvent, unsubscribeEvent } =
+    useContext(EventsContext)
 
   const navigation = useNavigation<EventsListNavigatorRoutesProps>()
 
@@ -52,8 +53,6 @@ const EventDetailsScreen = () => {
     } else {
       await subscribeEvent(userData.userId, eventId)
     }
-
-    navigation.navigate('eventsSubscribed')
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
   }
 
@@ -99,7 +98,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate("eventsAll")
+    navigation.navigate('eventsAll')
   }
 
   const dismissKeyboard = () => {
