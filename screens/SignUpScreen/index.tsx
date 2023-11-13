@@ -37,6 +37,9 @@ export function SignUpScreen() {
       staleTime: 1000 * 60 * 2, // 2 minutes
     },
   )
+  const communitiesValue = communities?.map(({ id, name }) => {
+    return { key: id, value: name }
+  })
 
   async function handleSignUp() {
     await signUp({
@@ -116,7 +119,7 @@ export function SignUpScreen() {
                   render={({ field: { onChange } }) => (
                     <SelectComponent
                       setSelected={onChange}
-                      data={communities}
+                      data={communitiesValue}
                       errorMessage={errors.communities?.message}
                     />
                   )}

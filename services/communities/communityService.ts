@@ -8,10 +8,8 @@ export const fetchCommunities = async (): Promise<ICommunity[]> => {
   return res.data
 }
 
-export const fetchCommunityById = async (
-  communityId: number,
-): Promise<ICommunity> => {
-  const res = await Api.get<ICommunity>(`${communityUrl}/${communityId}`)
+export const fetchCommunityById = async (id: number): Promise<ICommunity> => {
+  const res = await Api.get<ICommunity>(`${communityUrl}/${id}`)
   return res.data
 }
 
