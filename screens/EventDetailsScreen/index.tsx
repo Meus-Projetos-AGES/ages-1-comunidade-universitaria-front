@@ -28,6 +28,7 @@ import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes/EventsListRoutes'
 import { EventsContext } from '../../contexts/EventsContext'
+import { styles } from './styles'
 
 // TODO: CHANGE THIS
 
@@ -197,8 +198,12 @@ const EventDetailsScreen = () => {
             />
           ) : (
             <ButtonComponent
+              content={subscribed ? 'Cancelar inscrição' : 'Inscrever-se'}
+              customButtonStyles={ subscribed ? styles.callToActionUnsubscribe : styles.callToActionSubscribe }
+              customTextStyles={{
+                color: subscribed ? '#C40000' : colors.secondary
+              }}
               isLoading={loading}
-              content={subscribed ? 'Inscrito' : 'Inscrever-se'}
               onPress={showModal}
               mode={'contained'}
             />
