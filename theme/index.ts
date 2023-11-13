@@ -20,6 +20,7 @@ const fontConfig = {
 const customColors = {
   lightBlue: '#d5e3fe',
   gray200: '#ddd',
+  gray300: '#b5b5b5',
   gray400: '#a1a1aa',
   gray500: '#71717a',
   gray600: '#52525b',

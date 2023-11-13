@@ -9,4 +9,5 @@ export enum Queries {
   GET_GROUP_BY_ID = 'GET_GROUP_BY_ID',
   GET_TAGS = 'GET_TAGS',
   GET_USERS = 'GET_USERS',
+  GET_COMMUNITIES = 'GET_COMMUNITIES',
 }

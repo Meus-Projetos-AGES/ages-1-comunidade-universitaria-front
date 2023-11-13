@@ -8,6 +8,5 @@ export const interestsSchema = z.object({
         label: z.string(),
       }),
     )
-    .min(1, 'Escolha pelo menos 1 tag')
-    .max(3, 'Escolha no máximo 3 tags'),
+    .min(1, 'Escolha pelo menos 1 tag'),
 })
