@@ -9,6 +9,7 @@ const eventUserUrl = `${BASE_URL}/event_users`
 interface SearchEventQuery {
   search?: string
   userId?: number
+  creatorId?: number
 }
 /**
  * Busca todos os eventos cadastrados
@@ -56,5 +57,10 @@ export const unsubscribeUser = async (
 
 export const fetchEventByTags = async (tags: ITag[]): Promise<IEvent[]> => {
   const res = await Api.get<IEvent[]>(`${eventUrl}?tags=${tags.join(',')}`)
+  return res.data
+}
+
+export const fetchUsersEvents = async (userId) => {
+  const res = await Api.get<IEvent[]>(`${eventUserUrl}/${userId}`)
   return res.data
 }

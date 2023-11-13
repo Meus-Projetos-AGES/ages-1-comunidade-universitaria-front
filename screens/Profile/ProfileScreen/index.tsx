@@ -11,6 +11,7 @@ import { AuthContext } from '../../../contexts/AuthContext'
 import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
 import { theme } from '../../../theme'
 import { TabProfileComponent } from './components/TabProfileComponent'
+import { EventsIcon } from '../../../assets/EventsIcon'
 
 export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
@@ -151,6 +152,13 @@ export function ProfileScreen() {
           )}
           label="Informações da conta"
           onPress={() => navigation.navigate('accountInfo')}
+        />
+        <TabProfileComponent
+          icon={() => (
+            <EventsIcon width={24} height={24} color={colors.primary} />
+          )}
+          label="Eventos criados por você"
+          onPress={() => navigation.navigate('myEvents')}
         />
         <TabProfileComponent
           icon={() => (
