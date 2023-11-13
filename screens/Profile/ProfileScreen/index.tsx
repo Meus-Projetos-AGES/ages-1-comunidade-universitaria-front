@@ -163,17 +163,17 @@ export function ProfileScreen() {
         />
         <TabProfileComponent
           icon={() => (
-            <SettingsIcon width={32} height={32} color={colors.primary} />
-          )}
-          label="Configurações"
-          onPress={() => navigation.navigate('settings')}
-        />
-        <TabProfileComponent
-          icon={() => (
             <TicketIcon width={28} height={28} color={colors.primary} />
           )}
           label="Meus Ingressos"
           onPress={() => navigation.navigate('tickets')}
+        />
+        <TabProfileComponent
+          icon={() => (
+            <SettingsIcon width={32} height={32} color={colors.primary} />
+          )}
+          label="Configurações"
+          onPress={() => navigation.navigate('settings')}
         />
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <TabProfileComponent
