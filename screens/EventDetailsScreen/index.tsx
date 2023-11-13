@@ -26,9 +26,10 @@ import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { AuthContext } from '../../contexts/AuthContext'
+import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes/EventsListRoutes'
+import { EventsContext } from '../../contexts/EventsContext'
 
 // TODO: CHANGE THIS
-const isEventOwner = false
 
 const EventDetailsScreen = () => {
   const [visible, setVisible] = useState(false)
@@ -39,19 +40,21 @@ const EventDetailsScreen = () => {
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
+  const { loading, subscribeEvent, unsubscribeEvent } = useContext(EventsContext)
 
-  const navigation = useNavigation<AppNavigatorRoutesProps>()
+  const navigation = useNavigation<EventsListNavigatorRoutesProps>()
 
-  const toggleRSVP = () => {
-    if (subscribed == false) {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      subscribeUser(userData.userId, eventId)
-    } else {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      unsubscribeUser(userData.userId, eventId)
-    }
-    setSubscribed(!subscribed)
+  async function handleToggleRSVP() {
     hideModal()
+    if (subscribed) {
+      await unsubscribeEvent(userData.userId, eventId)
+      setSubscribed(!subscribed)
+    } else {
+      await subscribeEvent(userData.userId, eventId)
+    }
+
+    navigation.navigate('eventsSubscribed')
+    await queryClient.invalidateQueries(Queries.GET_EVENTS)
   }
 
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
@@ -87,6 +90,8 @@ const EventDetailsScreen = () => {
     },
   )
 
+  const isEventCreator = userData.userId === event?.creatorId
+
   const onRefresh = useCallback(
     () =>
       void queryClient.invalidateQueries([Queries.GET_EVENT_BY_ID, eventId]),
@@ -94,7 +99,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate('home')
+    navigation.navigate("eventsAll")
   }
 
   const dismissKeyboard = () => {
@@ -120,7 +125,7 @@ const EventDetailsScreen = () => {
             <ModalSubscribeComponent
               isUserSubscribed={subscribed}
               visible={visible}
-              onEngage={toggleRSVP}
+              onEngage={handleToggleRSVP}
               onDismiss={hideModal}
               eventDetails={event}
             />
@@ -185,7 +190,7 @@ const EventDetailsScreen = () => {
         >
           {isUserEventsLoading || isLoading ? (
             <></>
-          ) : isEventOwner ? (
+          ) : isEventCreator ? (
             <ButtonComponent
               content="Editar Informações"
               onPress={editEventScreen}
@@ -193,6 +198,7 @@ const EventDetailsScreen = () => {
             />
           ) : (
             <ButtonComponent
+              isLoading={loading}
               content={subscribed ? 'Inscrito' : 'Inscrever-se'}
               onPress={showModal}
               mode={'contained'}

@@ -12,7 +12,7 @@ dayjs.extend(customParseFormat)
 interface SearchEventQuery {
   search?: string
   userId?: number
-  past?: boolean
+  creatorId?: number
 }
 /**
  * Busca todos os eventos cadastrados
@@ -77,5 +77,10 @@ export const postEvent = async (
 
 export const fetchEventByTags = async (tags: ITag[]): Promise<IEvent[]> => {
   const res = await Api.get<IEvent[]>(`${eventUrl}?tags=${tags.join(',')}`)
+  return res.data
+}
+
+export const fetchUsersEvents = async (userId) => {
+  const res = await Api.get<IEvent[]>(`${eventUserUrl}/${userId}`)
   return res.data
 }

@@ -6,7 +6,7 @@ import { theme } from '../../theme'
 import { FilterComponent } from '../FilterComponent'
 
 interface FilterByTagsComponentProps {
-  navigationFunction: () => void
+  navigationFunction?: () => void
 }
 
 export function FilterByTagsComponent({

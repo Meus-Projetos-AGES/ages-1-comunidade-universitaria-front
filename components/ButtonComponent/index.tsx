@@ -38,7 +38,7 @@ export function ButtonComponent({
       mode={mode}
       onPress={onPress}
       loading={isLoading}
-      disabled={disabled}
+      disabled={isLoading}
     >
       <Text
         style={[
