@@ -387,18 +387,32 @@ export function EditEventScreen() {
               )}
             />
           </View>
-          <View style={{ paddingTop: 30 }}>
+          <View
+            style={{
+              paddingTop: 30,
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+            }}
+          >
             <ButtonComponent
+              customButtonStyles={{
+                backgroundColor: colors.gray200,
+                borderColor: colors.gray200,
+                width: '45%',
+              }}
+              // isLoading={loading}
+              content="Deletar Evento"
+              onPress={handleSubmit(handleDeleteEvent)}
+              customTextStyles={{ color: colors.gray600 }}
+            />
+            <ButtonComponent
+              customButtonStyles={{
+                backgroundColor: colors.primary,
+                width: '45%',
+              }}
               isLoading={loading}
               content="Concluir"
               onPress={handleSubmit(handleEditEvent)}
-            />
-          </View>
-          <View style={{ paddingTop: 10 }}>
-            <ButtonComponent
-              isLoading={loading}
-              content="Deletar Evento"
-              onPress={handleSubmit(handleDeleteEvent)}
             />
           </View>
         </View>
