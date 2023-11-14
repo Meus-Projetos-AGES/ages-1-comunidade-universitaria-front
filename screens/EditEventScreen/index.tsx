@@ -64,11 +64,10 @@ export function EditEventScreen() {
     formState: { errors },
     watch,
     setValue,
-    reset,
   } = useForm<ICreateEvent>({
     defaultValues: {
       createEventPriceSchema: {
-        isFree: !!price,
+        isFree: !price,
         price: price?.toString() || undefined,
       },
       tags: event.tags.map(({ tagId, label }) => ({ tagId, label })),
@@ -157,8 +156,7 @@ export function EditEventScreen() {
       title,
     })
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
-    reset()
-    navigation.navigate('profileInfo')
+    navigation.navigate('myEvents')
   }
 
   async function handleDeleteEvent() {
