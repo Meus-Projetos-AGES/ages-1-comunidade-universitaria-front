@@ -162,7 +162,7 @@ export function EditEventScreen() {
   async function handleDeleteEvent() {
     await deleteEvent(eventId)
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
-    navigation.navigate('myEventsDetails')
+    navigation.navigate('myEvents')
   }
 
   return (
