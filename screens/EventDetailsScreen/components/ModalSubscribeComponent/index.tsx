@@ -95,17 +95,15 @@ export function ModalSubscribeComponent({
           style={{ backgroundColor: colors.lightBlue }}
           iconColor={theme.colors.primary}
         />
-        <Text
-          style={{
-            maxWidth: 320
-          }}
-        >{eventDetails.address}</Text>
+        <Text style={{ flex: 1 }}>
+          {eventDetails.address}
+        </Text>
       </View>
       <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-        }}
+        }} 
       >
         <IconButton
           size={20}
