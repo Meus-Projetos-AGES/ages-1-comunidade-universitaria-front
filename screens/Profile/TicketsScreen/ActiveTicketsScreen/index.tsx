@@ -18,7 +18,6 @@ export function ActiveTicketsScreen() {
     () =>
       fetchEvents({
         userId: userData.userId,
-        past: false,
       }),
     {
       refetchOnWindowFocus: true,
