@@ -1,6 +1,9 @@
 import { ReactNode, createContext, useState } from 'react'
 import { IEvent } from '../../shared/IEvent'
-import { subscribeUser, unsubscribeUser } from '../../services/events/eventService'
+import {
+  subscribeUser,
+  unsubscribeUser,
+} from '../../services/events/eventService'
 
 interface IEventsContext {
   searchField: string
@@ -15,7 +18,7 @@ export const EventsContext = createContext<IEventsContext>({
   setSearchField: () => {},
   loading: false,
   subscribeEvent: () => Promise.reject(),
-  unsubscribeEvent: () => Promise.reject()
+  unsubscribeEvent: () => Promise.reject(),
 })
 
 export function EventsProvider({ children }: { children: ReactNode }) {
@@ -24,12 +27,12 @@ export function EventsProvider({ children }: { children: ReactNode }) {
 
   async function subscribeEvent(userId: number, eventId: number) {
     try {
-        setLoading(true)
+      setLoading(true)
 
-        const resp = await subscribeUser(userId, eventId)
-        return resp
+      const resp = await subscribeUser(userId, eventId)
+      return resp
     } catch (error) {
-      console.error(error);
+      console.error(error)
     } finally {
       setLoading(false)
     }
@@ -37,19 +40,27 @@ export function EventsProvider({ children }: { children: ReactNode }) {
 
   async function unsubscribeEvent(userId: number, eventId: number) {
     try {
-        setLoading(true)
+      setLoading(true)
 
-        const resp = await unsubscribeUser(userId, eventId)
-        return resp
+      const resp = await unsubscribeUser(userId, eventId)
+      return resp
     } catch (error) {
-      console.error(error);
+      console.error(error)
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <EventsContext.Provider value={{ searchField, setSearchField, loading, subscribeEvent, unsubscribeEvent }}>
+    <EventsContext.Provider
+      value={{
+        searchField,
+        setSearchField,
+        loading,
+        subscribeEvent,
+        unsubscribeEvent,
+      }}
+    >
       {children}
     </EventsContext.Provider>
   )
