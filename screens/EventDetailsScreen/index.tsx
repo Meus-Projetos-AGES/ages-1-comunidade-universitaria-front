@@ -194,8 +194,12 @@ const EventDetailsScreen = () => {
             />
           ) : (
             <ButtonComponent
+              content={subscribed ? 'Cancelar inscrição' : 'Inscrever-se'}
+              customButtonStyles={ subscribed ? styles.callToActionUnsubscribe : styles.callToActionSubscribe }
+              customTextStyles={{
+                color: subscribed ? '#C40000' : colors.secondary
+              }}
               isLoading={loading}
-              content={subscribed ? 'Inscrito' : 'Inscrever-se'}
               onPress={showModal}
               mode={'contained'}
             />
