@@ -28,6 +28,7 @@ import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { EventsListNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes/EventsListRoutes'
 import { EventsContext } from '../../contexts/EventsContext'
+import { SubscribedInfoComponent } from './components/SubscribedInfoComponent'
 
 // TODO: CHANGE THIS
 
@@ -55,6 +56,17 @@ const EventDetailsScreen = () => {
 
     navigation.navigate('eventsSubscribed')
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
+  }
+
+  function showUserSubscribed() {
+    if (subscribed) {
+      return (
+        <SubscribedInfoComponent
+          content='Inscrito'
+          icon_name='check-circle'
+        />
+      )
+    }
   }
 
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
@@ -177,6 +189,7 @@ const EventDetailsScreen = () => {
             paddingHorizontal: 30,
           }}
         >
+          {showUserSubscribed()}
           <EventDetailsComponent {...event} />
         </View>
         <View
