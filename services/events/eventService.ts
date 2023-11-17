@@ -13,6 +13,7 @@ interface SearchEventQuery {
   search?: string
   userId?: number
   creatorId?: number
+  past?: boolean
 }
 /**
  * Busca todos os eventos cadastrados

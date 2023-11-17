@@ -95,15 +95,13 @@ export function ModalSubscribeComponent({
           style={{ backgroundColor: colors.lightBlue }}
           iconColor={theme.colors.primary}
         />
-        <Text style={{ flex: 1 }}>
-          {eventDetails.address}
-        </Text>
+        <Text style={{ flex: 1 }}>{eventDetails.address}</Text>
       </View>
       <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-        }} 
+        }}
       >
         <IconButton
           size={20}
@@ -140,16 +138,17 @@ export function ModalSubscribeComponent({
             })}
           </Text>
         </View>
-      ) : <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <IconButton
-              size={20}
-              icon={"currency-usd"}
-              style={{ backgroundColor: colors.lightBlue }}
-              iconColor={theme.colors.primary}
-            />
-            <Text>Gratuito</Text>
-          </View>
-          }
+      ) : (
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <IconButton
+            size={20}
+            icon={'currency-usd'}
+            style={{ backgroundColor: colors.lightBlue }}
+            iconColor={theme.colors.primary}
+          />
+          <Text>Gratuito</Text>
+        </View>
+      )}
       <View
         style={{
           marginTop: 10,

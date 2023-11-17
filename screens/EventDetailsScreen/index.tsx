@@ -24,7 +24,7 @@ import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
-
+import { styles } from './styles'
 // TODO: CHANGE THIS
 
 const EventDetailsScreen = () => {
@@ -195,9 +195,13 @@ const EventDetailsScreen = () => {
           ) : (
             <ButtonComponent
               content={subscribed ? 'Cancelar inscrição' : 'Inscrever-se'}
-              customButtonStyles={ subscribed ? styles.callToActionUnsubscribe : styles.callToActionSubscribe }
+              customButtonStyles={
+                subscribed
+                  ? styles.callToActionUnsubscribe
+                  : styles.callToActionSubscribe
+              }
               customTextStyles={{
-                color: subscribed ? '#C40000' : colors.secondary
+                color: subscribed ? '#C40000' : colors.secondary,
               }}
               isLoading={loading}
               onPress={showModal}
