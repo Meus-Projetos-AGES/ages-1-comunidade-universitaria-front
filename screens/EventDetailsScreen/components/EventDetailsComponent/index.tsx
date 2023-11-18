@@ -24,7 +24,7 @@ export const EventDetailsComponent = (event: IEvent) => {
       <View
         style={{
           flexDirection: 'row',
-          paddingTop: 20,
+          paddingTop: 10,
           justifyContent: 'space-between',
         }}
       >
@@ -164,6 +164,7 @@ export const EventDetailsComponent = (event: IEvent) => {
           style={{
             maxHeight: isExpanded ? 'auto' : 200,
             paddingTop: 5,
+            paddingBottom: 10
           }}
         >
           <Text style={{ fontFamily: 'sora-bold', fontSize: 14 }}>
