@@ -24,6 +24,7 @@ import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
+import { SubscribedInfoComponent } from './components/SubscribedInfoComponent'
 import { styles } from './styles'
 // TODO: CHANGE THIS
 
@@ -50,6 +51,14 @@ const EventDetailsScreen = () => {
       await subscribeEvent(userData.userId, eventId)
     }
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
+  }
+
+  function showUserSubscribed() {
+    if (subscribed) {
+      return (
+        <SubscribedInfoComponent content="Inscrito" icon_name="check-circle" />
+      )
+    }
   }
 
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
@@ -174,6 +183,7 @@ const EventDetailsScreen = () => {
             paddingHorizontal: 30,
           }}
         >
+          {showUserSubscribed()}
           <EventDetailsComponent {...event} />
         </View>
         <View
