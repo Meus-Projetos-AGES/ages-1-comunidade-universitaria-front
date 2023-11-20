@@ -19,6 +19,7 @@ export interface IEvent {
   spot: string
   photoURL: string
   creatorId: number
+  creatorUserName: string
   users: IEventUser[]
   price?: number
   tags: ITag[]
