@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons'
-import { Text, View } from 'react-native'
+import { Platform, Pressable, Text, View } from 'react-native'
 import { Checkbox, useTheme } from 'react-native-paper'
 import { theme } from '../../theme'
 
@@ -24,27 +24,33 @@ export function CheckboxComponent({
   return (
     <View
       style={{
+        flex: 1,
         flexDirection: 'row',
-        alignItems: 'center',
       }}
     >
-      <Checkbox.Android
-        status={checked ? 'checked' : 'unchecked'}
+      <Pressable
+        style={{ flexDirection: 'row', alignItems: 'center' }}
         onPress={onPress}
-        uncheckedColor={colors.gray500}
-      />
-      <Text
-        style={[
-          {
-            fontSize: 13,
-            color: colors.gray600,
-            fontFamily: 'sora-regular',
-          },
-          labelStyle,
-        ]}
       >
-        {label}
-      </Text>
+        {Platform.OS === 'android' ? (
+          <Checkbox.Android status={checked ? 'checked' : 'unchecked'} />
+        ) : (
+          <Checkbox.IOS status={checked ? 'checked' : 'unchecked'} />
+        )}
+        <Text
+          style={[
+            {
+              fontSize: 14,
+              color: colors.gray600,
+              marginLeft: 0,
+              fontFamily: 'sora-regular',
+            },
+            labelStyle,
+          ]}
+        >
+          {label}
+        </Text>
+      </Pressable>
       {invalid ? (
         <View style={{ flexDirection: 'row', gap: 4 }}>
           <Feather name="alert-circle" size={14} color={colors.error} />

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import {

@@ -11,8 +11,8 @@ import {
   View,
 } from 'react-native'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { ImageComponent } from '../../components/ImageComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { UploadImageComponent } from '../../components/UploadImageComponent'
 import { postGroup } from '../../services/groups/groupService'
 import { Queries, queryClient } from '../../services/query'
 import { ICreateGroup } from '../../shared/ICreateGroup'
@@ -68,7 +68,7 @@ export function CreateGroup() {
                   height: 200,
                 }}
               >
-                <ImageComponent label="Foto do Grupo" />
+                <UploadImageComponent onPress={() => {}} loading={false} />
               </View>
               <View style={{ paddingTop: 20 }}>
                 <Controller
