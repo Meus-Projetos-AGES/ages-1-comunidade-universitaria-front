@@ -398,7 +398,7 @@ export function EditEventScreen() {
                 width: '45%',
               }}
               // isLoading={loading}
-              content="Deletar Evento"
+              content="Deletar"
               onPress={handleSubmit(handleDeleteEvent)}
               customTextStyles={{ color: colors.gray600 }}
             />
