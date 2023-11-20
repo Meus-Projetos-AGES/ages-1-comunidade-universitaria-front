@@ -13,7 +13,6 @@ import { ChooseTagsScreen } from '../../../screens/ChooseTagsScreen'
 import { CreateEventScreen } from '../../../screens/CreateEventScreen'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { EventsAllListScreen } from '../../../screens/EventsAllListScreen'
-import { MyEventsScreen } from '../../../screens/Profile/MyEventsScreen'
 import { ICreateEvent } from '../../../shared/ICreateEvent'
 import { IEvent } from '../../../shared/IEvent'
 import { createEventSchema } from '../../../utils/schemas/createEventSchema'
@@ -23,7 +22,6 @@ export type EventsRoutes = {
   eventDetails: { eventId: IEvent['eventId'] }
   createEvent: undefined
   chooseTags: undefined
-  editEvents: undefined
 }
 
 export type EventsNavigatorRoutesProps = NativeStackNavigationProp<EventsRoutes>
@@ -116,11 +114,6 @@ export default function EventsRoutes() {
               />
             ),
           }}
-        />
-        <Screen
-          name="editEvents"
-          component={MyEventsScreen}
-          options={{ headerShown: false }}
         />
       </Navigator>
     </FormProvider>

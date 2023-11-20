@@ -71,7 +71,7 @@ export function MyEventsScreen() {
           <EventCardComponent
             key={item.eventId}
             onPress={() =>
-              navigation.navigate('myEventsDetails', {
+              navigation.navigate('eventDetails', {
                 eventId: item.eventId,
               })
             }
