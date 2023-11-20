@@ -1,6 +1,7 @@
 import { ICreateEventRequest } from '../../shared/ICreateEvent'
 import { IEvent } from '../../shared/IEvent'
 import { ITag } from '../../shared/ITag'
+import { getFormDataByObject } from '../../utils/getFormDataByObject'
 import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
@@ -10,6 +11,7 @@ interface SearchEventQuery {
   search?: string
   userId?: number
   creatorId?: number
+  past?: boolean
 }
 /**
  * Busca todos os eventos cadastrados
@@ -31,7 +33,22 @@ export const fetchEventById = async (id: number): Promise<IEvent> => {
 }
 
 export const postEvent = async (newEvent: ICreateEventRequest) => {
-  const res = await Api.post<IEvent>(eventUrl, newEvent)
+  const fileNameEventImage = newEvent.eventImage.uri.split('/').pop()
+
+  const fd = getFormDataByObject({
+    ...newEvent,
+    date: newEvent.date.toISOString(),
+    eventImage: {
+      uri: newEvent.eventImage.uri,
+      name: fileNameEventImage,
+      type: 'image/jpeg',
+    },
+  })
+
+  const res = await Api.post<IEvent>(eventUrl, fd, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+
   return res.data
 }
 
@@ -49,10 +66,11 @@ export const unsubscribeUser = async (
   idUser: number,
   idEvent: number,
 ): Promise<void> => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {
     data: { userId: idUser },
   })
-  return
+  return res.data
 }
 
 export const fetchEventByTags = async (tags: ITag[]): Promise<IEvent[]> => {

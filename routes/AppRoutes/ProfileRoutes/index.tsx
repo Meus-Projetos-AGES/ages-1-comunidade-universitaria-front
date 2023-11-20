@@ -5,6 +5,7 @@ import { HeaderComponent } from '../../../components/HeaderComponent'
 import { AccountInfoScreen } from '../../../screens/Profile/AccountInfoScreen'
 import { ProfileScreen } from '../../../screens/Profile/ProfileScreen'
 import { SettingsScreen } from '../../../screens/Profile/SettingsScreen'
+import TicketsRoutes from './TicketsRoutes'
 import { MyEventsScreen } from '../../../screens/Profile/MyEventsScreen'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
 import { IEvent } from '../../../shared/IEvent'
@@ -19,7 +20,8 @@ export type ProfileRoutes = {
   accountInfo: undefined
   myEvents: undefined
   settings: undefined
-  myEventsDetails: { eventId: IEvent['eventId'] }
+  tickets: undefined
+  eventDetails: { eventId: IEvent['eventId'] }
   editEvent: { eventId: IEvent['eventId'] }
 }
 
@@ -95,7 +97,20 @@ export function ProfileRoutes() {
         }}
       />
       <Screen
-        name="myEventsDetails"
+        name="tickets"
+        component={TicketsRoutes}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Meus Ingressos"
+              canGoBack
+              goBackFunction={() => navigation.navigate('profileInfo')}
+            />
+          ),
+        }}
+      />
+      <Screen
+        name="eventDetails"
         component={EventDetailsScreen}
         options={{ headerShown: false }}
       />

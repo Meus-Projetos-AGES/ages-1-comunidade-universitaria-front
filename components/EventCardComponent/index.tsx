@@ -6,7 +6,7 @@ import { theme } from '../../theme'
 
 interface EventCardComponentProps extends IEvent {
   onPress: () => void
-  firstEventOfMonth: boolean
+  firstEventOfMonth?: boolean
 }
 
 export function EventCardComponent({

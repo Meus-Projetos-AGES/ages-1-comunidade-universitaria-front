@@ -55,6 +55,7 @@ export function CreateEventScreen() {
   const { data: tags, isLoading } = useQuery([Queries.GET_TAGS], fetchTags, {})
   const createEventUploadOptions: ImagePickerOptions = {
     aspect: [16, 9],
+    base64: true,
   }
 
   async function handleUploadImage() {
@@ -95,6 +96,7 @@ export function CreateEventScreen() {
   }
 
   async function handleCreateEvent() {
+    console.log('criando')
     const {
       createEventPriceSchema: { isFree, price },
       tags,
@@ -102,7 +104,7 @@ export function CreateEventScreen() {
       date,
       time,
       description,
-      photoURL,
+      eventImage,
       spot,
       title,
     } = watch()
@@ -118,7 +120,7 @@ export function CreateEventScreen() {
       address,
       date: dateParsed.toDate(),
       description,
-      photoURL,
+      eventImage,
       spot,
       title,
     })
@@ -132,10 +134,10 @@ export function CreateEventScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
           onPress={handleUploadImage}
-          image={watch('photoURL')}
+          image={watch('eventImage')?.uri}
           loading={imageIsLoading}
           canDelete
-          onPressDelete={() => setValue('photoURL', null)}
+          onPressDelete={() => setValue('eventImage', null)}
         />
         <View
           style={{

@@ -12,10 +12,10 @@ import { EventsContext } from '../../../contexts/EventsContext'
 import { ChooseTagsScreen } from '../../../screens/ChooseTagsScreen'
 import { CreateEventScreen } from '../../../screens/CreateEventScreen'
 import EventDetailsScreen from '../../../screens/EventDetailsScreen'
+import { EventsAllListScreen } from '../../../screens/EventsAllListScreen'
 import { ICreateEvent } from '../../../shared/ICreateEvent'
 import { IEvent } from '../../../shared/IEvent'
 import { createEventSchema } from '../../../utils/schemas/createEventSchema'
-import EventsListRoutes from './EventsListRoutes'
 
 export type EventsRoutes = {
   eventList: undefined
@@ -50,7 +50,7 @@ export default function EventsRoutes() {
       >
         <Screen
           name="eventList"
-          component={EventsListRoutes}
+          component={EventsAllListScreen}
           options={{
             header: () => (
               <View>

@@ -1,3 +1,4 @@
+import { ImagePickerAsset } from 'expo-image-picker'
 import { z } from 'zod'
 import { createEventSchema } from '../../utils/schemas/createEventSchema'
 
@@ -10,7 +11,7 @@ export interface ICreateEventRequest {
   address: string
   spot: string
   price?: number
-  photoURL: string
+  eventImage: ImagePickerAsset
   tags: number[]
   creatorId: number
 }

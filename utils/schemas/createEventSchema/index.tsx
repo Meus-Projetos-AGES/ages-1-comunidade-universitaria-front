@@ -1,3 +1,4 @@
+import { ImagePickerAsset } from 'expo-image-picker'
 import { z } from 'zod'
 
 const createEventPriceSchema = z.discriminatedUnion('isFree', [
@@ -14,7 +15,7 @@ const createEventPriceSchema = z.discriminatedUnion('isFree', [
 ])
 
 export const createEventSchema = z.object({
-  photoURL: z.string({ required_error: 'Campo obrigatório' }),
+  eventImage: z.custom<ImagePickerAsset>(),
   title: z
     .string({ required_error: 'Campo obrigatório' })
     .min(1, 'Campo obrigatório')
