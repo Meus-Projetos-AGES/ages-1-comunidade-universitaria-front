@@ -22,6 +22,6 @@ export const styles = StyleSheet.create({
     backgroundColor: primary,
     borderRadius: 25,
     width: 45,
-    height: 45
+    height: 45,
   },
 })

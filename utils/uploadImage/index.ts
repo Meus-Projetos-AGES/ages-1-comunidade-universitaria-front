@@ -28,16 +28,16 @@ export async function uploadImage({
     return
   }
 
-  if (photoSelected.assets[0].uri) {
+  if (photoSelected.assets[0]) {
     await FileSystem.getInfoAsync(photoSelected.assets[0].uri)
 
     if (
       photoSelected.assets[0].fileSize &&
       photoSelected.assets[0].fileSize / 1024 / 1024 <= maxFileSize
     ) {
-      console.log('Upload sucessfull')
+      console.log('Upload successful')
     }
 
-    setValue('photoURL', photoSelected.assets[0].uri)
+    setValue('eventImage', photoSelected.assets[0])
   }
 }

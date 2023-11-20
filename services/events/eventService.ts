@@ -1,6 +1,7 @@
 import { ICreateEventRequest } from '../../shared/ICreateEvent'
 import { IEvent } from '../../shared/IEvent'
 import { ITag } from '../../shared/ITag'
+import { getFormDataByObject } from '../../utils/getFormDataByObject'
 import Api from '../api'
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
 const eventUrl = `${BASE_URL}/event`
@@ -31,7 +32,24 @@ export const fetchEventById = async (id: number): Promise<IEvent> => {
 }
 
 export const postEvent = async (newEvent: ICreateEventRequest) => {
-  const res = await Api.post<IEvent>(eventUrl, newEvent)
+  const base64EventImage = newEvent.eventImage.base64
+  const filenameEventImage = newEvent.eventImage.uri.split('/').pop()
+  const base64Response = await fetch(
+    `data:image/jpeg;base64,${base64EventImage}`,
+  )
+  const blob = await base64Response.blob()
+  const fileEventFile = new File([blob], filenameEventImage, {
+    type: 'image/jpeg',
+  })
+
+  const formData = getFormDataByObject({
+    ...newEvent,
+    eventImage: fileEventFile,
+  })
+
+  const res = await Api.post<IEvent>(eventUrl, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
   return res.data
 }
 
