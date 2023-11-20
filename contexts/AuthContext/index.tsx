@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { ReactNode, createContext, useEffect, useMemo, useState } from 'react'
 import Api from '../../services/api'
 import {
@@ -7,8 +8,6 @@ import {
   putUserTags,
 } from '../../services/users/userService'
 import { ILoginRequestDTO, ILoginResponseDTO } from '../../shared/ILogin'
-// Storage
-// import AsyncStorage from '@react-native-async-storage/async-storage'
 import { IRefreshToken } from '../../shared/IRefreshToken'
 import { ISignUpRequestDTO } from '../../shared/ISignUp'
 import { TokenType } from '../../shared/IUser'
@@ -27,7 +26,7 @@ interface AuthContextDataProps {
 
 interface AuthContextProviderProps {
   children: ReactNode
-  token?: string
+  callbackStorageVisited: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextDataProps>({
@@ -43,10 +42,11 @@ export const AuthContext = createContext<AuthContextDataProps>({
 
 export function AuthProvider({
   children,
-  token: tkn,
+  callbackStorageVisited,
 }: AuthContextProviderProps) {
+  const [loadingStorage, setLoadingStorage] = useState<boolean>(true)
   const [loading, setLoading] = useState<boolean>(false)
-  const [token, setToken] = useState<string>(tkn)
+  const [token, setToken] = useState<string>(undefined)
   const [authInterceptor, setAuthInterceptor] = useState<number>(undefined)
   const signed = useMemo(() => Boolean(token), [token])
 
@@ -58,6 +58,7 @@ export function AuthProvider({
     try {
       setLoading(true)
       const resp = await postRefreshToken()
+      await AsyncStorage.setItem('token', resp.refreshToken)
       setToken(resp.refreshToken)
 
       return resp
@@ -75,7 +76,7 @@ export function AuthProvider({
     try {
       setLoading(true)
       const resp = await postLogin(email, password)
-      // await AsyncStorage.setItem('token', resp.token)
+      await AsyncStorage.setItem('token', resp.token)
       setToken(resp.token)
 
       return resp
@@ -108,8 +109,6 @@ export function AuthProvider({
         description,
         communities,
       })
-      console.log(email)
-
       await signIn({ email, password: '' })
       // TODO: Toast "Usuario criado com sucesso"
 
@@ -126,10 +125,11 @@ export function AuthProvider({
   }
 
   function signOut() {
-    // await AsyncStorage.removeItem('token')
     Api.interceptors.request.eject(authInterceptor)
-    setAuthInterceptor(undefined)
-    setToken(undefined)
+    void AsyncStorage.removeItem('token').finally(() => {
+      setAuthInterceptor(undefined)
+      setToken(undefined)
+    })
   }
 
   async function updateUserTags(userId: number, tagsId: number[]) {
@@ -159,12 +159,33 @@ export function AuthProvider({
     Api.interceptors.response.use((response) => {
       if (response.status === 401) {
         alert('Sessão expirada')
-        void signOut()
+        signOut()
       }
 
       return response
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token])
+
+  useEffect(() => {
+    AsyncStorage.getItem('token')
+      .then((tk) => {
+        if (tk) setToken(tk)
+      })
+      .catch(() => {
+        console.log('erro')
+      })
+      .finally(() => {
+        setLoadingStorage(false)
+      })
+  }, [callbackStorageVisited])
+
+  useEffect(() => {
+    if (!loadingStorage) {
+      void callbackStorageVisited?.()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadingStorage])
 
   return (
     <AuthContext.Provider
@@ -179,7 +200,7 @@ export function AuthProvider({
         refreshToken,
       }}
     >
-      {children}
+      {loadingStorage ? undefined : children}
     </AuthContext.Provider>
   )
 }

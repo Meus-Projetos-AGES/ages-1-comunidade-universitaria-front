@@ -6,11 +6,13 @@ import { AvatarImageSource } from 'react-native-paper/lib/typescript/components/
 import { AccountIcon } from '../../../assets/AccountIcon'
 import { LogoutIcon } from '../../../assets/LogoutIcon'
 import { SettingsIcon } from '../../../assets/SettingsIcon'
+import { TicketIcon } from '../../../assets/TicketIcon'
 import NoProfilePicture from '../../../assets/no-profile-picture.svg'
 import { AuthContext } from '../../../contexts/AuthContext'
 import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
 import { theme } from '../../../theme'
 import { TabProfileComponent } from './components/TabProfileComponent'
+import { EventsIcon } from '../../../assets/EventsIcon'
 
 export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
@@ -151,6 +153,20 @@ export function ProfileScreen() {
           )}
           label="Informações da conta"
           onPress={() => navigation.navigate('accountInfo')}
+        />
+        <TabProfileComponent
+          icon={() => (
+            <EventsIcon width={24} height={24} color={colors.primary} />
+          )}
+          label="Eventos criados por você"
+          onPress={() => navigation.navigate('myEvents')}
+        />
+        <TabProfileComponent
+          icon={() => (
+            <TicketIcon width={28} height={28} color={colors.primary} />
+          )}
+          label="Meus Ingressos"
+          onPress={() => navigation.navigate('tickets')}
         />
         <TabProfileComponent
           icon={() => (

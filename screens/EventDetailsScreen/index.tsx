@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { useCallback, useContext, useState, useEffect } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import {
   Dimensions,
   Image,
@@ -13,17 +14,20 @@ import {
 import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { AppNavigatorRoutesProps } from '../../routes/AppRoutes'
-import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
-import { fetchEventById, fetchEvents, subscribeUser, unsubscribeUser } from '../../services/events/eventService'
+import { AuthContext } from '../../contexts/AuthContext'
+import { EventsContext } from '../../contexts/EventsContext'
+import {
+  EventsNavigatorRoutesProps,
+  EventsRoutes,
+} from '../../routes/AppRoutes/EventsRoutes'
+import { fetchEventById, fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
 import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
-import { AuthContext } from '../../contexts/AuthContext'
-
+import { SubscribedInfoComponent } from './components/SubscribedInfoComponent'
+import { styles } from './styles'
 // TODO: CHANGE THIS
-const isEventOwner = false
 
 const EventDetailsScreen = () => {
   const [visible, setVisible] = useState(false)
@@ -34,18 +38,28 @@ const EventDetailsScreen = () => {
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
+  const { loading, subscribeEvent, unsubscribeEvent } =
+    useContext(EventsContext)
 
-  const navigation = useNavigation<AppNavigatorRoutesProps>()
+  const navigation = useNavigation<EventsNavigatorRoutesProps>()
 
-  const toggleRSVP = () => {
-    if (subscribed == false) {
-      subscribeUser(userData.userId, eventId)
-    }
-    else {
-      unsubscribeUser(userData.userId, eventId)
-    }
-    setSubscribed (!subscribed)
+  async function handleToggleRSVP() {
     hideModal()
+    if (subscribed) {
+      await unsubscribeEvent(userData.userId, eventId)
+      setSubscribed(!subscribed)
+    } else {
+      await subscribeEvent(userData.userId, eventId)
+    }
+    await queryClient.invalidateQueries(Queries.GET_EVENTS)
+  }
+
+  function showUserSubscribed() {
+    if (subscribed) {
+      return (
+        <SubscribedInfoComponent content="Inscrito" icon_name="check-circle" />
+      )
+    }
   }
 
   const { data: userEvents, isLoading: isUserEventsLoading } = useQuery(
@@ -61,7 +75,10 @@ const EventDetailsScreen = () => {
   )
 
   useEffect(() => {
-    setSubscribed(userEvents?.filter(({ eventId: id }) => id == eventId).length > 0)
+    setSubscribed(
+      userEvents?.filter(({ eventId: id }) => id == eventId).length > 0,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userEvents])
 
   const { data: event, isLoading } = useQuery(
@@ -78,6 +95,8 @@ const EventDetailsScreen = () => {
     },
   )
 
+  const isEventCreator = userData.userId === event?.creatorId
+
   const onRefresh = useCallback(
     () =>
       void queryClient.invalidateQueries([Queries.GET_EVENT_BY_ID, eventId]),
@@ -85,7 +104,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate('home')
+    navigation.navigate('eventList')
   }
 
   const dismissKeyboard = () => {
@@ -111,7 +130,8 @@ const EventDetailsScreen = () => {
             <ModalSubscribeComponent
               isUserSubscribed={subscribed}
               visible={visible}
-              onEngage={toggleRSVP}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
+              onEngage={handleToggleRSVP}
               onDismiss={hideModal}
               eventDetails={event}
             />
@@ -164,6 +184,7 @@ const EventDetailsScreen = () => {
             paddingHorizontal: 30,
           }}
         >
+          {showUserSubscribed()}
           <EventDetailsComponent {...event} />
         </View>
         <View
@@ -176,7 +197,7 @@ const EventDetailsScreen = () => {
         >
           {isUserEventsLoading || isLoading ? (
             <></>
-          ) : isEventOwner ? (
+          ) : isEventCreator ? (
             <ButtonComponent
               content="Editar Informações"
               onPress={editEventScreen}
@@ -184,7 +205,16 @@ const EventDetailsScreen = () => {
             />
           ) : (
             <ButtonComponent
-              content={subscribed ? 'Inscrito' : 'Inscrever-se'}
+              content={subscribed ? 'Cancelar inscrição' : 'Inscrever-se'}
+              customButtonStyles={
+                subscribed
+                  ? styles.callToActionUnsubscribe
+                  : styles.callToActionSubscribe
+              }
+              customTextStyles={{
+                color: subscribed ? '#C40000' : colors.secondary,
+              }}
+              isLoading={loading}
               onPress={showModal}
               mode={'contained'}
             />

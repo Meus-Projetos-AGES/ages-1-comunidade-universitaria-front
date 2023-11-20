@@ -1,38 +1,33 @@
 import { useNavigation } from '@react-navigation/native'
-import { useCallback, useContext, useEffect, useState } from 'react'
-import { FlatList, RefreshControl, View } from 'react-native'
+import { useContext, useEffect, useState } from 'react'
+import { FlatList, View } from 'react-native'
 import { useQuery } from 'react-query'
-import { EventCardComponent } from '../../components/EventCardComponent'
-import { EventsContext } from '../../contexts/EventsContext'
-import useDebounce from '../../hooks/useDebounce'
-import { EventsNavigatorRoutesProps } from '../../routes/AppRoutes/EventsRoutes'
-import { fetchEvents } from '../../services/events/eventService'
-import { Queries, queryClient } from '../../services/query'
-import { TagsContext } from '../../contexts/TagsContext'
-import { IEvent } from '../../shared/IEvent'
-import { useFirstEventsOfMonth } from '../../hooks/useFirstEventsOfMonth'
-import { AuthContext } from '../../contexts/AuthContext'
+import { EventCardComponent } from '../../../components/EventCardComponent'
+import { AuthContext } from '../../../contexts/AuthContext'
+import { EventsContext } from '../../../contexts/EventsContext'
+import useDebounce from '../../../hooks/useDebounce'
+import { useFirstEventsOfMonth } from '../../../hooks/useFirstEventsOfMonth'
+import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
+import { fetchEvents } from '../../../services/events/eventService'
+import { Queries } from '../../../services/query'
+import { TagsContext } from '../../../contexts/TagsContext'
+import { IEvent } from '../../../shared/IEvent'
 
-export function EventsSubscribedListScreen() {
-  const navigation = useNavigation<EventsNavigatorRoutesProps>()
+export function MyEventsScreen() {
+  const navigation = useNavigation<ProfileNavigatorRoutesProps>()
   const { searchField } = useContext(EventsContext)
-  const { selectedTags } = useContext(TagsContext)
-  const [eventsFiltered, setEventsFiltered] = useState<IEvent[] | null>(null)
-  const { userData } = useContext(AuthContext)
-
   const debounceSearchField = useDebounce(searchField)
+  const { selectedTags } = useContext(TagsContext)
+  const { userData } = useContext(AuthContext)
+  const [eventsFiltered, setEventsFiltered] = useState<IEvent[] | null>(null)
 
-  const { data: events, isLoading } = useQuery(
-    [Queries.GET_EVENTS, 'subscribed', debounceSearchField],
+  const { data: events } = useQuery(
+    [Queries.GET_EVENTS, 'myEvents', debounceSearchField],
     () =>
-      fetchEvents({
-        search: debounceSearchField,
-        userId: userData.userId,
-      }),
+      fetchEvents({ creatorId: userData.userId, search: debounceSearchField }),
     {
       refetchOnWindowFocus: true,
       staleTime: 1000 * 60 * 2, // 2 minutes
-      cacheTime: 1000 * 60 * 60 * 48, // 48 hours
     },
   )
 
@@ -56,12 +51,8 @@ export function EventsSubscribedListScreen() {
 
   useEffect(() => {
     setEventsFiltered(eventsByTags())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTags])
-
-  const onRefresh = useCallback(
-    () => void queryClient.invalidateQueries(Queries.GET_EVENTS),
-    [],
-  )
 
   const firstEventsOfMonth = useFirstEventsOfMonth(events)
 
@@ -75,14 +66,12 @@ export function EventsSubscribedListScreen() {
     >
       <FlatList
         data={selectedTags.length > 0 ? eventsFiltered : events}
-        refreshControl={
-          <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
-        }
+        showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <EventCardComponent
             key={item.eventId}
             onPress={() =>
-              navigation.navigate('eventDetails', {
+              navigation.navigate('myEventsDetails', {
                 eventId: item.eventId,
               })
             }

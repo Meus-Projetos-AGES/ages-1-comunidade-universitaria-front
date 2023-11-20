@@ -1,5 +1,5 @@
 import { View } from 'react-native'
-import { Text, Modal, IconButton, useTheme } from 'react-native-paper'
+import { IconButton, Modal, Text, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../../../components/ButtonComponent'
 import { theme } from '../../../../theme'
 
@@ -8,7 +8,7 @@ interface EventDetails {
   address: string
   date: string
   title: string
-  //TODO: colocar price após integração! 
+  price?: number
 }
 
 interface ModalSubscribeComponentProps {
@@ -47,7 +47,7 @@ export function ModalSubscribeComponent({
           fontFamily: 'sora-regular',
           marginBottom: 10,
           fontSize: 16,
-          paddingHorizontal: 6
+          paddingHorizontal: 6,
         }}
       >
         Você tem certeza que deseja
@@ -78,7 +78,7 @@ export function ModalSubscribeComponent({
           fontFamily: 'sora-bold',
           fontSize: 16,
           marginBottom: 10,
-          paddingHorizontal: 6
+          paddingHorizontal: 6,
         }}
       >
         {eventDetails.title}
@@ -95,7 +95,7 @@ export function ModalSubscribeComponent({
           style={{ backgroundColor: colors.lightBlue }}
           iconColor={theme.colors.primary}
         />
-        <Text>{eventDetails.address}</Text>
+        <Text style={{ flex: 1 }}>{eventDetails.address}</Text>
       </View>
       <View
         style={{
@@ -123,20 +123,32 @@ export function ModalSubscribeComponent({
           })}
         </Text>
       </View>
-      <View 
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center'
-        }}
-      >
-        <IconButton
+      {eventDetails.price ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <IconButton
             size={20}
             icon="currency-usd"
             style={{ backgroundColor: colors.lightBlue }}
             iconColor={theme.colors.primary}
           />
-          <Text>Gratuito</Text> 
-      </View>
+          <Text>
+            {eventDetails.price.toLocaleString('pt-br', {
+              style: 'currency',
+              currency: 'BRL',
+            })}
+          </Text>
+        </View>
+      ) : (
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <IconButton
+            size={20}
+            icon={'currency-usd'}
+            style={{ backgroundColor: colors.lightBlue }}
+            iconColor={theme.colors.primary}
+          />
+          <Text>Gratuito</Text>
+        </View>
+      )}
       <View
         style={{
           marginTop: 10,

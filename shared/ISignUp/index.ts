@@ -6,7 +6,7 @@ export type ISignUp = z.infer<typeof signUpSchema>
 export interface ISignUpRequestDTO {
   firstName: string
   lastName: string
-  communities: string[]
+  communities: number
   email: string
   userName: string
   description?: string

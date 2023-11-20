@@ -19,7 +19,7 @@ export function InputComponent({
   return (
     <View style={{ gap: 5 }}>
       <TextInput
-        placeholderTextColor="#B5B5B5"
+        placeholderTextColor={colors.gray300}
         style={{
           fontSize: 14,
           paddingVertical: 4,
@@ -34,7 +34,7 @@ export function InputComponent({
         outlineStyle={{
           borderRadius: 8,
           borderWidth: Platform.OS === 'ios' ? 0.25 : 1,
-          borderColor: invalid ? colors.error : '#ddd',
+          borderColor: invalid ? colors.error : colors.gray200,
         }}
         error={invalid}
         outlineColor="#BBB"

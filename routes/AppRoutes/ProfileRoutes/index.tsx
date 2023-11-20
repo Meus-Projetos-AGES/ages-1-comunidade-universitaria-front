@@ -5,11 +5,22 @@ import { HeaderComponent } from '../../../components/HeaderComponent'
 import { AccountInfoScreen } from '../../../screens/Profile/AccountInfoScreen'
 import { ProfileScreen } from '../../../screens/Profile/ProfileScreen'
 import { SettingsScreen } from '../../../screens/Profile/SettingsScreen'
+import TicketsRoutes from './TicketsRoutes'
+import { MyEventsScreen } from '../../../screens/Profile/MyEventsScreen'
+import EventDetailsScreen from '../../../screens/EventDetailsScreen'
+import { IEvent } from '../../../shared/IEvent'
+import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
+import { useContext } from 'react'
+import { EventsContext } from '../../../contexts/EventsContext'
+import { View } from 'react-native'
 
 export type ProfileRoutes = {
   profileInfo: undefined
   accountInfo: undefined
+  myEvents: undefined
   settings: undefined
+  tickets: undefined
+  eventDetails: { eventId: IEvent['eventId'] }
 }
 
 export type ProfileNavigatorRoutesProps =
@@ -18,6 +29,7 @@ export type ProfileNavigatorRoutesProps =
 const { Navigator, Screen } = createNativeStackNavigator<ProfileRoutes>()
 
 export function ProfileRoutes() {
+  const { searchField, setSearchField } = useContext(EventsContext)
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
 
   return (
@@ -46,6 +58,30 @@ export function ProfileRoutes() {
         }}
       />
       <Screen
+        name="myEvents"
+        component={MyEventsScreen}
+        options={{
+          header: () => (
+            <>
+              <HeaderComponent
+                title="Meus Eventos"
+                canGoBack
+                goBackFunction={() => navigation.navigate('profileInfo')}
+              />
+              <View style={{ paddingRight: 20, paddingTop: 20 }}>
+                <ActionsBarComponent
+                  searchBarOptions={{
+                    query: searchField,
+                    onChangeText: (currentQuery: string) =>
+                      setSearchField(currentQuery),
+                  }}
+                />
+              </View>
+            </>
+          ),
+        }}
+      />
+      <Screen
         name="settings"
         component={SettingsScreen}
         options={{
@@ -57,6 +93,24 @@ export function ProfileRoutes() {
             />
           ),
         }}
+      />
+      <Screen
+        name="tickets"
+        component={TicketsRoutes}
+        options={{
+          header: () => (
+            <HeaderComponent
+              title="Meus Ingressos"
+              canGoBack
+              goBackFunction={() => navigation.navigate('profileInfo')}
+            />
+          ),
+        }}
+      />
+      <Screen
+        name="eventDetails"
+        component={EventDetailsScreen}
+        options={{ headerShown: false }}
       />
     </Navigator>
   )
