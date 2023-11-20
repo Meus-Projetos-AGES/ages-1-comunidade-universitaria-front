@@ -10,5 +10,5 @@ export enum Queries {
   GET_TAGS = 'GET_TAGS',
   GET_USERS = 'GET_USERS',
   GET_COMMUNITIES = 'GET_COMMUNITIES',
-  GET_HOME = "GET_HOME",
+  GET_HOME = 'GET_HOME',
 }

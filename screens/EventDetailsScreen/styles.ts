@@ -22,17 +22,17 @@ export const styles = StyleSheet.create({
     backgroundColor: primary,
     borderRadius: 25,
     width: 45,
-    height: 45
+    height: 45,
   },
   callToActionSubscribe: {
     borderColor: primary,
-    backgroundColor: primary
+    backgroundColor: primary,
   },
   callToActionUnsubscribe: {
     borderColor: '#C40000',
     backgroundColor: secondary,
   },
   callToActionText: {
-    color: '#C40000'
+    color: '#C40000',
   },
 })

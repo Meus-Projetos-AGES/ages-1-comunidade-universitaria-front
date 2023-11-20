@@ -41,7 +41,8 @@ const EventDetailsScreen = () => {
   const route = useRoute()
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { userData } = useContext(AuthContext)
-  const { loading, subscribeEvent, unsubscribeEvent } = useContext(EventsContext)
+  const { loading, subscribeEvent, unsubscribeEvent } =
+    useContext(EventsContext)
 
   const navigation = useNavigation<EventsListNavigatorRoutesProps>()
 
@@ -99,7 +100,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate("eventsAll")
+    navigation.navigate('eventsAll')
   }
 
   const dismissKeyboard = () => {
@@ -199,9 +200,13 @@ const EventDetailsScreen = () => {
           ) : (
             <ButtonComponent
               content={subscribed ? 'Cancelar inscrição' : 'Inscrever-se'}
-              customButtonStyles={ subscribed ? styles.callToActionUnsubscribe : styles.callToActionSubscribe }
+              customButtonStyles={
+                subscribed
+                  ? styles.callToActionUnsubscribe
+                  : styles.callToActionSubscribe
+              }
               customTextStyles={{
-                color: subscribed ? '#C40000' : colors.secondary
+                color: subscribed ? '#C40000' : colors.secondary,
               }}
               isLoading={loading}
               onPress={showModal}
