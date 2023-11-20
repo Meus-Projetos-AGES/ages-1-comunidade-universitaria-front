@@ -32,24 +32,22 @@ export const fetchEventById = async (id: number): Promise<IEvent> => {
 }
 
 export const postEvent = async (newEvent: ICreateEventRequest) => {
-  const base64EventImage = newEvent.eventImage.base64
-  const filenameEventImage = newEvent.eventImage.uri.split('/').pop()
-  const base64Response = await fetch(
-    `data:image/jpeg;base64,${base64EventImage}`,
-  )
-  const blob = await base64Response.blob()
-  const fileEventFile = new File([blob], filenameEventImage, {
-    type: 'image/jpeg',
-  })
+  const fileNameEventImage = newEvent.eventImage.uri.split('/').pop()
 
-  const formData = getFormDataByObject({
+  const fd = getFormDataByObject({
     ...newEvent,
-    eventImage: fileEventFile,
+    date: newEvent.date.toISOString(),
+    eventImage: {
+      uri: newEvent.eventImage.uri,
+      name: fileNameEventImage,
+      type: 'image/jpeg',
+    },
   })
 
-  const res = await Api.post<IEvent>(eventUrl, formData, {
+  const res = await Api.post<IEvent>(eventUrl, fd, {
     headers: { 'Content-Type': 'multipart/form-data' },
   })
+
   return res.data
 }
 
@@ -67,10 +65,10 @@ export const unsubscribeUser = async (
   idUser: number,
   idEvent: number,
 ): Promise<void> => {
-  const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {
+  const res = await Api.delete<void>(`${eventUserUrl}/${idEvent}`, {
     data: { userId: idUser },
   })
-  return
+  return res.data
 }
 
 export const fetchEventByTags = async (tags: ITag[]): Promise<IEvent[]> => {

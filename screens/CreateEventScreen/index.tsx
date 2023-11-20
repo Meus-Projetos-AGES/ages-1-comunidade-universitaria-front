@@ -96,6 +96,7 @@ export function CreateEventScreen() {
   }
 
   async function handleCreateEvent() {
+    console.log('criando')
     const {
       createEventPriceSchema: { isFree, price },
       tags,

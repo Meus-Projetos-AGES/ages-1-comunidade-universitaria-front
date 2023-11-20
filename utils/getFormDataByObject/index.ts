@@ -1,10 +1,16 @@
 export const getFormDataByObject = (object: unknown) => {
-  const formData = new FormData()
+  const fd = new FormData()
 
-  Object.entries(object).forEach((entry) => {
-    formData.append(entry[0], entry[1] as string)
-    console.log(entry[0], entry[1])
+  Object.entries(object).forEach(([key, value]) => {
+    if (value === null || value === undefined) return
+    if (Array.isArray(value)) {
+      value.forEach((v, i) => {
+        fd.append(`${key}[${i}]`, v as string | File)
+      })
+      return
+    }
+    fd.append(key, value as string | File)
   })
 
-  return formData
+  return fd
 }
