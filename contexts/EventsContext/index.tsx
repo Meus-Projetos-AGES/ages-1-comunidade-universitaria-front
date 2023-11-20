@@ -6,7 +6,6 @@ import {
 } from '../../services/events/eventService'
 import { ICreateEventRequest } from '../../shared/ICreateEvent'
 import { IEvent } from '../../shared/IEvent'
-
 interface IEventsContext {
   searchField: string
   setSearchField: (searchField: string) => void

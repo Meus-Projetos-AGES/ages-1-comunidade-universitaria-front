@@ -7,13 +7,20 @@ import {
   View,
 } from 'react-native'
 import { TextInput } from 'react-native-paper'
+import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { InputComponent } from '../../components/InputComponent'
+import { SelectComponent } from '../../components/SelectComponent'
 import { AuthContext } from '../../contexts/AuthContext'
+import {
+  fetchCommunities,
+  putUserCommunities,
+} from '../../services/communities/communityService'
+import { Queries } from '../../services/query'
 import { ISignUp } from '../../shared/ISignUp'
 
 export function SignUpScreen() {
-  const { signUp, loading } = useContext(AuthContext)
+  const { signUp, loading, userData } = useContext(AuthContext)
   const {
     control,
     handleSubmit,
@@ -22,6 +29,30 @@ export function SignUpScreen() {
   } = useFormContext<ISignUp>()
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
   const { firstName, lastName, email, userName } = watch()
+  const { data: communities } = useQuery(
+    [Queries.GET_COMMUNITIES],
+    fetchCommunities,
+    {
+      refetchOnWindowFocus: true,
+      staleTime: 1000 * 60 * 2, // 2 minutes
+    },
+  )
+  const communitiesValue = communities?.map(({ id, name }) => {
+    return { key: id, value: name }
+  })
+
+  async function handleSignUp() {
+    await signUp({
+      firstName,
+      lastName,
+      email,
+      userName,
+      description: '',
+      communities: watch('communities'),
+      isActive: true,
+    })
+    await putUserCommunities(userData.userId, watch('communities'))
+  }
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -84,11 +115,11 @@ export function SignUpScreen() {
                 <Controller
                   control={control}
                   name="communities"
-                  render={({ field: { onChange, value } }) => (
-                    <InputComponent
-                      placeholder="Instituição de ensino"
-                      onChangeText={onChange}
-                      value={value}
+                  defaultValue={undefined}
+                  render={({ field: { onChange } }) => (
+                    <SelectComponent
+                      setSelected={onChange}
+                      data={communitiesValue}
                       errorMessage={errors.communities?.message}
                     />
                   )}
@@ -155,17 +186,7 @@ export function SignUpScreen() {
                 <ButtonComponent
                   isLoading={loading}
                   content="Avançar"
-                  onPress={handleSubmit(() =>
-                    signUp({
-                      firstName,
-                      lastName,
-                      email,
-                      userName,
-                      description: '',
-                      communities: [],
-                      isActive: true,
-                    }),
-                  )}
+                  onPress={handleSubmit(handleSignUp)}
                 />
               </View>
             </View>

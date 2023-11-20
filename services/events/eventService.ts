@@ -11,6 +11,7 @@ interface SearchEventQuery {
   search?: string
   userId?: number
   creatorId?: number
+  past?: boolean
 }
 /**
  * Busca todos os eventos cadastrados
@@ -65,7 +66,8 @@ export const unsubscribeUser = async (
   idUser: number,
   idEvent: number,
 ): Promise<void> => {
-  const res = await Api.delete<void>(`${eventUserUrl}/${idEvent}`, {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const res = await Api.delete<IEvent>(`${eventUserUrl}/${idEvent}`, {
     data: { userId: idUser },
   })
   return res.data
