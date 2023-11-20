@@ -1,7 +1,6 @@
 import { Dimensions, StyleSheet } from 'react-native'
 import { theme } from '../../theme'
 
-const windowWidth = Dimensions.get('window').width
 const windowHeight = Dimensions.get('window').height
 
 const {

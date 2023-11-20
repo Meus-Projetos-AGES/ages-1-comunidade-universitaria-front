@@ -109,8 +109,6 @@ export function AuthProvider({
         description,
         communities,
       })
-      console.log(email)
-
       await signIn({ email, password: '' })
       // TODO: Toast "Usuario criado com sucesso"
 

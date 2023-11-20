@@ -1,5 +1,5 @@
 import { View } from 'react-native'
-import { Text, Modal, IconButton, useTheme } from 'react-native-paper'
+import { IconButton, Modal, Text, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../../../components/ButtonComponent'
 import { theme } from '../../../../theme'
 

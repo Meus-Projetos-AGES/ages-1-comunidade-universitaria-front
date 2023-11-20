@@ -1,13 +1,15 @@
 import { ReactNode, createContext, useState } from 'react'
-import { IEvent } from '../../shared/IEvent'
 import {
+  postEvent,
   subscribeUser,
   unsubscribeUser,
 } from '../../services/events/eventService'
-
+import { ICreateEventRequest } from '../../shared/ICreateEvent'
+import { IEvent } from '../../shared/IEvent'
 interface IEventsContext {
   searchField: string
   setSearchField: (searchField: string) => void
+  createEvent: (newEvent: ICreateEventRequest) => Promise<IEvent>
   loading: boolean
   subscribeEvent: (userId: number, eventId: number) => Promise<IEvent>
   unsubscribeEvent: (userId: number, eventId: number) => Promise<void>
@@ -15,15 +17,29 @@ interface IEventsContext {
 
 export const EventsContext = createContext<IEventsContext>({
   searchField: '',
-  setSearchField: () => {},
   loading: false,
+  setSearchField: () => {},
+  createEvent: () => Promise.reject(),
   subscribeEvent: () => Promise.reject(),
   unsubscribeEvent: () => Promise.reject(),
 })
 
 export function EventsProvider({ children }: { children: ReactNode }) {
   const [searchField, setSearchField] = useState<string>('')
-  const [loading, setLoading] = useState<boolean>(false)
+  const [loading, setLoading] = useState(false)
+
+  async function createEvent(newEvent: ICreateEventRequest) {
+    try {
+      setLoading(true)
+
+      const resp = await postEvent(newEvent)
+      return resp
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   async function subscribeEvent(userId: number, eventId: number) {
     try {
@@ -56,6 +72,7 @@ export function EventsProvider({ children }: { children: ReactNode }) {
       value={{
         searchField,
         setSearchField,
+        createEvent,
         loading,
         subscribeEvent,
         unsubscribeEvent,
