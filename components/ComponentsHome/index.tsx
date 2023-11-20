@@ -37,10 +37,8 @@ export function ComponentsHome({
       <Text
         style={{
           color: '#15202B',
-          fontFamily: 'Sora',
+          fontFamily: 'sora-bold',
           fontSize: 50,
-          fontStyle: 'normal',
-          fontWeight: '800',
           letterSpacing: -1,
         }}
       >

@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native'
+import { ActivityIndicator, ScrollView, View } from 'react-native'
 import { ComponentsHome } from '../../components/ComponentsHome'
 import { useQuery } from 'react-query'
 import { useContext } from 'react'
@@ -17,7 +17,18 @@ export function HomeScreen() {
 
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-      {!isLoading && (
+      {isLoading ? (
+        // Mostrar indicador de carregamento enquanto os dados estão sendo carregados
+        <View
+          style={{
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ActivityIndicator size="large" color="#0054F7" />
+        </View>
+      ) : (
         <View
           style={{
             flex: 1,
@@ -39,7 +50,7 @@ export function HomeScreen() {
 
           {data.emAlta.length !== 0 && (
             <ComponentsHome
-              titleText="Eventos     em alta!!!"
+              titleText="Eventos em alta!!!"
               emojiText="🔥🔥🔥🔥🔥"
               content={data.emAlta}
             />

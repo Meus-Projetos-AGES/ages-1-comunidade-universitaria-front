@@ -225,44 +225,85 @@ export const getHome = async (userId: number) => {
         creatorId: 4,
       },
     ],
-    // novos: [
-    //   {
-    //     eventId: 1,
-    //     title: 'Sinuca do ATL',
-    //     description:
-    //       'A Atletica Raposas, dos cursos de Computação da PUCRS, está organizando um torneio de sinuca para os alunos da PUCRS. Ele irá ocorrer na ATL House. Premiaremos 1o, 2o e 3o lugares com 10 vales Xis Saladas no Silva, 3 Vales de Estacionamento, 1 MP4, respectivamente.',
-    //     date: '2023-10-18T23:33:02.711Z',
-    //     address: 'Av. Ipiranga, 6681 - Partenon, Porto Alegre - RS, 90619-900',
-    //     spot: 'ATL HOUSE',
-    //     photoURL:
-    //       'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.Y281t0FwdTV5Y8ChZ_hXMQHaE8%26pid%3DApi&f=1&ipt=60c989e87daec47dbf3349dde85fd8f9abf6cc03c5d20b6f90eb00e9613b792f&ipo=images',
-    //     creatorId: 4,
-    //   },
-    //   {
-    //     eventId: 15,
-    //     title: 'Intensivo Pré-Vestibular',
-    //     description:
-    //       'Para aqueles que buscam alcançar o sucesso nos exames vestibulares, o evento "Preparação Total" oferecerá um intensivo pré-vestibular, projetado para maximizar o desempenho dos estudantes e proporcionar uma experiência educacional enriquecedora.',
-    //     date: '2023-11-03T23:33:02.713Z',
-    //     address: 'Av. Ipiranga, 6681 - Partenon, Porto Alegre - RS, 90619-900',
-    //     spot: 'Prédio 50',
-    //     photoURL:
-    //       'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fd8rsosim10d20.cloudfront.net%2Fmedium_Untitled_1_eaaafb48e8.png&f=1&nofb=1&ipt=179b11f38bcdd187596cee1020cbcc6a7e0738c7178a9d86317e659b9070af4d&ipo=images',
-    //     creatorId: 9,
-    //   },
-    //   {
-    //     eventId: 12,
-    //     title: 'Among Us: Intriga no Espaço Universitário',
-    //     description:
-    //       'O "Among Us: Intriga no Espaço Universitário" na PUCRS promete ser mais do que apenas uma competição; será um momento de diversão, aprendizado e integração. Prepare-se para descobrir quem são os impostores entre nós na emocionante atmosfera do campus PUCRS!',
-    //     date: '2023-11-20T23:33:02.712Z',
-    //     address: 'Av. Ipiranga, 6681 - Partenon, Porto Alegre - RS, 90619-900',
-    //     spot: 'Prédio 32',
-    //     photoURL:
-    //       'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.BvbgTpQehQuc5jbnh4DaagHaEK%26pid%3DApi&f=1&ipt=3410fef38144d50c58991410a3070b4baaaae4286cf9ead13f3975962f24d73d&ipo=images',
-    //     creatorId: 4,
-    //   },
-    // ],
-    novos: [],
+    novos: [
+      {
+        eventId: 1,
+        title: 'Sinuca do ATL',
+        description:
+          'A Atletica Raposas, dos cursos de Computação da PUCRS, está organizando um torneio de sinuca para os alunos da PUCRS. Ele irá ocorrer na ATL House. Premiaremos 1o, 2o e 3o lugares com 10 vales Xis Saladas no Silva, 3 Vales de Estacionamento, 1 MP4, respectivamente.',
+        date: '2023-10-18T23:33:02.711Z',
+        address: 'Av. Ipiranga, 6681 - Partenon, Porto Alegre - RS, 90619-900',
+        spot: 'ATL HOUSE',
+        photoURL:
+          'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.Y281t0FwdTV5Y8ChZ_hXMQHaE8%26pid%3DApi&f=1&ipt=60c989e87daec47dbf3349dde85fd8f9abf6cc03c5d20b6f90eb00e9613b792f&ipo=images',
+        tags: [
+          {
+            tagId: 3,
+            label: 'Comida',
+            createdAt: '2021-10-31T01:34:48.810Z',
+            updatedAt: '2021-10-31T01:34:48.810Z',
+          },
+          {
+            tagId: 6,
+            label: 'Competição',
+            createdAt: '2021-10-31T01:34:48.810Z',
+            updatedAt: '2021-10-31T01:34:48.810Z',
+          },
+        ],
+        creatorId: 4,
+      },
+      {
+        eventId: 15,
+        title: 'Intensivo Pré-Vestibular',
+        description:
+          'Para aqueles que buscam alcançar o sucesso nos exames vestibulares, o evento "Preparação Total" oferecerá um intensivo pré-vestibular, projetado para maximizar o desempenho dos estudantes e proporcionar uma experiência educacional enriquecedora.',
+        date: '2023-11-03T23:33:02.713Z',
+        address: 'Av. Ipiranga, 6681 - Partenon, Porto Alegre - RS, 90619-900',
+        spot: 'Prédio 50',
+        photoURL:
+          'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fd8rsosim10d20.cloudfront.net%2Fmedium_Untitled_1_eaaafb48e8.png&f=1&nofb=1&ipt=179b11f38bcdd187596cee1020cbcc6a7e0738c7178a9d86317e659b9070af4d&ipo=images',
+        tags: [
+          {
+            tagId: 3,
+            label: 'Comida',
+            createdAt: '2021-10-31T01:34:48.810Z',
+            updatedAt: '2021-10-31T01:34:48.810Z',
+          },
+          {
+            tagId: 6,
+            label: 'Competição',
+            createdAt: '2021-10-31T01:34:48.810Z',
+            updatedAt: '2021-10-31T01:34:48.810Z',
+          },
+        ],
+        creatorId: 9,
+      },
+      {
+        eventId: 12,
+        title: 'Among Us: Intriga no Espaço Universitário',
+        description:
+          'O "Among Us: Intriga no Espaço Universitário" na PUCRS promete ser mais do que apenas uma competição; será um momento de diversão, aprendizado e integração. Prepare-se para descobrir quem são os impostores entre nós na emocionante atmosfera do campus PUCRS!',
+        date: '2023-11-20T23:33:02.712Z',
+        address: 'Av. Ipiranga, 6681 - Partenon, Porto Alegre - RS, 90619-900',
+        spot: 'Prédio 32',
+        photoURL:
+          'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.BvbgTpQehQuc5jbnh4DaagHaEK%26pid%3DApi&f=1&ipt=3410fef38144d50c58991410a3070b4baaaae4286cf9ead13f3975962f24d73d&ipo=images',
+        tags: [
+          {
+            tagId: 3,
+            label: 'Comida',
+            createdAt: '2021-10-31T01:34:48.810Z',
+            updatedAt: '2021-10-31T01:34:48.810Z',
+          },
+          {
+            tagId: 6,
+            label: 'Competição',
+            createdAt: '2021-10-31T01:34:48.810Z',
+            updatedAt: '2021-10-31T01:34:48.810Z',
+          },
+        ],
+        creatorId: 4,
+      },
+    ],
   }
 }
