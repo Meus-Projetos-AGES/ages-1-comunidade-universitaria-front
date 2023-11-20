@@ -23,3 +23,11 @@ export interface IEvent {
   price?: number
   tags: ITag[]
 }
+
+export interface IEventHome {
+  eventId: number
+  title: string
+  date: string
+  photoURL: string
+  tags: ITag[]
+}
