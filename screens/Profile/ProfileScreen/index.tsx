@@ -74,38 +74,28 @@ export function ProfileScreen() {
       </View>
       <View style={{ flex: 1, paddingTop: 0 }}>
         <TabProfileComponent
-          icon={() => (
-            <AccountIcon width={24} height={24} color={colors.primary} />
-          )}
+          icon={<AccountIcon width={24} height={24} color={colors.primary} />}
           label="Informações da conta"
           onPress={() => navigation.navigate('accountInfo')}
         />
         <TabProfileComponent
-          icon={() => (
-            <EventsIcon width={24} height={24} color={colors.primary} />
-          )}
+          icon={<EventsIcon width={24} height={24} color={colors.primary} />}
           label="Eventos criados por você"
           onPress={() => navigation.navigate('myEvents')}
         />
         <TabProfileComponent
-          icon={() => (
-            <TicketIcon width={28} height={28} color={colors.primary} />
-          )}
+          icon={<TicketIcon width={24} height={24} color={colors.primary} />}
           label="Meus Ingressos"
           onPress={() => navigation.navigate('tickets')}
         />
         <TabProfileComponent
-          icon={() => (
-            <SettingsIcon width={32} height={32} color={colors.primary} />
-          )}
+          icon={<SettingsIcon width={24} height={24} color={colors.primary} />}
           label="Configurações"
           onPress={() => navigation.navigate('settings')}
         />
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <TabProfileComponent
-            icon={() => (
-              <LogoutIcon width={32} height={32} color={colors.primary} />
-            )}
+            icon={<LogoutIcon width={24} height={24} color={colors.primary} />}
             label="Logout"
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onPress={signOut}

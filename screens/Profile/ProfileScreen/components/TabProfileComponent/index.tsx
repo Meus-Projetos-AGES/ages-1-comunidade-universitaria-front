@@ -1,10 +1,11 @@
 import { Entypo } from '@expo/vector-icons'
 import { ReactNode } from 'react'
-import { Card, useTheme } from 'react-native-paper'
+import { TouchableOpacity } from 'react-native'
+import { Text, useTheme } from 'react-native-paper'
 import { theme } from '../../../../../theme'
 
 interface TabProfileComponentProps {
-  icon: () => ReactNode
+  icon: ReactNode
   label: string
   onPress: () => void
   hasRightContent?: boolean
@@ -19,35 +20,30 @@ export function TabProfileComponent({
   const { colors } = useTheme<typeof theme>()
 
   return (
-    <Card
-      mode="contained"
+    <TouchableOpacity
       style={{
         width: '100%',
-        height: 60,
-        backgroundColor: 'transparent',
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 16,
       }}
       onPress={onPress}
     >
-      <Card.Title
-        title={label}
-        left={icon}
-        titleStyle={{
+      {icon}
+      <Text
+        style={{
+          flex: 1,
           fontFamily: 'sora-semibold',
           fontSize: 13,
           color: colors.gray700,
+          paddingHorizontal: 16,
         }}
-        right={
-          hasRightContent
-            ? () => (
-                <Entypo
-                  name="chevron-small-right"
-                  size={24}
-                  color={colors.gray600}
-                />
-              )
-            : null
-        }
-      />
-    </Card>
+      >
+        {label}
+      </Text>
+      {hasRightContent && (
+        <Entypo name="chevron-small-right" size={24} color={colors.gray600} />
+      )}
+    </TouchableOpacity>
   )
 }
