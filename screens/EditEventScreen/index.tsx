@@ -64,6 +64,7 @@ export function EditEventScreen() {
     formState: { errors },
     watch,
     setValue,
+    reset,
   } = useForm<ICreateEvent>({
     defaultValues: {
       createEventPriceSchema: {
@@ -76,7 +77,7 @@ export function EditEventScreen() {
       address,
       description,
       spot,
-      photoURL,
+      eventImage: photoURL ? { uri: photoURL } : null,
       title,
     },
     mode: 'all',
@@ -88,6 +89,7 @@ export function EditEventScreen() {
   const { data: tags, isLoading } = useQuery([Queries.GET_TAGS], fetchTags, {})
   const createEventUploadOptions: ImagePickerOptions = {
     aspect: [16, 9],
+    base64: true,
   }
 
   async function handleUploadImage() {
@@ -135,7 +137,7 @@ export function EditEventScreen() {
       date,
       time,
       description,
-      photoURL,
+      eventImage,
       spot,
       title,
     } = watch()
@@ -151,11 +153,12 @@ export function EditEventScreen() {
       address,
       date: dateParsed.toDate(),
       description,
-      photoURL,
+      eventImage,
       spot,
       title,
     })
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
+    reset()
     navigation.navigate('myEvents')
   }
 
@@ -170,10 +173,10 @@ export function EditEventScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
           onPress={handleUploadImage}
-          image={watch('photoURL')}
+          image={watch('eventImage')?.uri}
           loading={imageIsLoading}
           canDelete
-          onPressDelete={() => setValue('photoURL', null)}
+          onPressDelete={() => setValue('eventImage', null)}
         />
         <View
           style={{
