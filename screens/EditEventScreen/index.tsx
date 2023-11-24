@@ -33,6 +33,7 @@ import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
 import { requestMediaLibraryPermission } from '../../utils/requestMediaLibraryPermission'
 import { uploadImage } from '../../utils/uploadImage'
+import { ModalDeleteComponent } from './ModalDeleteComponent'
 
 export function EditEventScreen() {
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
@@ -43,6 +44,7 @@ export function EditEventScreen() {
   const [showDate, setShowDate] = useState(false)
   const [showTime, setShowTime] = useState(false)
   const route = useRoute()
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false)
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { data: event } = useQuery(
     [Queries.GET_EVENT_BY_ID, eventId],
@@ -165,10 +167,15 @@ export function EditEventScreen() {
     navigation.navigate('myEvents')
   }
 
-  async function handleDeleteEvent() {
+  function handleDeleteEvent() {
+    setIsDeleteModalVisible(true)
+  }
+
+  async function confirmDeleteEvent() {
     await deleteEvent(eventId)
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
     navigation.navigate('myEvents')
+    setIsDeleteModalVisible(false)
   }
 
   return (
@@ -407,6 +414,15 @@ export function EditEventScreen() {
               content="Deletar"
               onPress={handleSubmit(handleDeleteEvent)}
               customTextStyles={{ color: colors.gray600 }}
+            />
+            <ModalDeleteComponent
+              visible={isDeleteModalVisible}
+              onDismiss={() => setIsDeleteModalVisible(false)}
+              onConfirm={confirmDeleteEvent}
+              eventDetails={{
+                date: event.date,
+                title: event.title,
+              }}
             />
             <ButtonComponent
               customButtonStyles={{
