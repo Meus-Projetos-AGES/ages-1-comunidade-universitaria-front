@@ -1,5 +1,6 @@
 import { ReactNode, createContext, useState } from 'react'
 import {
+  putEvent,
   postEvent,
   subscribeUser,
   unsubscribeUser,
@@ -10,6 +11,10 @@ interface IEventsContext {
   searchField: string
   setSearchField: (searchField: string) => void
   createEvent: (newEvent: ICreateEventRequest) => Promise<IEvent>
+  editEvent: (
+    eventId: number,
+    editEvent: ICreateEventRequest,
+  ) => Promise<IEvent>
   loading: boolean
   subscribeEvent: (userId: number, eventId: number) => Promise<IEvent>
   unsubscribeEvent: (userId: number, eventId: number) => Promise<void>
@@ -20,6 +25,7 @@ export const EventsContext = createContext<IEventsContext>({
   loading: false,
   setSearchField: () => {},
   createEvent: () => Promise.reject(),
+  editEvent: () => Promise.reject(),
   subscribeEvent: () => Promise.reject(),
   unsubscribeEvent: () => Promise.reject(),
 })
@@ -41,6 +47,17 @@ export function EventsProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function editEvent(eventId: number, newEvent: ICreateEventRequest) {
+    try {
+      setLoading(true)
+      const resp = await putEvent(eventId, newEvent)
+      return resp
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setLoading(false)
+    }
+  }
   async function subscribeEvent(userId: number, eventId: number) {
     try {
       setLoading(true)
@@ -74,6 +91,7 @@ export function EventsProvider({ children }: { children: ReactNode }) {
         setSearchField,
         createEvent,
         loading,
+        editEvent,
         subscribeEvent,
         unsubscribeEvent,
       }}

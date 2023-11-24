@@ -15,11 +15,9 @@ import { IconButton, Portal, useTheme } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import { ButtonComponent } from '../../components/ButtonComponent'
 import { AuthContext } from '../../contexts/AuthContext'
+import { ProfileNavigatorRoutesProps } from '../../routes/AppRoutes/ProfileRoutes'
 import { EventsContext } from '../../contexts/EventsContext'
-import {
-  EventsNavigatorRoutesProps,
-  EventsRoutes,
-} from '../../routes/AppRoutes/EventsRoutes'
+import { EventsRoutes } from '../../routes/AppRoutes/EventsRoutes'
 import { fetchEventById, fetchEvents } from '../../services/events/eventService'
 import { Queries, queryClient } from '../../services/query'
 import { theme } from '../../theme'
@@ -41,7 +39,7 @@ const EventDetailsScreen = () => {
   const { loading, subscribeEvent, unsubscribeEvent } =
     useContext(EventsContext)
 
-  const navigation = useNavigation<EventsNavigatorRoutesProps>()
+  const navigation = useNavigation<ProfileNavigatorRoutesProps>()
 
   async function handleToggleRSVP() {
     hideModal()
@@ -86,8 +84,6 @@ const EventDetailsScreen = () => {
     () => fetchEventById(eventId),
     {
       refetchOnWindowFocus: true,
-      staleTime: 1000 * 60 * 2, // 2 minutes
-      cacheTime: 1000 * 60 * 60 * 48, // 48 hours
       onError: () => {
         alert('Erro ao carregar evento!')
         navigation.goBack()
@@ -104,7 +100,7 @@ const EventDetailsScreen = () => {
   )
 
   const editEventScreen = () => {
-    navigation.navigate('eventList')
+    navigation.navigate('editEvent', { eventId })
   }
 
   const dismissKeyboard = () => {

@@ -82,3 +82,13 @@ export const fetchUsersEvents = async (userId) => {
   const res = await Api.get<IEvent[]>(`${eventUserUrl}/${userId}`)
   return res.data
 }
+
+export const putEvent = async (eventId: number, event: ICreateEventRequest) => {
+  const res = await Api.put<IEvent>(`${eventUrl}/${eventId}`, event)
+  return res.data
+}
+
+export const deleteEvent = async (eventId: number) => {
+  const res = await Api.delete<IEvent>(`${eventUrl}/${eventId}`)
+  return res.data
+}

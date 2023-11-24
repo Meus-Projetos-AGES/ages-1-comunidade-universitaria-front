@@ -73,26 +73,28 @@ export const EventDetailsComponent = (event: IEvent) => {
       >
         {/* {event.community} */}
       </Text>
-      <View
-        style={{
-          flexDirection: 'row',
-          paddingTop: 5,
-          alignItems: 'center',
-        }}
-      >
-        <Text style={{ color: '#00000066', fontSize: 13 }}>
-          Organizado por{' '}
-        </Text>
-        <Text
+      {event.creatorUserName ? (
+        <View
           style={{
-            fontSize: 13,
-            color: '#000000B2',
-            fontFamily: 'sora-bold',
+            flexDirection: 'row',
+            paddingTop: 5,
+            alignItems: 'center',
           }}
         >
-          {/* {event.creatorId} */}
-        </Text>
-      </View>
+          <Text style={{ color: '#00000066', fontSize: 13 }}>
+            Organizado por{' '}
+          </Text>
+          <Text
+            style={{
+              fontSize: 13,
+              color: '#000000B2',
+              fontFamily: 'sora-bold',
+            }}
+          >
+            {event.creatorUserName}
+          </Text>
+        </View>
+      ) : undefined}
       <View
         style={{
           flexDirection: 'row',
@@ -164,7 +166,7 @@ export const EventDetailsComponent = (event: IEvent) => {
           style={{
             maxHeight: isExpanded ? 'auto' : 200,
             paddingTop: 5,
-            paddingBottom: 10
+            paddingBottom: 10,
           }}
         >
           <Text style={{ fontFamily: 'sora-bold', fontSize: 14 }}>
