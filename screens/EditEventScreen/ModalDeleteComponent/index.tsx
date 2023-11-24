@@ -1,9 +1,8 @@
-import { View, Text, Modal, StyleSheet, Dimensions } from 'react-native'
+import { View, Text, Modal } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
 import { ButtonComponent } from '../../../components/ButtonComponent'
 import { theme } from '../../../theme'
-
-const { width } = Dimensions.get('window')
+import { styles } from './styles'
 
 interface EventDetails {
   date: string
@@ -115,27 +114,3 @@ export function ModalDeleteComponent({
     </Modal>
   )
 }
-
-const styles = StyleSheet.create({
-  centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  modalView: {
-    backgroundColor: 'white',
-    borderRadius: 15,
-    padding: 10,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
-    width: width * 0.8,
-  },
-})
