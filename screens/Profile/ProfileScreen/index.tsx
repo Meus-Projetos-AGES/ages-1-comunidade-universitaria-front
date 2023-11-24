@@ -4,6 +4,7 @@ import { Text, View } from 'react-native'
 import { Avatar, useTheme } from 'react-native-paper'
 import { AvatarImageSource } from 'react-native-paper/lib/typescript/components/Avatar/AvatarImage'
 import { AccountIcon } from '../../../assets/AccountIcon'
+import { EventsIcon } from '../../../assets/EventsIcon'
 import { LogoutIcon } from '../../../assets/LogoutIcon'
 import { SettingsIcon } from '../../../assets/SettingsIcon'
 import { TicketIcon } from '../../../assets/TicketIcon'
@@ -12,7 +13,6 @@ import { AuthContext } from '../../../contexts/AuthContext'
 import { ProfileNavigatorRoutesProps } from '../../../routes/AppRoutes/ProfileRoutes'
 import { theme } from '../../../theme'
 import { TabProfileComponent } from './components/TabProfileComponent'
-import { EventsIcon } from '../../../assets/EventsIcon'
 
 export function ProfileScreen() {
   const { colors } = useTheme<typeof theme>()
@@ -72,114 +72,30 @@ export function ProfileScreen() {
           {description}
         </Text>
       </View>
-      <View style={{ flexDirection: 'row', paddingVertical: 10 }}>
-        <View style={{ flex: 1 }}>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontFamily: 'sora-bold',
-              fontSize: 16,
-              lineHeight: 20,
-              color: colors.gray700,
-            }}
-          >
-            14
-          </Text>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontFamily: 'sora-semibold',
-              fontSize: 14,
-              lineHeight: 20,
-              color: colors.gray700,
-            }}
-          >
-            Publicações
-          </Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontFamily: 'sora-bold',
-              fontSize: 16,
-              lineHeight: 20,
-              color: colors.gray700,
-            }}
-          >
-            234
-          </Text>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontFamily: 'sora-semibold',
-              fontSize: 14,
-              lineHeight: 20,
-              color: colors.gray700,
-            }}
-          >
-            Seguidores
-          </Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontFamily: 'sora-bold',
-              fontSize: 16,
-              lineHeight: 20,
-              color: colors.gray700,
-            }}
-          >
-            203
-          </Text>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontFamily: 'sora-semibold',
-              fontSize: 14,
-              lineHeight: 20,
-              color: colors.gray700,
-            }}
-          >
-            Seguindo
-          </Text>
-        </View>
-      </View>
-      <View style={{ flex: 1, paddingTop: 30 }}>
+      <View style={{ flex: 1, paddingTop: 0 }}>
         <TabProfileComponent
-          icon={() => (
-            <AccountIcon width={24} height={24} color={colors.primary} />
-          )}
+          icon={<AccountIcon width={24} height={24} color={colors.primary} />}
           label="Informações da conta"
           onPress={() => navigation.navigate('accountInfo')}
         />
         <TabProfileComponent
-          icon={() => (
-            <EventsIcon width={24} height={24} color={colors.primary} />
-          )}
+          icon={<EventsIcon width={24} height={24} color={colors.primary} />}
           label="Eventos criados por você"
           onPress={() => navigation.navigate('myEvents')}
         />
         <TabProfileComponent
-          icon={() => (
-            <TicketIcon width={28} height={28} color={colors.primary} />
-          )}
+          icon={<TicketIcon width={24} height={24} color={colors.primary} />}
           label="Meus Ingressos"
           onPress={() => navigation.navigate('tickets')}
         />
         <TabProfileComponent
-          icon={() => (
-            <SettingsIcon width={32} height={32} color={colors.primary} />
-          )}
+          icon={<SettingsIcon width={24} height={24} color={colors.primary} />}
           label="Configurações"
           onPress={() => navigation.navigate('settings')}
         />
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <TabProfileComponent
-            icon={() => (
-              <LogoutIcon width={32} height={32} color={colors.primary} />
-            )}
+            icon={<LogoutIcon width={24} height={24} color={colors.primary} />}
             label="Logout"
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onPress={signOut}
