@@ -108,6 +108,9 @@ export function CreateEventScreen() {
       spot,
       title,
     } = watch()
+    if (!eventImage) {
+      return
+    }
     const priceParsed = price?.replaceAll(/\D/gi, '').replace(/(\d{2})$/, '.$1')
     const dayParsed = dayjs(date).format('YYYY-MM-DD')
     const timeParsed = dayjs(time).format('HH:mm')
