@@ -4,7 +4,7 @@ import { theme } from '../../theme'
 
 export interface TagComponentProps {
   content: string
-  onPress: () => void
+  onPress?: () => void
   isSelected: boolean
   customTagStyles?: StyleProp<ViewStyle>
   labelStyles?: StyleProp<TextStyle>

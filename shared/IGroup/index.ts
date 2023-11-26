@@ -1,11 +1,23 @@
+import { ITag } from '../ITag'
+
+export interface IGroupUser {
+  userId: number
+  fullName: string
+  email: string
+  dateOfBirth: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export interface IGroup {
   id: number
-  groupName: string
-  groupDescription: string
-  groupPhotoUrl: string
-  groupType: string
-  groupCommunity: string
-  creatorId: number
-  groupParticipants: string[]
-  groupTags: string[]
+  name: string
+  description: string
+  photoUrl: string
+  type?: string
+  community?: string
+  creatorId?: number
+  participants?: number
+  tags?: ITag[]
 }

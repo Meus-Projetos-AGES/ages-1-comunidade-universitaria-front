@@ -7,8 +7,9 @@ import { ActionsBarComponent } from '../../../components/ActionsBarComponent'
 import { HeaderComponent } from '../../../components/HeaderComponent'
 import { EventsContext } from '../../../contexts/EventsContext'
 import { CreateGroup } from '../../../screens/CreateGroup'
-import { GroupScreen } from '../../../screens/GroupListScreen'
+import { GroupListScreen } from '../../../screens/GroupListScreen'
 import { IGroup } from '../../../shared/IGroup'
+import { FilterByTagsComponent } from '../../../components/FilterByTagsComponent'
 
 type GroupsRoutes = {
   groupList: undefined
@@ -33,10 +34,10 @@ export default function GroupsRoutes() {
     >
       <Screen
         name="groupList"
-        component={GroupScreen}
+        component={GroupListScreen}
         options={{
           header: () => (
-            <View style={{ paddingBottom: 20 }}>
+            <View>
               <HeaderComponent title="Grupos" />
               <ActionsBarComponent
                 actionsButtons={[
@@ -46,8 +47,7 @@ export default function GroupsRoutes() {
                   },
                   {
                     name: 'plus',
-                    navigationFunction: () =>
-                      navigation.navigate('createGroup'),
+                    navigationFunction: () => setFilterIsOn(!filterIsOn),
                   },
                 ]}
                 searchBarOptions={{
