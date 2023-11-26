@@ -19,6 +19,7 @@ import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
 
 export function SignInScreen() {
+  const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL
   const { signIn, loading } = useContext(AuthContext)
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<AuthNavigatorRoutesProps>()
@@ -44,6 +45,7 @@ export function SignInScreen() {
             }}
           >
             <Logo width="100%" height="60" style={{ maxHeight: 100 }} />
+            <Text>{BASE_URL}</Text>
           </View>
           <View style={{ flex: 1, gap: 20 }}>
             <View style={{ gap: 6 }}>
