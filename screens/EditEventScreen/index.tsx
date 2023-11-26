@@ -33,6 +33,7 @@ import { ICreateEvent } from '../../shared/ICreateEvent'
 import { theme } from '../../theme'
 import { requestMediaLibraryPermission } from '../../utils/requestMediaLibraryPermission'
 import { uploadImage } from '../../utils/uploadImage'
+import { ModalDeleteComponent } from './ModalDeleteComponent'
 
 export function EditEventScreen() {
   const navigation = useNavigation<ProfileNavigatorRoutesProps>()
@@ -43,6 +44,7 @@ export function EditEventScreen() {
   const [showDate, setShowDate] = useState(false)
   const [showTime, setShowTime] = useState(false)
   const route = useRoute()
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false)
   const { eventId } = route.params as EventsRoutes['eventDetails']
   const { data: event } = useQuery(
     [Queries.GET_EVENT_BY_ID, eventId],
@@ -64,6 +66,7 @@ export function EditEventScreen() {
     formState: { errors },
     watch,
     setValue,
+    reset,
   } = useForm<ICreateEvent>({
     defaultValues: {
       createEventPriceSchema: {
@@ -76,7 +79,7 @@ export function EditEventScreen() {
       address,
       description,
       spot,
-      photoURL,
+      eventImage: photoURL ? { uri: photoURL } : null,
       title,
     },
     mode: 'all',
@@ -88,6 +91,7 @@ export function EditEventScreen() {
   const { data: tags, isLoading } = useQuery([Queries.GET_TAGS], fetchTags, {})
   const createEventUploadOptions: ImagePickerOptions = {
     aspect: [16, 9],
+    base64: true,
   }
 
   async function handleUploadImage() {
@@ -135,10 +139,13 @@ export function EditEventScreen() {
       date,
       time,
       description,
-      photoURL,
+      eventImage,
       spot,
       title,
     } = watch()
+    if (!eventImage) {
+      return
+    }
     const priceParsed = price?.replaceAll(/\D/gi, '').replace(/(\d{2})$/, '.$1')
     const dayParsed = dayjs(date).format('YYYY-MM-DD')
     const timeParsed = dayjs(time).format('HH:mm')
@@ -151,18 +158,24 @@ export function EditEventScreen() {
       address,
       date: dateParsed.toDate(),
       description,
-      photoURL,
+      eventImage,
       spot,
       title,
     })
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
+    reset()
     navigation.navigate('myEvents')
   }
 
-  async function handleDeleteEvent() {
+  function handleDeleteEvent() {
+    setIsDeleteModalVisible(true)
+  }
+
+  async function confirmDeleteEvent() {
     await deleteEvent(eventId)
     await queryClient.invalidateQueries(Queries.GET_EVENTS)
     navigation.navigate('myEvents')
+    setIsDeleteModalVisible(false)
   }
 
   return (
@@ -170,10 +183,10 @@ export function EditEventScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
           onPress={handleUploadImage}
-          image={watch('photoURL')}
+          image={watch('eventImage')?.uri}
           loading={imageIsLoading}
           canDelete
-          onPressDelete={() => setValue('photoURL', null)}
+          onPressDelete={() => setValue('eventImage', null)}
         />
         <View
           style={{
@@ -401,6 +414,15 @@ export function EditEventScreen() {
               content="Deletar"
               onPress={handleSubmit(handleDeleteEvent)}
               customTextStyles={{ color: colors.gray600 }}
+            />
+            <ModalDeleteComponent
+              visible={isDeleteModalVisible}
+              onDismiss={() => setIsDeleteModalVisible(false)}
+              onConfirm={confirmDeleteEvent}
+              eventDetails={{
+                date: event.date,
+                title: event.title,
+              }}
             />
             <ButtonComponent
               customButtonStyles={{

@@ -84,7 +84,20 @@ export const fetchUsersEvents = async (userId) => {
 }
 
 export const putEvent = async (eventId: number, event: ICreateEventRequest) => {
-  const res = await Api.put<IEvent>(`${eventUrl}/${eventId}`, event)
+  const fileNameEventImage = event.eventImage.uri.split('/').pop()
+
+  const fd = getFormDataByObject({
+    ...event,
+    date: event.date.toISOString(),
+    eventImage: {
+      uri: event.eventImage.uri,
+      name: fileNameEventImage,
+      type: 'image/jpeg',
+    },
+  })
+  const res = await Api.put<IEvent>(`${eventUrl}/${eventId}`, fd, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
   return res.data
 }
 
