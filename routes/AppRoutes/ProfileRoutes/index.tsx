@@ -70,7 +70,13 @@ export function ProfileRoutes() {
                 canGoBack
                 goBackFunction={() => navigation.navigate('profileInfo')}
               />
-              <View style={{ paddingRight: 20, paddingTop: 20 }}>
+              <View
+                style={{
+                  paddingRight: 20,
+                  paddingTop: 20,
+                  backgroundColor: '#fff',
+                }}
+              >
                 <ActionsBarComponent
                   searchBarOptions={{
                     query: searchField,
