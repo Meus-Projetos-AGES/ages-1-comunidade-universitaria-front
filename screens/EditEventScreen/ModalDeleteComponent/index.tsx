@@ -1,5 +1,5 @@
-import { View, Text, Modal } from 'react-native'
-import { IconButton, useTheme } from 'react-native-paper'
+import { Modal, Text, View } from 'react-native'
+import { IconButton } from 'react-native-paper'
 import { ButtonComponent } from '../../../components/ButtonComponent'
 import { theme } from '../../../theme'
 import { styles } from './styles'
@@ -22,8 +22,6 @@ export function ModalDeleteComponent({
   visible,
   eventDetails,
 }: ModalDeleteComponentProps) {
-  const { colors } = useTheme()
-
   return (
     <Modal visible={visible} onDismiss={onDismiss} transparent={true}>
       <View style={styles.centeredView}>

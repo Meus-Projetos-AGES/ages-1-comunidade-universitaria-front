@@ -52,7 +52,7 @@ export const postRefreshToken = async () => {
   return response.data
 }
 
-export const getHome = async (userId: number) => {
+export const getHome = async () => {
   await new Promise((resolve) => setTimeout(resolve, 3000))
   return {
     sugestoes: [
