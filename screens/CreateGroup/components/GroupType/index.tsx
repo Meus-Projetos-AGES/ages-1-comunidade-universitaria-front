@@ -12,7 +12,7 @@ export function GroupType() {
   const [groupTypeError, setGroupTypeErrorVisible] = useState(false)
   const { setError } = useForm<ICreateGroup>({
     defaultValues: {
-      groupType: '',
+      type: '',
     },
   })
   const groupsTypes = ['Publico', 'Privado', 'Invisivel']
@@ -30,7 +30,7 @@ export function GroupType() {
       const updatedList = [...checked, group]
       setChecked(updatedList)
       setGroupType(group)
-      setError('groupType', null)
+      setError('type', null)
       setGroupTypeErrorVisible(false)
     }
   }
