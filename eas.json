@@ -9,7 +9,13 @@
     },
     "preview": {
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "env": {
+          "EXPO_PUBLIC_API_URL": "https://e259-2804-14d-4cd3-98e3-00-100a.ngrok-free.app/"
+        }
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://e259-2804-14d-4cd3-98e3-00-100a.ngrok-free.app/"
       }
     },
     "production": {}
