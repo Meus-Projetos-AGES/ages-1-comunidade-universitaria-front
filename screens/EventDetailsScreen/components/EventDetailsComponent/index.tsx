@@ -4,6 +4,8 @@ import { IconButton, useTheme } from 'react-native-paper'
 import { IEvent } from '../../../../shared/IEvent'
 import { theme } from '../../../../theme'
 import { styles } from '../../styles'
+import { ITag } from '../../../../shared/ITag'
+import { TagComponent } from '../../../../components/TagComponent'
 
 const eventsDateAndHourStyle = {
   flex: 1,
@@ -154,10 +156,24 @@ export const EventDetailsComponent = (event: IEvent) => {
           </Text>
         </View>
       ) : null}
+      <View
+        style={{
+          flexDirection: 'row',
+          gap: 8,
+          paddingTop: 10,
+          paddingLeft: 10,
+        }}
+      >
+        {event.tags &&
+          event.tags.map((tag: ITag, index) => (
+            <Text key={index} style={{ fontSize: 12, fontFamily: 'sora-bold' }}>
+              #{tag.label}
+            </Text>
+          ))}
+      </View>
       <Text
         style={{
           flexDirection: 'row',
-          paddingTop: 16,
           fontFamily: 'sora-regular',
         }}
       ></Text>
