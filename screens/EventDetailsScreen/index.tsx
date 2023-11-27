@@ -25,6 +25,7 @@ import { EventDetailsComponent } from './components/EventDetailsComponent'
 import { ModalSubscribeComponent } from './components/ModalSubscribeComponent'
 import { SubscribedInfoComponent } from './components/SubscribedInfoComponent'
 import { styles } from './styles'
+import dayjs from 'dayjs'
 // TODO: CHANGE THIS
 
 const EventDetailsScreen = () => {
@@ -158,11 +159,13 @@ const EventDetailsScreen = () => {
             iconColor={colors.primary}
             size={20}
             onPress={() => {
-              // TODO: URL
               void Share.share({
-                url: event.title,
-                title: event.title,
-                message: event.description,
+                url: `Olha esse evento que encontrei!`,
+                message: `Olha esse evento que encontrei!\nO evento "${
+                  event.title
+                }", que acontece dia ${dayjs(event.date).format(
+                  'DD/MM/YYYY',
+                )} está na plataforma Comunidade Universitária!\nBaixe já o App.`,
               })
             }}
             style={{

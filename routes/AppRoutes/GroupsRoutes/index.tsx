@@ -9,7 +9,6 @@ import { EventsContext } from '../../../contexts/EventsContext'
 import { CreateGroup } from '../../../screens/CreateGroup'
 import { GroupListScreen } from '../../../screens/GroupListScreen'
 import { IGroup } from '../../../shared/IGroup'
-import { FilterByTagsComponent } from '../../../components/FilterByTagsComponent'
 
 type GroupsRoutes = {
   groupList: undefined

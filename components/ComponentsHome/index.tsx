@@ -33,26 +33,18 @@ export function ComponentsHome({
     <Card
       style={{
         borderRadius: 10.374,
-
         backgroundColor: '#FFFFFF',
-
         alignItems: 'stretch',
-
-        padding: 30,
-
+        padding: 20,
         width: '100%',
-
         shadowOpacity: 0,
       }}
     >
       <Text
         style={{
           color: '#15202B',
-
           fontFamily: 'sora-bold',
-
           fontSize: 50,
-
           letterSpacing: -1,
         }}
       >
@@ -62,9 +54,7 @@ export function ComponentsHome({
       <Text
         style={{
           fontSize: 48,
-
           letterSpacing: -1,
-
           paddingBottom: 20,
         }}
       >

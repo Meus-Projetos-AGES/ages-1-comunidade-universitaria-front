@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
 import { IEvent } from '../../../../shared/IEvent'
+import { ITag } from '../../../../shared/ITag'
 import { theme } from '../../../../theme'
 import { styles } from '../../styles'
-import { ITag } from '../../../../shared/ITag'
-import { TagComponent } from '../../../../components/TagComponent'
 
 const eventsDateAndHourStyle = {
   flex: 1,

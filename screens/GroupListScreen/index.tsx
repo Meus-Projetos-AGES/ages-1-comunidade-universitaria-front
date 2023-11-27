@@ -67,7 +67,7 @@ export function GroupListScreen() {
           fontSize: 42,
           fontFamily: 'sora-semibold',
           width: '100%',
-          textAlign: 'center'
+          textAlign: 'center',
         }}
       >
         Em breve...
