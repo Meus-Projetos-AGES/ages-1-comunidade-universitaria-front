@@ -10,6 +10,7 @@
     "preview": {
       "android": {
         "buildType": "apk",
+        "usesCleartextTraffic": true,
         "env": {
           "EXPO_PUBLIC_API_URL": "http://ec2-18-191-144-68.us-east-2.compute.amazonaws.com:3333"
         }
