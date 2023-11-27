@@ -40,19 +40,20 @@ export function EventHomeComponent({
             flexDirection: 'row',
             flex: 1,
             alignItems: 'center',
-            paddingLeft: 15,
+            paddingHorizontal: 10,
+            justifyContent: 'space-between',
           }}
         >
           <Image
             source={{ uri: photoURL }}
             style={{
               alignItems: 'center',
-              height: 75,
-              width: 75,
+              height: 70,
+              width: 70,
               borderRadius: 50,
               borderWidth: 3,
               borderColor: '#cdcdcd',
-              marginRight: 10,
+              marginRight: 14,
             }}
           />
 
@@ -61,6 +62,7 @@ export function EventHomeComponent({
               height: 73,
               width: 2,
               backgroundColor: '#cdcdcd',
+              marginHorizontal: 8,
             }}
           />
 
@@ -69,7 +71,6 @@ export function EventHomeComponent({
               flexDirection: 'column',
               flex: 1,
               justifyContent: 'space-between',
-              paddingRight: 5,
             }}
           >
             <Text
@@ -77,8 +78,10 @@ export function EventHomeComponent({
                 fontFamily: 'sora-bold',
                 textAlign: 'center',
                 justifyContent: 'center',
-                fontSize: 19,
-                marginBottom: -7,
+                fontSize: 15,
+                marginBottom: 6,
+                width: '100%',
+                paddingHorizontal: 8,
               }}
               numberOfLines={1}
             >
@@ -90,6 +93,10 @@ export function EventHomeComponent({
                 paddingHorizontal: 3,
                 alignItems: 'center',
                 gap: -1,
+                paddingRight: 12,
+                height: 20,
+                // backgroundColor: 'red',
+                justifyContent: 'center',
               }}
             >
               <IconButton
@@ -101,7 +108,7 @@ export function EventHomeComponent({
                 style={{
                   fontFamily: 'sora-bold',
                   textAlign: 'center',
-                  fontSize: 11,
+                  fontSize: 10,
                   marginLeft: -7,
                   textTransform: 'uppercase',
                 }}
@@ -121,7 +128,7 @@ export function EventHomeComponent({
                 style={{
                   fontFamily: 'sora-bold',
                   textAlign: 'center',
-                  fontSize: 11,
+                  fontSize: 10,
                   marginLeft: -7,
                 }}
               >
@@ -136,8 +143,7 @@ export function EventHomeComponent({
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
-                paddingLeft: 9,
-                marginTop: -5,
+                marginTop: 7,
                 gap: 8,
               }}
             >
@@ -155,12 +161,13 @@ export function EventHomeComponent({
                       marginTop: -3,
                       marginBottom: 3,
                       height: 14,
-                      fontSize: 7,
+                      fontSize: 8,
                       color: 'white',
+                      textAlignVertical: 'center',
+                      textAlign: 'center',
                     },
                   ]}
                   customTagStyles={{
-                    justifyContent: 'center',
                     maxWidth: 90,
                     minWidth: 48,
                   }}

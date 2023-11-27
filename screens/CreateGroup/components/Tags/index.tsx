@@ -11,7 +11,7 @@ export function Tags() {
   const [tagErrorVisible, setTagErrorVisible] = useState(false)
   useForm<ICreateGroup>({
     defaultValues: {
-      groupTags: [],
+      tags: [],
     },
   })
 

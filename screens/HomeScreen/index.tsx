@@ -34,7 +34,7 @@ export function HomeScreen() {
             flex: 1,
             alignItems: 'center',
             justifyContent: 'center',
-            paddingHorizontal: 30,
+            paddingHorizontal: 20,
             marginTop: 30,
             marginBottom: 15,
             gap: 20,

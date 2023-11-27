@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { IconButton, useTheme } from 'react-native-paper'
 import { IEvent } from '../../../../shared/IEvent'
+import { ITag } from '../../../../shared/ITag'
 import { theme } from '../../../../theme'
 import { styles } from '../../styles'
 
@@ -154,10 +155,24 @@ export const EventDetailsComponent = (event: IEvent) => {
           </Text>
         </View>
       ) : null}
+      <View
+        style={{
+          flexDirection: 'row',
+          gap: 8,
+          paddingTop: 10,
+          paddingLeft: 10,
+        }}
+      >
+        {event.tags &&
+          event.tags.map((tag: ITag, index) => (
+            <Text key={index} style={{ fontSize: 12, fontFamily: 'sora-bold' }}>
+              #{tag.label}
+            </Text>
+          ))}
+      </View>
       <Text
         style={{
           flexDirection: 'row',
-          paddingTop: 16,
           fontFamily: 'sora-regular',
         }}
       ></Text>

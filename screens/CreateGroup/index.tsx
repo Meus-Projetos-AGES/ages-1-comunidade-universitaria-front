@@ -33,12 +33,12 @@ export function CreateGroup() {
     formState: { errors },
   } = useForm<ICreateGroup>({
     defaultValues: {
-      groupImage: '',
-      groupName: '',
-      groupDescription: '',
-      groupCommunity: '',
-      groupTags: [],
-      groupType: '',
+      image: '',
+      name: '',
+      description: '',
+      community: '',
+      tags: [],
+      type: '',
     },
     mode: 'onChange',
     reValidateMode: 'onChange',
@@ -73,15 +73,15 @@ export function CreateGroup() {
               <View style={{ paddingTop: 20 }}>
                 <Controller
                   control={control}
-                  name="groupName"
+                  name="name"
                   render={({ field: { onChange, value } }) => (
                     <InputComponent
                       placeholder="Nome do grupo"
                       onChangeText={onChange}
                       value={value}
-                      errorMessage={errors.groupName?.message}
+                      errorMessage={errors.name?.message}
                       onBlur={() => {
-                        void trigger('groupName')
+                        void trigger('name')
                       }}
                     />
                   )}
@@ -91,7 +91,7 @@ export function CreateGroup() {
             <View style={{ paddingTop: 10 }}>
               <Controller
                 control={control}
-                name="groupDescription"
+                name="description"
                 render={({ field: { onChange, value } }) => (
                   <View>
                     <InputComponent
@@ -119,9 +119,9 @@ export function CreateGroup() {
                         shadowOpacity: Platform.OS === 'ios' ? 0.6 : null,
                         shadowRadius: 2,
                       }}
-                      errorMessage={errors.groupDescription?.message}
+                      errorMessage={errors.description?.message}
                       onChange={() => {
-                        void trigger('groupDescription')
+                        void trigger('description')
                       }}
                     />
                     <Text
@@ -144,30 +144,26 @@ export function CreateGroup() {
             <View style={{ paddingTop: 10 }}>
               <Controller
                 control={control}
-                name="groupCommunity"
+                name="community"
                 render={({ field: { onChange, value } }) => (
                   <InputComponent
                     placeholder="Comunidade acadêmica"
                     onChangeText={onChange}
                     value={value}
                     onBlur={() => {
-                      void trigger('groupCommunity')
+                      void trigger('community')
                     }}
-                    errorMessage={errors.groupCommunity?.message}
+                    errorMessage={errors.community?.message}
                   />
                 )}
               />
             </View>
             <Controller
               control={control}
-              name="groupType"
+              name="type"
               render={() => <GroupType />}
             />
-            <Controller
-              control={control}
-              name="groupTags"
-              render={() => <Tags />}
-            />
+            <Controller control={control} name="tags" render={() => <Tags />} />
             <View style={{ paddingTop: 30 }}>
               <ButtonComponent
                 content="Criar grupo"
