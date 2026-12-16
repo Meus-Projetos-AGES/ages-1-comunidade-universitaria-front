@@ -1,38 +1,45 @@
 import { useNavigation } from '@react-navigation/native'
-import { useContext, useState } from 'react'
+import { useContext } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {
   Keyboard,
+  Platform,
   ScrollView,
   Text,
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
-import { TextInput, useTheme } from 'react-native-paper'
+import { useTheme } from 'react-native-paper'
 import Logo from '../../assets/logo.svg'
 import { ButtonComponent } from '../../components/ButtonComponent'
-import { CheckboxComponent } from '../../components/CheckboxComponent'
 import { InputComponent } from '../../components/InputComponent'
 import { AuthContext } from '../../contexts/AuthContext'
 import { AuthNavigatorRoutesProps } from '../../routes/AuthRoutes'
-import { ILoginRequestDTO } from '../../shared/ILogin'
 import { theme } from '../../theme'
 
 export function SignInScreen() {
   const { signIn, loading } = useContext(AuthContext)
   const { colors } = useTheme<typeof theme>()
   const navigation = useNavigation<AuthNavigatorRoutesProps>()
-  const [checked, setChecked] = useState(false)
-  const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
-  const { control, handleSubmit, getValues } = useForm<ILoginRequestDTO>({
-    defaultValues: {
-      email: '',
-      password: '',
-    },
+  const { control, handleSubmit } = useForm<{ email: string }>({
+    defaultValues: { email: '' },
   })
 
+  async function signInWithEmail(email: string) {
+    try {
+      await signIn({ email, password: email })
+    } catch (error) {
+      console.error(error)
+      alert(
+        'Não foi possível entrar na POC. Confira se o backend está ativo e se os seeders foram executados.',
+      )
+    }
+  }
+
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <TouchableWithoutFeedback
+      onPress={Platform.OS === 'web' ? undefined : Keyboard.dismiss}
+    >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
@@ -46,55 +53,37 @@ export function SignInScreen() {
             <Logo width="100%" height="60" style={{ maxHeight: 100 }} />
           </View>
           <View style={{ flex: 1, gap: 20 }}>
-            <View style={{ gap: 6 }}>
-              <View style={{ width: '100%' }}>
-                <Controller
-                  control={control}
-                  name="email"
-                  render={({ field: { onChange, value } }) => (
-                    <InputComponent
-                      placeholder="E-mail"
-                      onChangeText={onChange}
-                      value={value}
-                      autoCapitalize="none"
-                    />
-                  )}
-                />
-              </View>
-              <View style={{ width: '100%' }}>
-                <Controller
-                  control={control}
-                  name="password"
-                  render={({ field: { onChange, value } }) => (
-                    <InputComponent
-                      placeholder="Senha"
-                      onChangeText={onChange}
-                      value={value}
-                      secureTextEntry={!passwordVisible}
-                      right={
-                        <TextInput.Icon
-                          icon={passwordVisible ? 'eye' : 'eye-off'}
-                          onPress={() => setPasswordVisible(!passwordVisible)}
-                        />
-                      }
-                    />
-                  )}
-                />
-                <CheckboxComponent
-                  label="Lembrar minha senha"
-                  onPress={() => setChecked(!checked)}
-                  checked={checked}
-                />
-              </View>
+            <View style={{ gap: 12 }}>
+              <Controller
+                control={control}
+                name="email"
+                rules={{ required: 'Informe seu e-mail' }}
+                render={({ field: { onChange, value } }) => (
+                  <InputComponent
+                    placeholder="E-mail"
+                    onChangeText={onChange}
+                    value={value}
+                    autoCapitalize="none"
+                    keyboardType="email-address"
+                  />
+                )}
+              />
+              <Text
+                style={{
+                  color: colors.gray700,
+                  fontFamily: 'sora-regular',
+                  fontSize: 12,
+                }}
+              >
+                Para acessar a POC, você pode usar um destes e-mails de
+                exemplo: artur@email.com ou julio@email.com.
+              </Text>
+              <ButtonComponent
+                content="Entrar"
+                onPress={handleSubmit(({ email }) => signInWithEmail(email))}
+                isLoading={loading}
+              />
             </View>
-            <ButtonComponent
-              content="Entrar"
-              onPress={handleSubmit(async () => {
-                const data = getValues()
-                await signIn(data)
-              })}
-              isLoading={loading}
-            />
           </View>
           <View
             style={{
