@@ -133,7 +133,9 @@ export function CreateEventScreen() {
   }
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <TouchableWithoutFeedback
+      onPress={Platform.OS === 'web' ? undefined : Keyboard.dismiss}
+    >
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UploadImageComponent
           onPress={handleUploadImage}

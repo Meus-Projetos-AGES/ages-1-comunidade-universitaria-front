@@ -46,7 +46,9 @@ export function CreateGroup() {
   })
 
   function dismissKeyboard() {
-    Keyboard.dismiss()
+    if (Platform.OS !== 'web') {
+      Keyboard.dismiss()
+    }
   }
 
   return (

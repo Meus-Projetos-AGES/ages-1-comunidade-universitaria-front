@@ -2,6 +2,7 @@ import { useContext, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import {
   Keyboard,
+  Platform,
   ScrollView,
   TouchableWithoutFeedback,
   View,
@@ -55,7 +56,9 @@ export function SignUpScreen() {
   }
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <TouchableWithoutFeedback
+      onPress={Platform.OS === 'web' ? undefined : Keyboard.dismiss}
+    >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
